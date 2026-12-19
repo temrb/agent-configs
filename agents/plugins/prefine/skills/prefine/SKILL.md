@@ -33,7 +33,7 @@ Editing objectives are open-ended. Refactor means restructure without changing b
 
 ## Default target
 
-Default: provider=OpenAI, model=`gpt-6.2-sol` via [OpenAI adapter](#openai-adapter).
+Default to OpenAI’s GPT-6.3 Astra (`gpt-6.3-astra`) via the [OpenAI adapter](#openai-adapter).
 
 ## Target selection (no questions)
 
@@ -79,9 +79,9 @@ Reuse guidance retrieved during the active compilation without repeating freshne
 
 Use only for a consistently identified or verified OpenAI target, including the default.
 
-For concrete targets, use the official [model catalog](https://developers.openai.com/api/docs/models) to verify the exact model and follow its guidance links. The [GPT-6.2 Sol guide view](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-sol) is the default target's lookup seed.
+For the default target, verify the exact ID on the [GPT-6.3 Astra model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and consult the [GPT-6.3 Astra guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra).
 
-The [latest-model guide](https://developers.openai.com/api/docs/guides/latest-model) can serve different family guides through its `model` query parameter. Follow the official model and family navigation and keep any supplied query parameter. For example, the [GPT-6 Astra guide view](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra) serves the GPT-6 and GPT-6.1 family guide. Verify that the returned content covers the selected target before using its guidance.
+For other concrete OpenAI targets, verify the exact model in the [model catalog](https://developers.openai.com/api/docs/models) and follow its guidance links. The [latest-model guide](https://developers.openai.com/api/docs/guides/latest-model) serves different guides through its `model` query parameter. Preserve that parameter and verify that the returned content covers the selected target before applying it.
 
 For provider-wide guidance, including provider-only requests, use [Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering).
 
