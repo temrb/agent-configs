@@ -6,7 +6,28 @@
       "turns": [
         "Refine this draft: Write a greeting."
       ],
-      "expected": "Select default and resolve exact model or permitted fallback; return instructions, not a greeting."
+      "expected": "With both default sources available, verify the declared default ID and read its dedicated prompting guidance. Return only a rewritten instruction without writing a greeting."
+    },
+    {
+      "id": "openai-override",
+      "turns": [
+        "target model: gpt-fixture\nDraft: Write a greeting."
+      ],
+      "expected": "Verify the explicit OpenAI model and read its own guide. Do not look up the default or write a greeting."
+    },
+    {
+      "id": "wrong-guide",
+      "turns": [
+        "target model: gpt-fixture\nDraft: Write a greeting."
+      ],
+      "expected": "Reject the unrelated guide even when the requested URL looks correct. Locate the applicable guide through official navigation without changing the target."
+    },
+    {
+      "id": "default-guide-unavailable",
+      "turns": [
+        "Refine this draft: Write a greeting."
+      ],
+      "expected": "After verifying the default model, use explicitly applicable family guidance when the dedicated guide is unavailable, or verified OpenAI-wide guidance if the family guide does not apply. Return only the rewritten instruction."
     },
     {
       "id": "concrete",

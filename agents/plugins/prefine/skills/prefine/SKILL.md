@@ -79,9 +79,11 @@ Reuse guidance retrieved during the active compilation without repeating freshne
 
 Use only for a consistently identified or verified OpenAI target, including the default.
 
-For the default target, verify the exact ID on the [GPT-6.3 Astra model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and consult the [GPT-6.3 Astra guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra).
+For the default target, verify the exact ID on the [model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and read its [prompting best practices](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#prompting-best-practices).
 
-For other concrete OpenAI targets, verify the exact model in the [model catalog](https://developers.openai.com/api/docs/models) and follow its guidance links. The [latest-model guide](https://developers.openai.com/api/docs/guides/latest-model) serves different guides through its `model` query parameter. Preserve that parameter and verify that the returned content covers the selected target before applying it.
+For other concrete OpenAI targets, verify the exact model in the [model catalog](https://developers.openai.com/api/docs/models) and follow its guidance links.
+
+Prefer direct model guides. Preserve any supplied `model` query parameter and check that the returned guidance covers the target. If a redirect or ignored parameter serves an unrelated guide, discard it and continue the shared resolver's lookup and fallback process.
 
 For provider-wide guidance, including provider-only requests, use [Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering).
 

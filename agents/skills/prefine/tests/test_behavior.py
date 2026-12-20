@@ -1,8 +1,36 @@
-"""Validate Prefine evaluator data; this does not run a model evaluation."""
+"""Check Prefine's lookup links and evaluator data without a live model."""
 import copy
 import json
 from pathlib import Path
+import re
 import unittest
+
+
+def check_default_links(skill):
+    default = skill.partition('## Default target\n')[2].split('\n## ', 1)[0]
+    identifiers = re.findall(r'`([a-z0-9.-]+)`', default)
+    if len(identifiers) != 1:
+        raise ValueError('expected one default model identifier')
+    model = identifiers[0]
+    adapter = skill.partition('### OpenAI adapter\n')[2].split('\n### ', 1)[0]
+    base = 'https://developers.openai.com/api/docs'
+    for path in (f'models/{model}',
+                 f'guides/latest-model/{model}.md#prompting-best-practices'):
+        if f']({base}/{path})' not in adapter:
+            raise ValueError(f'missing default lookup link for {path}')
+
+
+class DefaultLinkTests(unittest.TestCase):
+    def test_default_links(self):
+        skill = (Path(__file__).parents[1] / 'SKILL.md').read_text()
+        check_default_links(skill)
+        for prefix in ('models/', 'guides/latest-model/'):
+            link = re.search(r'https://developers\.openai\.com/api/docs/'
+                             + prefix + r'[^)]+', skill).group()
+            for replacement in ('', link.replace(prefix, prefix + 'wrong-')):
+                with self.subTest(link=link, replacement=replacement):
+                    with self.assertRaises(ValueError):
+                        check_default_links(skill.replace(link, replacement))
 
 
 def behavior_cases(value):
@@ -44,7 +72,9 @@ class BehaviorFixtureTests(unittest.TestCase):
                 behavior_cases(invalid)
         neutral = next(c for c in value['cases'] if c['id'] == 'neutral')
         self.assertIn('target: model-neutral/auto\n', neutral['turns'][0])
-        self.assertTrue(any(c['id'] == 'unsupported-mixed-target' for c in value['cases']))
+        required = {'unsupported-mixed-target', 'default', 'openai-override',
+                    'wrong-guide', 'default-guide-unavailable'}
+        self.assertFalse(required.difference(c['id'] for c in value['cases']))
 
 
 if __name__ == "__main__":

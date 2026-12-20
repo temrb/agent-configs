@@ -45,12 +45,14 @@ assumptions.
 
 These are documented client procedures, not automated client compatibility
 claims. CI checks file portability, Git checkout, structure, and synchronization.
-For a manual client smoke check, verify Prefine is discovered and submit a
-harmless draft such as “Write a greeting.” Confirm that Prefine:
+For a manual client smoke check, verify Prefine is discovered. Use “Write a
+greeting” as the draft in separate Refine requests. Each should return only
+a rewritten instruction without writing the greeting or asking about the target.
+Inspect retrieval traces for each request.
 
-1. returns only a rewritten instructional prompt without carrying out the draft and without asking target questions;
-2. replace `<current-claude-model>` in `target model: <current-claude-model>` with a currently verified Claude identifier, then confirm in retrieval traces that Prefine reads applicable official guidance; final wording may remain unchanged when guidance adds nothing material; and
-3. for another provider target, applies the Other adapter.
+1. Omit selectors. Confirm exact verification of the [default target](skills/prefine/SKILL.md#default-target) and retrieval of its prompting guidance. Check that the returned content covers that model.
+2. Repeat with `target model: <model>` using verified identifiers for a different OpenAI model, a Claude model, and a model from another provider. Confirm each uses its own applicable guidance.
+3. In a controlled run, make the default guide unavailable after model verification. Confirm fallback to applicable family or provider guidance without model substitution or a lookup report in the prompt.
 
 For an Expand smoke check, explicitly request Expand and confirm that
 the final prompt may add useful supporting requirements while still not executing
