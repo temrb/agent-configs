@@ -3,7 +3,10 @@
 Historical design research retained with its owning skill. These notes predate
 implementation and are not release, compatibility, or effectiveness evidence.
 External claims and source labels below have not been reverified by repository
-checks. See [evaluation](evaluation.md) for the maintained evaluation procedure.
+checks. Standalone labels such as “Test Writing”, “ACL Anthology” and “+1”
+are unresolved citation fragments from the original notes. Consult the
+underlying sources before using their numbers. See
+[evaluation](evaluation.md) for the maintained evaluation procedure.
 
 Second research pass: strengthening the evidence on AI coding-agent testing failures
 October 11, 2026 • Independent follow-up to Pass 1 • Focus: additional empirical evidence, source verification, causal confidence, and implications for a future testing skill

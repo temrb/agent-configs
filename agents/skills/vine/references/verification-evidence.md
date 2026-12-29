@@ -1,59 +1,97 @@
-# Execution and final-state evidence
+# Optional Foundation evidence
 
-With valid `.vine/project.json`, invoke the installed helper by absolute path:
+Projects without an adopted policy can finish with their normal checks and a
+plain account of results and limitations. For a compatible project, start
+with its reviewed `.vine/project.json`. See the [runnable example and runner
+requirements](foundation.md) and [project schema](../schemas/project.schema.json).
+
+## Run and review
+
+Set `VINE` to the installed skill's absolute path. Run from the project root
+or pass `--root /path/to/project`. Use the project's actual suite IDs.
 
 ```sh
-node /path/to/vine/scripts/run-check.mjs --root /project --suite unit --task task-id
-node /path/to/vine/scripts/verify-evidence.mjs --root /project --scope task --trusted-base APPROVED_BASE_COMMIT --trusted-policy /trusted/project.json --trusted-policy-sha256 APPROVED_SHA256
-node /path/to/vine/scripts/audit-test-diff.mjs --root /project --base BASE_REVISION
+node "$VINE/scripts/run-check.mjs" --suite unit --task prices
+node "$VINE/scripts/verify-evidence.mjs" --diagnostic true --scope task --base HEAD
+node "$VINE/scripts/audit-test-diff.mjs" --base HEAD
 ```
 
-Suite IDs come from project metadata; package.json retains command ownership.
-Extra selection arguments follow `--` and are allowed only by policy. Targeted
-passes never discharge unfiltered obligations. Each attempt receives a unique
-report directory. Missing/malformed required native reports leave evidence
-incomplete even when the subprocess exits zero; the wrapper exits nonzero and
-retains the subprocess exit code in the attempt. Failed commands retain logs and process status;
-behavioral classification requires an identified assertion and validated setup.
-Unknown observation remains unknown.
+Use the correct target revision for the proposal. `HEAD` above covers local
+edits. Diagnostic mode defaults to `routine`. Direct `documentation`, `routine`
+and `full` scopes inspect just those policy lists and any requested boundaries.
 
-Verification identities cover relevant tracked, dirty and nonignored untracked
-inputs, modes and symlink targets, independently of release fingerprints. Built-in
-sensitive filenames and `inputs.sensitive` globs are never read or hashed. Filename
-heuristics are incomplete: the owner must declare custom sensitive paths. Use
-`inputs.exclude` for dependencies, generated outputs and runtime/evidence state. Runtime
-setup still needs separate evidence. Pre/post equality cannot detect edits
-restored during a local run: local evidence is diagnostic, not isolated proof.
+For the approved-policy comparison, a maintainer or protected CI must supply
+the full base commit and a policy file and SHA-256 from an independently
+reviewed revision. A policy change requires a newly approved digest. Local
+JSON and CI identifiers cannot authenticate approval.
 
-Before completion, validate attempts against final inputs and applicable scope.
-Completion always derives task applicability from `--trusted-base`, a full commit
-identity supplied independently by the maintainer or protected CI. Optional `--base`
-must resolve to that same identity. Direct scopes are diagnostic only. Additional
-boundaries may add checks. Renames contribute both paths. Changed paths outside
-include/extra/mandatory inputs fail unless explicitly excluded; exclusions are
-listed for owner review. This detects change-set omissions, not missing unchanged
-transitive dependencies: input policy completeness still needs review. Unknown
-behavioral paths are listed individually and require boundary review even when
-other paths match routing. Required obligations
-cannot be waived by the agent. Operational acceptance remains project/operator
-owned. Local JSON, including valid case records, is not independently trusted.
+```sh
+node "$VINE/scripts/verify-evidence.mjs" --scope task \
+  --trusted-base "$APPROVED_COMMIT" --trusted-policy "$APPROVED_POLICY" \
+  --trusted-policy-sha256 "$APPROVED_SHA256"
+```
 
-The approved policy and digest must come from maintainer-controlled configuration,
-independently of the candidate. A new policy needs explicit baseline approval.
-For local diagnostics, use `--diagnostic true`; its exit status grants no approval.
-Policies must declare nonempty `inputs.relevant` source/test globs. Package scripts,
-policy and authority are mandatory inputs. Only explicit `documentationPaths`
-select passive documentation; agent instructions remain behavioral. Built suites
-require exact `expectedBoundaries` coverage and a complete sealed file inventory.
+- **Capture** records the child outcome, logs, pre/post identities and native
+  reports under one attempt ID. Exit zero means the child succeeded and the
+  required capture was usable. Missing or malformed reports fail capture even
+  after exit zero. The attempt retains the process outcome. Selection arguments
+  follow `--` and must match the suite's allowed expressions. A targeted pass
+  can support a case while its full suite remains missing.
+- **Verification** reports `required`, `reasons`, `selected` attempt IDs,
+  `conflicts`, `blocked` and `missing`. Check `complete` and the exit code.
+  A later or overlapping failed full attempt on the same inputs needs a
+  successful rerun. Targeted diagnostics stay separate. By default the latest
+  qualifying full outcome can be reused across tasks. Use `--task ID` and
+  `--setup LABEL` to require those capture labels on selected attempts. Labels
+  do not validate external services or environment setup.
+- **Scope** always derives from the supplied base for completion. Add
+  `--boundaries db,browser` to include extra boundaries, or `--full true` to
+  add the full policy list. The same additions apply to cases. Review
+  `applicability` for exclusions, unmatched paths, staged differences and
+  documentation routing. Resolve staged differences before relying on evidence
+  for the staged proposal. See [coverage review](test-ownership.md).
+- **Review** remains project-owned. Inspect failed attempts and limitations
+  even after successful retries. `--history true` rechecks attachments for
+  unrelated attempts too. `--reconcile true` marks records orphaned only when
+  their wrapper process is gone. A diagnostic success grants no acceptance.
 
-Each suite declares `category: "command"` or `"behavioral"`. Command checks may
-use process success or `json-status`; behavioral suites require scenario reports
-(workerd, Vitest, Playwright, built, or removal). Categorization is part of the
-independently approved policy, not inferred from a suite name. A case's `tests`
-list contains discriminators that each actually failed red and passed green,
-not every test merely executed. Red and green use the same owning suite and
-must differ in fingerprinted inputs outside fixture, policy and authority files.
-Same-HEAD dirty-worktree fixes are supported. Distinct inputs alone cannot prove
-a causal fix; oracle/setup review must exclude unrelated changes and flakes.
-Case completion applies surrounding checks from the independently supplied task
-base, which may predate `defectiveRevision`.
+## Cases
+
+Pass `--case ID` to each capture. Use `--draft FILE` with the
+[case generator](../scripts/cases.mjs) to add revision identities and the
+fixture digest to a human-supplied [case record](../schemas/case.schema.json).
+Pass `--case FILE` to verification. See the [worked example](foundation.md).
+
+List only ordinary assertions that actually failed red and passed green in
+the same suite. Include the final test source and all required fixtures as
+exact `fixturePaths`. Review the overlay independently. `inputs.implementation`
+must select a changed implementation file outside that overlay and mandatory
+controls. An unrelated edit or flake can still mislead. Record additional
+`surroundingSuites` as an empty array if task routing already covers them.
+
+For a post-fix replay, use a stable disposable checkout for both states, or
+keep the red checkout and its evidence intact. With two checkouts, use
+`chronology: "replay"` and pass `--replay-root PATH` to generation and
+verification. Use the same physical helper installation for both captures.
+The defective commit must be available in both histories. Do not copy or
+edit an attempt to change its recorded working directory.
+
+## Inputs and privacy
+
+Use project-relative paths with forward slashes. Globs support `*`, `**` and
+`?`, including dotfiles. Declare nonempty `inputs.relevant` globs and review
+coverage of unchanged dependencies. Include source, tests, fixtures,
+dependencies' lockfiles, commands and CI settings. Exclude generated outputs
+and installed dependencies. `inputs.extra` names required ignored files.
+Package metadata, project policy and `authority` are mandatory. Symlink
+identities cover the link itself. Pre/post equality cannot detect intermediate
+edits restored during a run.
+
+Use `inputs.sensitive` for confidential paths beyond the built-in exclusions.
+Source exclusions do not redact command output, arguments, native reports,
+build artifacts or supplied JSON. Keep credentials out of all of them.
+Git-ignore local evidence, local case drafts, installation transactions and
+the installation inventory. Reserve `.cloudflare/vine-evidence/`,
+`.cloudflare/vine-local/` and `.cloudflare/vine-install/` for VINE. Untracked
+runtime state stays out of routing and patch identity. Tracked edits still
+appear for review.

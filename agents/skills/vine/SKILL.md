@@ -1,40 +1,32 @@
 ---
 name: vine
-description: Reproduce consequential behavioral defects, select meaningful regression coverage in the owning suite, and verify the final change with fresh evidence. Use for behavioral feature or bug work and consequential failures discovered during a task.
+description: Choose and verify regression coverage when implementing behavior, fixing consequential failures, or changing tests that protect an existing guarantee. Use when an unexpected defect surfaces during a task, too.
 ---
 
-# Verified Invariants & No-regression Engineering
+# VINE
 
-Evidence helpers are optional and currently support the Foundation-compatible
-Node 24.19.0 / Bun 1.4.2 profile. Use existing project checks directly unless the
-project adopts the helper policy. Project commands and acceptance remain
-project-owned.
+Follow the project's commands, verification policy and acceptance rules. Stay
+within the authorized scope.
 
-Establish the requirement and owning boundary before choosing an oracle. Read
-project instructions and verification policy; these own commands, applicability
-and acceptance. Reassess if consequential unexpected behavior emerges mid-task.
+1. **Locate the behavior.** Identify the requirement, where the caller observes
+   it and one plausible mistake a test should catch. Find the owning suite and
+   its existing fixtures.
+2. **Establish a useful check.** For a bug, reuse a reproducer and confirm valid
+   setup reaches the failing assertion before fixing when feasible. For a feature,
+   choose positive, negative and boundary cases that distinguish the requirement.
+   Treat an unresolved contract as exploratory. Use [triage](references/regression-triage.md)
+   for blocked setup, flakes, baseline failures and incidental discoveries.
+3. **Protect existing guarantees.** Add coverage only for a gap worth its cost.
+   Mock boundaries only when they cannot affect the guarantee. Check
+   [ownership](references/test-ownership.md) before weakening or retiring tests.
+4. **Verify the final change.** Run the reproducer and applicable surrounding
+   checks again after relevant edits. Use the [oracle guide](references/test-oracles.md)
+   if the fix came first or the reproducer changed.
+5. **Report the evidence.** State what ran, what failed or stayed untested,
+   the actual chronology and what remains uncertain. For example, “The route
+   test exposed the leak before the fix and passed afterward. Database tests
+   passed. Browser setup failed, so the UI remains unverified.”
 
-For a bug, reuse an existing reproducer where possible. Confirm that defective
-code reaches the intended behavioral assertion with valid setup before fixing
-when feasible. For a feature, establish externally meaningful expected behavior
-and useful positive, negative and boundary cases before implementation when
-feasible. A spike with an unresolved contract is exploratory work.
-
-Choose coverage by consequence, reproducibility, recurrence, existing protection
-and cost. A useful test rejects a plausible incorrect behavior. No new test is
-needed when existing coverage is sufficient. Probe/helper tests cannot prove
-route wiring or built-artifact behavior. Mock only boundaries irrelevant to the
-invariant. Keep scope aligned with the authorized task.
-
-Use [triage](references/regression-triage.md) for baseline failures, flakes,
-blocked reproductions and incidental discoveries; [oracles](references/test-oracles.md)
-for discrimination and replay; [ownership](references/test-ownership.md) for
-coverage edits and retirement; [evidence](references/verification-evidence.md)
-when capturing commands or reporting completion.
-
-After fixing, verify the final reproducer and required surrounding checks.
-Recheck evidence after relevant source, test, fixture, dependency, config or
-policy edits. State selection, failures, unexecuted checks and acceptance limits.
-Report chronology honestly; replay does not establish historical test-first work.
-The helpers validate mechanical evidence, never semantic correctness or merge
-permission. Follow the project's existing acceptance authority.
+Use project checks directly. Only projects that have adopted the optional
+Foundation profile need the [evidence helpers](references/verification-evidence.md).
+Project owners decide acceptance.

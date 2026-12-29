@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "helperVersion": "2.0.0",
+  "runtime": { "node": "24.19.0", "bun": "1.4.2" },
+  "mode": "advisory/manual-review",
+  "evidenceDir": ".cloudflare/vine-evidence",
+  "inputs": {
+    "include": ["**"],
+    "relevant": ["src/**", "tests/**"],
+    "implementation": ["src/**"],
+    "exclude": [".cloudflare/**", "node_modules/**", ".vine/install.json", ".agents/skills/vine/**"],
+    "extra": [],
+    "sensitive": ["private/**"]
+  },
+  "authority": [],
+  "suites": {
+    "unit": {
+      "category": "behavioral",
+      "script": "test",
+      "args": [],
+      "selection": [],
+      "filterEnv": [],
+      "reports": [{ "adapter": "workerd", "path": "results.json" }],
+      "artifact": "none"
+    },
+    "syntax": {
+      "category": "command",
+      "script": "check",
+      "args": [],
+      "selection": [],
+      "filterEnv": [],
+      "reports": [],
+      "artifact": "none"
+    }
+  },
+  "scopes": {
+    "documentation": [],
+    "routine": ["unit"],
+    "full": ["unit", "syntax"]
+  },
+  "boundaries": { "pricing": ["syntax"] },
+  "routing": [{ "id": "prices", "patterns": ["src/**"], "boundaries": ["pricing"] }],
+  "protected": ["tests/**", ".github/workflows/**"],
+  "documentationPaths": ["docs/**/*.md"]
+}

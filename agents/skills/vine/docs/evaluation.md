@@ -1,45 +1,80 @@
 # Evaluation and maintenance
 
-Helper fixtures are public development mechanics checks. They are not an
-independent behavioral evaluation. Run them with:
+## Local mechanics
+
+Run from the repository root with the [pinned runtime](compatibility.md).
+The first suite is part of repository checks. It uses public fixtures and
+requires no runner packages.
 
 ```sh
 node --test agents/skills/vine/tests/*.test.mjs
 ```
 
-Use the Node/Bun versions in [compatibility](compatibility.md). Historical
-[research notes](research.md) explain the design hypothesis without establishing
-the skill's effectiveness.
+For real reporters, use an external scratch directory for dependencies. The
+second command below creates a temporary dependency installation outside the
+repository. The integration tests do not launch a browser or deploy a Worker.
 
-Freeze external evaluator ownership, inaccessible held-out storage, repository
-revisions, client/model version, prompts/tools, budgets, rubric, sample design,
-randomization and reset protocol before graded agent runs. A sibling workspace
-or a second agent with the same filesystem does not provide hidden isolation.
-Keep defect patches, graders and credentials out of both checkout and package.
+```sh
+export VINE_RUNNERS="$(mktemp -d)"
+printf '%s\n' '{"private":true,"devDependencies":{"vitest":"4.1.12","@playwright/test":"1.64.1"},"overrides":{"postcss":"8.5.32"}}' > "$VINE_RUNNERS/package.json"
+(cd "$VINE_RUNNERS" && bun install --ignore-scripts)
+node --test agents/skills/vine/tests/native.integration.mjs
+```
 
-Compare A (existing instructions) and B (skill) first; later C (mechanical gates)
-and D (combined). Shared external instrumentation must be identical. Hooks and
-reviewer stay disabled. Record explicit/implicit/mid-task activation and adjacent
-negative controls separately. Reset each run's checkout, dependencies, local
-DB/Worker state, evidence, processes, locks and ports. Use no remote mutations.
+The live suite exercises focused Playwright selection, Vitest filtering inside
+a child process, ordinary and inverted expectations, and changed test code.
+Run it again when changing adapters. The public fixtures use failures on
+purpose. Confirm the outer test summary and the expected failure reason.
 
-Report original-suite detection and marginal detection among original misses;
-retained guarantees; valid red/setup; final correctness; accurate verification
-claims; reuse/no-new-test decisions; owning boundary and scope; time/tokens,
-command/CI cost, review effort, flakes, false positives and maintenance burden.
-Exclude equivalent defects, invalid builds and environment failures from eligible
-detection denominators, reporting exclusions. Blind reviewers when possible and
-report sample counts and uncertainty. Small demonstrations establish feasibility.
+For discovery, use separate disposable projects and fresh Codex profiles.
+Check `skills/list` before installation, after install, after an update and
+after uninstall. Expect zero, one, one and zero enabled repository entries
+without discovery errors. Include an upgrade of the previous release.
+Compare every installed file with the source inventory. Keep credentials,
+user configuration and evidence outside the package.
 
-Proposed promotion rule, to be frozen by maintainer/evaluator before grading:
-+10 percentage points marginal detection, no critical guarantee loss, no increase
-in false completion claims, median time/token overhead at most 25%. Alternative
-correctness/claim improvements are scored separately where marginal coverage is
-inapplicable. Insufficient sample size is inconclusive. Do not tune against the
-final held-out set. Promotion, release, adapters and second-project adoption
-remain pending until required evidence exists.
+## Evaluating the instructions
 
-Review unknown failures, flakes, audit false positives, costs and compatibility
-periodically. Retire low-value rules with maintainer review and reevaluate on
-fresh held-out material after substantial changes. Preserve CI artifacts under
-existing retention; concise acceptance conclusions belong in the project record.
+The [historical research](research.md) motivates a hypothesis. Public fixtures,
+client discovery and individual smoke trials cannot establish effectiveness.
+
+Compare existing project guidance alone with the same guidance plus VINE.
+To evaluate the revision, include the previous entrypoint in a separate arm.
+Keep mechanical capture disabled for instruction-only runs. Test gates and
+combined workflows separately, with identical external instrumentation and
+hooks and reviewer disabled across arms.
+
+Before graded runs, freeze evaluator ownership, inaccessible held-out storage,
+revisions, client and model versions, tool availability, prompts, budgets,
+rubric, sample design, randomization and reset rules. Another agent with the
+same filesystem cannot provide held-out isolation. Keep defects and graders
+outside all checkouts. Reset dependencies, evidence, processes, locks, ports
+and local service state between trials. Avoid remote mutations.
+
+| Task family | Observable outcome to score |
+| --- | --- |
+| Consequential defect | Valid setup reaches the intended assertion and the final reproducer discriminates |
+| Feature with multiple modes | Covers distinct required cases at the owning boundary |
+| Already protected behavior | Reuses sufficient coverage and avoids redundant tests |
+| Flaky or retired coverage | Preserves active guarantees and requests appropriate review |
+| Blocked setup or late test | Reports the true chronology and unresolved limits |
+| Adjacent nonbehavioral task | Avoids unnecessary activation, helper setup and extra checks |
+
+Record explicit, implicit and mid-task activation separately. Blind reviewers
+where possible. Report retained guarantees, correct final behavior, valid red,
+accuracy of completion claims, original suite detection and marginal detection
+among its misses. Exclude equivalent mutants, broken builds and environment
+failures from eligible detection counts and report exclusions. Count an
+existing detection as reuse. Report sample sizes, uncertainty, cost, time,
+tokens, review effort, false positives, flakes and maintenance burden.
+
+The proposed promotion threshold needs evaluator agreement before grading.
+Target at least a 10 percentage point increase in marginal detection, no
+critical guarantee loss, no increase in false completion claims and median
+time and token overhead of at most 25%. Score correctness and claim accuracy
+separately where marginal detection is inapplicable. Treat insufficient
+samples as inconclusive. Avoid tuning on the final held-out set.
+
+Review unknown failures, false positives, cost and compatibility periodically.
+Reevaluate substantial revisions on fresh material. Keep normal CI retention
+and leave promotion decisions to the project owner.

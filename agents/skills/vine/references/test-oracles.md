@@ -1,19 +1,25 @@
-# Oracles and discrimination
+# Choosing a discriminating check
 
-Derive expected behavior from a requirement, established invariant or independent
-correct behavior, rather than copying the implementation's output. Identify a
-concrete incorrect implementation the test rejects. Prefer boundary assertions
-to assertion counts and snapshots without a behavioral discriminator.
+Derive the expected result from a requirement, established invariant or
+independent example. Name the incorrect behavior the test would reject.
+An assertion count or snapshot can stay unchanged while that behavior breaks.
 
-Confirm setup and that the failing assertion expresses the defect. For a valid
-red/green association use the same final test and fixture digest. If either
-changes, replay the final reproducer on a disposable defective state, applying
-only compatible test/fixture setup; never transplant the fix. Incompatible setup
-is inconclusive. Record red, green, source states, oracle and surrounding checks
-in the case schema. High-risk security, ownership, billing, persistence, recovery
-and state transitions deserve particular care.
+For example, a permission helper correctly rejects a second tenant. The route
+might still omit the helper. Exercise the real HTTP route with an existing
+record. Verify that its owner can read the record and that another tenant
+cannot. This positive control catches a route that denies everyone. Reuse an
+existing route test if it already exposes the defect. A server startup error
+leaves the defect unconfirmed. An output-only failure needs a check on the
+actual packaged artifact.
 
-Mutation experiments exclude equivalent mutants, invalid builds and environment
-failures from eligible detection counts. Detection already provided by the old
-suite is reuse, not marginal coverage. Public fixtures cannot substitute for
-external held-out grading.
+## When the test or fixture changes
+
+Use the same final test and fixture for the defective and fixed states. If
+necessary, replay the final reproducer on a disposable defective checkout.
+Apply only compatible test and fixture setup. Keep the fix out of the replay.
+Incompatible setup is inconclusive. Replay demonstrates discrimination and
+cannot establish that the test was originally written first.
+
+Preserve the actual source states, observed assertion, setup, result and
+surrounding checks in the project's usual record. If using VINE helpers, see
+[case evidence](verification-evidence.md#cases).
