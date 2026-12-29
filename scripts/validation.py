@@ -106,14 +106,7 @@ def skill(directory, root, safe):
 
 def validate_assets(root, safe):
     from check_docs import local_link_errors
-    from configs.codex import codex_configs
 
-    from configs.muse import muse_configs
-    from configs.opencode import opencode_configs
-
-    codex_configs(root, safe)
-    muse_configs(root, safe)
-    opencode_configs(root, safe)
     for directory in sorted((root / CANONICAL_SKILLS).iterdir()):
         safe(directory, root)
         if directory.is_dir():

@@ -3,7 +3,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import {
-  isMain,
   args,
   options,
   sha,
@@ -12,28 +11,11 @@ import {
   safe,
   git,
   VERSION,
+  RUNTIME,
   main,
 } from "./common.mjs";
-export const RUNTIME = [
-  "SKILL.md",
-  "references/regression-triage.md",
-  "references/test-oracles.md",
-  "references/test-ownership.md",
-  "references/verification-evidence.md",
-  "schemas/project.schema.json",
-  "schemas/attempt.schema.json",
-  "schemas/case.schema.json",
-  "scripts/common.mjs",
-  "scripts/reports.mjs",
-  "scripts/run-check.mjs",
-  "scripts/verify-evidence.mjs",
-  "scripts/audit-test-diff.mjs",
-  "scripts/install.mjs",
-];
-const sourceDefault = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-);
+export { RUNTIME };
+const sourceDefault = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function files(root, prefix = "") {
   const out = [];
   for (const name of fs.readdirSync(safe(root, prefix))) {
@@ -46,8 +28,26 @@ function files(root, prefix = "") {
   }
   return out.sort();
 }
-function duplicates(root, destination) {
-  const found = [];
+function discovery(root, destination) {
+  const found = [],
+    unresolved = [];
+  function scan(relative) {
+    const location = path.join(root, relative);
+    const stat = fs.lstatSync(location, { throwIfNoEntry: false });
+    if (!stat || location === destination) return;
+    if (stat.isSymbolicLink()) {
+      unresolved.push(relative);
+      return;
+    }
+    if (stat.isDirectory()) {
+      for (const name of fs.readdirSync(location)) scan(path.join(relative, name));
+    } else if (
+      stat.isFile() &&
+      path.basename(location) === "SKILL.md" &&
+      /^name:\s*["']?vine["']?\s*$/m.test(fs.readFileSync(location, "utf8"))
+    )
+      found.push(relative);
+  }
   for (const dir of [
     ".agents/skills",
     ".codex/skills",
@@ -56,80 +56,70 @@ function duplicates(root, destination) {
     ".codex/plugins",
     ".claude/plugins",
   ]) {
-    const location = safe(root, dir);
-    if (!fs.existsSync(location)) continue;
-    for (const file of files(location))
-      if (path.basename(file) === "SKILL.md") {
-        const absolute = path.join(location, file);
-        if (
-          absolute !== path.join(destination, "SKILL.md") &&
-          /^name:\s*["']?vine["']?\s*$/m.test(fs.readFileSync(absolute, "utf8"))
-        )
-          found.push(absolute);
-      }
+    const parent = path.dirname(dir);
+    if (fs.lstatSync(path.join(root, parent), { throwIfNoEntry: false })?.isSymbolicLink()) {
+      unresolved.push(dir);
+      continue;
+    }
+    scan(dir);
   }
-  if (found.length)
-    throw Error(`Duplicate VINE discovery: ${found.join(", ")}`);
+  if (found.length) throw Error("Duplicate VINE discovery: " + found.join(", "));
+  return unresolved;
 }
 function unchanged(dest, record) {
   if (!fs.existsSync(dest))
-    throw Error(
-      "Installed runtime missing; preserve inventory for manual repair",
-    );
+    throw Error("Installed runtime missing; preserve inventory for manual repair");
   const names = files(dest);
-  if (
-    JSON.stringify(names) !== JSON.stringify(Object.keys(record.files).sort())
-  )
-    throw Error(
-      "Uninventoried or missing installed files; preserve for review",
-    );
+  if (JSON.stringify(names) !== JSON.stringify(Object.keys(record.files).sort()))
+    throw Error("Uninventoried or missing installed files; preserve for review");
   for (const [name, value] of Object.entries(record.files)) {
     const file = safe(dest, name),
       st = fs.statSync(file);
-    if (
-      sha(fs.readFileSync(file)) !== value.digest ||
-      (st.mode & 0o111) !== value.mode
-    )
+    if (sha(fs.readFileSync(file)) !== value.digest || (st.mode & 0o111) !== value.mode)
       throw Error(`Locally edited runtime ${name}; preserve for review`);
   }
 }
-export function install(
-  root,
-  source = sourceDefault,
-  development = false,
-  remove = false,
-) {
-  if (process.versions.node !== "24.19.0")
-    throw Error("VINE installer requires Node 24.19.0");
+export function install(root, source = sourceDefault, development = false, remove = false) {
+  if (process.versions.node !== "24.19.0") throw Error("VINE installer requires Node 24.19.0");
   root = fs.realpathSync(root);
   source = fs.realpathSync(source);
   const dest = safe(root, ".agents/skills/vine"),
     recordFile = safe(root, ".vine/install.json");
   const lock = safe(root, ".cloudflare/vine-install/lock");
   fs.mkdirSync(path.dirname(lock), { recursive: true });
-  try { fs.mkdirSync(lock); } catch (e) {
-    if (e.code === "EEXIST") throw Error("Installation locked; inspect lock/owner.json and transaction recovery before manually removing a stale lock");
+  try {
+    fs.mkdirSync(lock);
+  } catch (e) {
+    if (e.code === "EEXIST")
+      throw Error(
+        "Installation locked; inspect lock/owner.json and transaction recovery before manually removing a stale lock",
+      );
     throw e;
   }
   try {
-    atomic(path.join(lock, "owner.json"), { pid: process.pid, startedAt: new Date().toISOString() });
-    const previous = fs.existsSync(recordFile) ? readJSON(recordFile) : null;
+    atomic(path.join(lock, "owner.json"), {
+      pid: process.pid,
+      startedAt: new Date().toISOString(),
+    });
+    const present = fs.existsSync(recordFile);
+    const previous = present ? readJSON(recordFile) : null;
     if (
-      previous &&
-      (previous.helperVersion !== VERSION || previous.schemaVersion !== 1)
+      present &&
+      (previous?.schemaVersion !== 1 ||
+        !/^\d+\.\d+\.\d+$/.test(previous.helperVersion) ||
+        !Array.isArray(previous.hooks) ||
+        !previous.files ||
+        typeof previous.files !== "object" ||
+        Array.isArray(previous.files) ||
+        !Object.hasOwn(previous.files, "SKILL.md"))
     )
-      throw Error(
-        "Unsupported installation inventory; use previous installer for removal",
-      );
+      throw Error("Unsupported installation inventory; use previous installer for removal");
     if (previous) unchanged(dest, previous);
-    else if (fs.existsSync(dest))
-      throw Error("Unowned VINE installation; preserve for review");
-    duplicates(root, dest);
+    else if (fs.existsSync(dest)) throw Error("Unowned VINE installation; preserve for review");
+    const unresolvedDiscovery = remove ? null : discovery(root, dest);
     // V1 never registers hooks. A future owned registration needs its own versioned lifecycle.
     if (previous?.hooks?.length)
-      throw Error(
-        "Disable owned hooks using the owning adapter before removal/update",
-      );
+      throw Error("Disable owned hooks using the owning adapter before removal/update");
     if (remove && !previous) throw Error("No owned VINE installation");
     let record;
     if (!remove) {
@@ -149,8 +139,7 @@ export function install(
         if (!st.isFile()) throw Error(`Missing runtime ${name}`);
         inventory[name] = { digest: sha(bytes), mode: st.mode & 0o111 };
         if (!development) {
-          if (!commit)
-            throw Error("Release installation requires a pinned Git source");
+          if (!commit) throw Error("Release installation requires a pinned Git source");
           const sourcePath = prefix ? `${prefix}/${name}` : name;
           let original;
           try {
@@ -160,9 +149,7 @@ export function install(
               `Uncommitted runtime ${name}; use --development true for an explicitly provisional install`,
             );
           }
-          const mode = git(repo, "ls-tree", commit, "--", sourcePath).split(
-            " ",
-          )[0];
+          const mode = git(repo, "ls-tree", commit, "--", sourcePath).split(" ")[0];
           if ((Number.parseInt(mode, 8) & 0o111) !== inventory[name].mode)
             throw Error(`Runtime mode differs from pinned commit: ${name}`);
           if (sha(original) !== inventory[name].digest)
@@ -180,10 +167,7 @@ export function install(
         installedAt: new Date().toISOString(),
       };
     }
-    const transaction = safe(
-      root,
-      `.cloudflare/vine-install/transactions/${randomUUID()}`,
-    );
+    const transaction = safe(root, `.cloudflare/vine-install/transactions/${randomUUID()}`);
     fs.mkdirSync(transaction, { recursive: true });
     const staged = path.join(transaction, "new"),
       backup = path.join(transaction, "previous");
@@ -229,22 +213,22 @@ export function install(
       record: record ?? null,
       rollback: transaction,
       evidence: "preserved",
+      unresolvedDiscovery,
     };
-  } finally { fs.rmSync(lock, { recursive: true }); }
+  } finally {
+    fs.rmSync(lock, { recursive: true });
+  }
 }
-if (isMain(import.meta.url))
+if (import.meta.main)
   main(() => {
     const a = args();
     options(a, ["root", "source", "development", "remove"]);
+    if (a.remove === "true" && a.development === "true")
+      throw Error("Cannot combine --remove and --development");
     if (!a.root) throw Error("Pass --root CONSUMER");
     console.log(
       JSON.stringify(
-        install(
-          a.root,
-          a.source,
-          a.development === "true",
-          a.remove === "true",
-        ),
+        install(a.root, a.source, a.development === "true", a.remove === "true"),
         null,
         2,
       ),

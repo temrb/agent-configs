@@ -3,7 +3,35 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash, randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
-export const VERSION = "1.0.0";
+// Older Node versions lack the entrypoint flag and would skip every CLI.
+if (typeof import.meta.main !== "boolean") throw Error("VINE requires Node 24.19.0");
+
+export const VERSION = "2.0.0";
+export const RUNTIME = [
+  "SKILL.md",
+  "references/regression-triage.md",
+  "references/test-oracles.md",
+  "references/test-ownership.md",
+  "references/verification-evidence.md",
+  "schemas/project.schema.json",
+  "schemas/attempt.schema.json",
+  "schemas/case.schema.json",
+  "scripts/common.mjs",
+  "scripts/reports.mjs",
+  "scripts/run-check.mjs",
+  "scripts/verify-evidence.mjs",
+  "scripts/audit-test-diff.mjs",
+  "scripts/install.mjs",
+  "scripts/snapshot.mjs",
+  "scripts/plan.mjs",
+  "scripts/foundation.mjs",
+  "scripts/evaluate.mjs",
+  "scripts/cases.mjs",
+  "scripts/vitest-reporter.mjs",
+  "references/foundation.md",
+  "references/project.example.json",
+];
+
 export const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const sha = (data) => createHash("sha256").update(data).digest("hex");
 export const readJSON = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
@@ -16,19 +44,10 @@ export function atomic(p, value) {
   fs.renameSync(temp, p);
 }
 export function validate(value, schema, at = "$") {
-  if (schema.const !== undefined && value !== schema.const)
-    throw Error(`${at}: unsupported value`);
-  if (schema.enum && !schema.enum.includes(value))
-    throw Error(`${at}: invalid enum`);
-  const type = Array.isArray(value)
-    ? "array"
-    : value === null
-      ? "null"
-      : typeof value;
-  if (
-    schema.type &&
-    !(Array.isArray(schema.type) ? schema.type : [schema.type]).includes(type)
-  )
+  if (schema.const !== undefined && value !== schema.const) throw Error(`${at}: unsupported value`);
+  if (schema.enum && !schema.enum.includes(value)) throw Error(`${at}: invalid enum`);
+  const type = Array.isArray(value) ? "array" : value === null ? "null" : typeof value;
+  if (schema.type && !(Array.isArray(schema.type) ? schema.type : [schema.type]).includes(type))
     throw Error(`${at}: expected ${schema.type}`);
   if (type === "object") {
     for (const key of schema.required ?? [])
@@ -38,33 +57,27 @@ export function validate(value, schema, at = "$") {
         schema.properties && Object.hasOwn(schema.properties, key)
           ? schema.properties[key]
           : schema.additionalProperties;
-      if (rule === false || rule === undefined)
-        throw Error(`${at}: unknown ${key}`);
+      if (rule === false || rule === undefined) throw Error(`${at}: unknown ${key}`);
       if (rule !== true) validate(child, rule, `${at}.${key}`);
     }
   }
   if (type === "array") {
-    if (schema.minItems && value.length < schema.minItems)
-      throw Error(`${at}: too few items`);
-    if (
-      schema.uniqueItems &&
-      new Set(value.map((v) => JSON.stringify(v))).size !== value.length
-    )
+    if (schema.minItems && value.length < schema.minItems) throw Error(`${at}: too few items`);
+    if (schema.uniqueItems && new Set(value.map((v) => JSON.stringify(v))).size !== value.length)
       throw Error(`${at}: duplicate items`);
     value.forEach((v, i) => validate(v, schema.items, `${at}[${i}]`));
   }
   if (type === "string") {
-    if (schema.minLength && value.length < schema.minLength)
-      throw Error(`${at}: empty string`);
+    if (schema.minLength && value.length < schema.minLength) throw Error(`${at}: empty string`);
     if (schema.pattern && !new RegExp(schema.pattern).test(value))
       throw Error(`${at}: invalid format`);
   }
 }
+const schemas = new Map();
 export function schema(name, value) {
-  validate(
-    value,
-    readJSON(path.join(HERE, "../schemas", `${name}.schema.json`)),
-  );
+  if (!schemas.has(name))
+    schemas.set(name, readJSON(path.join(HERE, "../schemas", name + ".schema.json")));
+  validate(value, schemas.get(name));
   return value;
 }
 export function args(argv = process.argv.slice(2)) {
@@ -74,11 +87,7 @@ export function args(argv = process.argv.slice(2)) {
       out.extra = argv.slice(i + 1);
       break;
     }
-    if (
-      !argv[i].startsWith("--") ||
-      !argv[i + 1] ||
-      argv[i + 1].startsWith("--")
-    )
+    if (!argv[i].startsWith("--") || !argv[i + 1] || argv[i + 1].startsWith("--"))
       throw Error(`Expected --option value: ${argv[i]}`);
     const key = argv[i].slice(2);
     if (key in out) throw Error(`Duplicate option ${key}`);
@@ -86,10 +95,14 @@ export function args(argv = process.argv.slice(2)) {
   }
   return out;
 }
-export function options(a, allowed) {
+export function options(a, allowed, selection = false) {
+  if (!selection && a.extra?.length) throw Error("Unexpected selection arguments");
+  for (const key of ["development", "remove", "diagnostic", "reconcile", "full", "history"]) {
+    if (key in a && !["true", "false"].includes(a[key]))
+      throw Error("Expected true or false for --" + key);
+  }
   for (const key of Object.keys(a))
-    if (!["extra", ...allowed].includes(key))
-      throw Error(`Unknown option --${key}`);
+    if (!["extra", ...allowed].includes(key)) throw Error(`Unknown option --${key}`);
 }
 export function git(root, ...argv) {
   return execFileSync("git", ["-C", root, ...argv], {
@@ -103,8 +116,7 @@ export function rootAt(explicit) {
   let dir = process.cwd();
   while (!fs.existsSync(path.join(dir, ".vine/project.json"))) {
     const parent = path.dirname(dir);
-    if (parent === dir)
-      throw Error("No .vine/project.json; pass --root PROJECT");
+    if (parent === dir) throw Error("No .vine/project.json; pass --root PROJECT");
     dir = parent;
   }
   return fs.realpathSync(dir);
@@ -119,7 +131,11 @@ export function safe(root, relative) {
     throw Error(`Unsafe relative path: ${relative}`);
   const dest = path.resolve(root, relative);
   const containment = path.relative(root, dest);
-  if (containment === ".." || containment.startsWith(`..${path.sep}`) || path.isAbsolute(containment))
+  if (
+    containment === ".." ||
+    containment.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(containment)
+  )
     throw Error(`Outside project root: ${relative}`);
   let cursor = dest;
   while (cursor !== root) {
@@ -131,16 +147,45 @@ export function safe(root, relative) {
   }
   return dest;
 }
+export function canonical(name) {
+  if (
+    !name ||
+    path.posix.isAbsolute(name) ||
+    name.includes("\\") ||
+    name.includes("\0") ||
+    /^[A-Za-z]:/.test(name) ||
+    name.split("/").some((s) => !s || s === "." || s === "..")
+  )
+    throw Error("Expected canonical project-relative path: " + name);
+  return name;
+}
+export function controls(p) {
+  return ["package.json", ".vine/project.json", ...p.authority];
+}
+export function readPolicy(root, trustedFile = null) {
+  if (process.versions.node !== "24.19.0") throw Error("VINE requires tested Node 24.19.0");
+  const p = schema("project", readJSON(trustedFile ?? safe(root, ".vine/project.json")));
+  for (const pattern of p.inputs.sensitive ?? []) canonical(pattern);
+  for (const doc of controls(p)) {
+    if (secret(canonical(doc), p.inputs.sensitive))
+      throw Error("Secret cannot be authority: " + doc);
+  }
+  return p;
+}
 export function policy(root, trustedFile = null) {
-  if (process.versions.node !== "24.19.0")
-    throw Error("VINE requires tested Node 24.19.0");
-  const p = schema(
-    "project",
-    readJSON(trustedFile ?? safe(root, ".vine/project.json")),
-  );
+  const p = readPolicy(root, trustedFile);
+  for (const doc of controls(p))
+    if (!fs.existsSync(safe(root, doc))) throw Error("Missing authority " + doc);
   const pkg = readJSON(safe(root, "package.json"));
+  if (new Set(p.routing.map((rule) => rule.id)).size !== p.routing.length)
+    throw Error("Duplicate routing rule ID");
   for (const [id, suite] of Object.entries(p.suites)) {
-    if (!pkg.scripts?.[suite.script])
+    if (
+      !id.trim() ||
+      !Object.hasOwn(pkg.scripts ?? {}, suite.script) ||
+      typeof pkg.scripts[suite.script] !== "string" ||
+      !pkg.scripts[suite.script].trim()
+    )
       throw Error(`Suite ${id}: missing package script ${suite.script}`);
     const reportPaths = suite.reports.map((report) => safe(root, report.path));
     if (new Set(reportPaths).size !== reportPaths.length)
@@ -149,32 +194,48 @@ export function policy(root, trustedFile = null) {
       throw Error(`Suite ${id}: behavioral checks require scenario reports`);
     if (suite.reports.filter((r) => r.adapter === "vitest").length > 1)
       throw Error(`Suite ${id}: ambiguous Vitest output destinations`);
-    if (suite.reports.some((r) => r.adapter === "built") &&
-        (suite.artifact === "none" || !suite.expectedBoundaries?.length))
+    if (
+      suite.reports.some((r) => r.adapter === "built") &&
+      (suite.artifact === "none" || !suite.expectedBoundaries?.length)
+    )
       throw Error(`Suite ${id}: built reports require artifact and expectedBoundaries`);
+    for (const report of suite.reports) {
+      canonical(report.path);
+      if (report.expectedTests && !["vitest", "playwright"].includes(report.adapter))
+        throw Error("expectedTests is only supported for Vitest and Playwright");
+    }
+    if (
+      suite.filterEnv.some(
+        (key) =>
+          !/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) || ["node", "bun", "__proto__"].includes(key),
+      )
+    )
+      throw Error("Invalid filter environment name");
+    if (suite.produces && (suite.artifact !== "none" || suite.category !== "command"))
+      throw Error("A build producer must be a command without an input artifact");
+    if (
+      suite.artifact !== "none" &&
+      (!suite.buildSuite || p.suites[suite.buildSuite]?.produces !== suite.artifact)
+    )
+      throw Error("Artifact checks require a matching buildSuite producer");
+    if (suite.artifact === "none" && suite.buildSuite) throw Error("Unexpected buildSuite");
     for (const expression of suite.selection) new RegExp(expression);
   }
   for (const [scope, ids] of Object.entries(p.scopes))
     for (const id of ids)
-      if (!p.suites[id]) throw Error(`${scope}: unknown suite ${id}`);
+      if (!Object.hasOwn(p.suites, id)) throw Error(`${scope}: unknown suite ${id}`);
   for (const [boundary, ids] of Object.entries(p.boundaries))
     for (const id of ids)
-      if (!p.suites[id]) throw Error(`${boundary}: unknown suite ${id}`);
+      if (!Object.hasOwn(p.suites, id)) throw Error(`${boundary}: unknown suite ${id}`);
   for (const rule of p.routing)
     for (const boundary of rule.boundaries)
-      if (!p.boundaries[boundary])
+      if (!Object.hasOwn(p.boundaries, boundary))
         throw Error(`Routing ${rule.id}: unknown boundary ${boundary}`);
-  for (const doc of ["package.json", ".vine/project.json", ...p.authority])
-    if (secret(doc, p.inputs.sensitive)) throw Error(`Secret cannot be authority: ${doc}`);
-    else if (!fs.existsSync(safe(root, doc)))
-      throw Error(`Missing authority ${doc}`);
   for (const input of p.inputs.extra)
-    if (secret(input, p.inputs.sensitive))
+    if (secret(canonical(input), p.inputs.sensitive))
       throw Error(`Secret cannot be a declared verification input: ${input}`);
-    else if (!fs.existsSync(safe(root, input)))
-      throw Error(`Missing declared input ${input}`);
-  if (p.evidenceDir !== ".cloudflare/vine-evidence")
-    throw Error("Unsupported evidence directory");
+    else if (!fs.existsSync(safe(root, input))) throw Error(`Missing declared input ${input}`);
+  if (p.evidenceDir !== ".cloudflare/vine-evidence") throw Error("Unsupported evidence directory");
   return p;
 }
 // Conservative path globs: wildcards include dotfiles, which own CI and policy.
@@ -213,83 +274,21 @@ export function secret(name, patterns = []) {
   )
     return true;
   return (
-    (/^(\.env(?:\.|$)|\.dev\.vars|credentials$|id_(rsa|ed25519)|.*\.(pem|key)$)/i.test(
-      base,
-    ) &&
+    (/^(\.env(?:\.|$)|\.dev\.vars|credentials$|id_(rsa|ed25519)|.*\.(pem|key)$)/i.test(base) &&
       !/\.example$/.test(base)) ||
     /(^|\/)(\.aws|\.ssh)(\/|$)/.test(name)
   );
 }
-export function manifest(root, p) {
-  const names = new Set(
-    git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
-      .split("\0")
-      .filter(Boolean),
-  );
-  const mandatory = new Set(["package.json", ".vine/project.json", ...p.authority]);
-  for (const input of [...p.inputs.extra, ...mandatory]) names.add(input);
-  for (const pattern of p.inputs.relevant) {
-    if (![...names].some((name) => !mandatory.has(name) && !secret(name, p.inputs.sensitive) &&
-        matches(name, pattern) &&
-        (p.inputs.extra.includes(name) || !p.inputs.exclude.some((excluded) => matches(name, excluded))) &&
-        (p.inputs.extra.includes(name) || p.inputs.include.some((included) => matches(name, included)))))
-      throw Error(`Relevant source/test coverage missing: ${pattern}`);
-  }
-  const entries = [];
-  for (const name of [...names].sort()) {
-    const declared = p.inputs.extra.includes(name) || mandatory.has(name);
-    if (
-      secret(name, p.inputs.sensitive) ||
-      (!declared && p.inputs.exclude.some((pattern) => matches(name, pattern)))
-    )
-      continue;
-    if (
-      !declared &&
-      !p.inputs.include.some((pattern) => matches(name, pattern))
-    )
-      continue;
-    const target = path.join(root, name);
-    let st;
-    try {
-      st = fs.lstatSync(target);
-    } catch (e) {
-      if (e.code === "ENOENT") {
-        entries.push({ path: name, kind: "deleted" });
-        continue;
-      }
-      throw e;
-    }
-    if (st.isSymbolicLink())
-      entries.push({
-        path: name,
-        kind: "symlink",
-        target: fs.readlinkSync(target),
-        mode: st.mode & 0o111,
-      });
-    else if (st.isFile()) {
-      // Refuse a symlink parent instead of reading outside the project.
-      safe(root, name);
-      entries.push({
-        path: name,
-        kind: "file",
-        digest: sha(fs.readFileSync(target)),
-        mode: st.mode & 0o111,
-      });
-    } else throw Error(`Non-file verification input ${name}`);
-  }
-  return { digest: sha(JSON.stringify(entries)), entries };
-}
+export { manifest } from "./snapshot.mjs";
 export function helperIdentity() {
-  const entries = [
-    ["SKILL.md", sha(fs.readFileSync(path.join(HERE, "../SKILL.md")))],
-  ];
-  for (const dir of ["scripts", "schemas", "references"])
-    for (const name of fs.readdirSync(path.join(HERE, "..", dir)).sort()) {
-      const f = path.join(HERE, "..", dir, name);
-      if (fs.statSync(f).isFile())
-        entries.push([`${dir}/${name}`, sha(fs.readFileSync(f))]);
-    }
-  return sha(JSON.stringify(entries));
+  // Editorial updates are tracked by the installer separately from evidence compatibility.
+  return sha(
+    JSON.stringify(
+      RUNTIME.filter((name) => name.startsWith("scripts/") || name.startsWith("schemas/")).map(
+        (name) => [name, sha(fs.readFileSync(safe(path.dirname(HERE), name)))],
+      ),
+    ),
+  );
 }
 export function executable(name) {
   for (const dir of (process.env.PATH ?? "").split(path.delimiter)) {
@@ -308,11 +307,4 @@ export function main(fn) {
       console.error(`VINE: ${e.message}`);
       process.exitCode = 1;
     });
-}
-
-export function isMain(url) {
-  return (
-    Boolean(process.argv[1]) &&
-    fileURLToPath(url) === path.resolve(process.argv[1])
-  );
 }

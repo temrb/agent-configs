@@ -1,20 +1,19 @@
-# Triage and transitions
+# Triage unexpected failures
 
-Identify expected and observed behavior, requirement authority, consequence and
-owning boundary. Reuse existing failures; strengthen only an identified gap.
-Separate pre-existing baseline failures from task regressions. Collection,
-compilation, missing bindings and unrelated failures are not behavioral red.
+Establish who defines the requirement, expected and observed behavior, impact
+and owning boundary. Distinguish baseline failures from regressions introduced
+by this change. Collection errors, compilation failures, missing bindings and
+unrelated failures leave behavioral reproduction unconfirmed.
 
-If reproduction is impossible or unsafe, record attempts, prerequisite limits
-and alternative evidence; leave red unconfirmed. If the fix predates the test,
-report that chronology. Optional baseline replay establishes discrimination only.
+If reproduction is unsafe or blocked, record the attempts, missing prerequisites
+and any alternative evidence. Use the [oracle guide](test-oracles.md) when a
+post-fix replay could resolve the uncertainty.
 
-For flakes, identify the invariant and instability cause, retaining protection
-while diagnosing. Quarantine needs reviewed replacement/repair, owner and expiry.
-A behavior change names the retired guarantee, requirement authority and
-replacement coverage or intentional absence; rationale is not maintainer review.
+For flakes, retain protection while identifying the invariant and the source of
+instability. Use the [coverage review rules](test-ownership.md) before
+quarantining a check or changing the guarantee.
 
-For unrelated valuable discoveries, save location, expected/observed behavior,
-consequence, evidence and reproduction status in the project's deferral record
-or local task notes. Continue the original scope. Do not automatically file
-external issues or add tests for incidental low-value observations.
+For valuable unrelated discoveries, save the location, expected and observed
+behavior, consequence, evidence and reproduction status in the project's
+deferral record or local task notes. Continue the original task. Avoid filing
+external issues or adding incidental tests without authorization.

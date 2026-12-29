@@ -1,116 +1,73 @@
-# Compatibility record
+# Compatibility and migration
 
-| Contract                 | Implemented / tested scope                                                     |
-| ------------------------ | ------------------------------------------------------------------------------ |
-| Helper/schema            | Helper 1.0.0; schema v1; unknown policy fields/versions rejected               |
-| Runtime                  | Node 24.19.0, Bun 1.4.2                                                        |
-| Source release           | Standalone Git commit identity; development installs explicitly provisional    |
-| Project policy           | `.vine/project.json`, application-owned commands and authority                 |
-| Evidence                 | Local diagnostics; CI run IDs are metadata, never authenticated trust          |
-| Operating mode           | Advisory/manual review; protected merge unverified                             |
-| Codex discovery          | Not yet tested in a fresh pinned client session                                |
-| Hooks / reviewer         | Omitted; no automatic execution or continuation                                |
-| Effectiveness evaluation | External held-out evaluation pending                                           |
+The [instruction workflow](../SKILL.md) works with project-owned checks.
+The optional Foundation helper is a standalone Linux profile. Its source
+identity is the reviewed Git commit and installed inventory. No plugin,
+hook, hosted service or automatic merge gate is part of VINE.
 
-Helpers use dependency-free ESM and the documented JSON Schema subset encoded
-by their schemas: types, enums, constants, required/properties, additional
-properties, arrays, string patterns and minimum lengths. Unsupported schema
-major versions fail; no claim of general JSON Schema implementation is made.
-Paths resolve relative to modules or explicit/ancestor project policy. Installed
-execution from a different cwd and roots containing spaces is covered by tests.
-Local symlink file identity is captured without following targets; symlink parent
-paths and unsafe runtime/report destinations fail closed.
+## V2 contracts
 
-Recheck this record after runner, schema, toolchain, CI, discovery or adapter
-changes. No client/runtime migration may silently treat incompatible evidence
-as passing. An updated schema contract requires versioning and migration docs.
+| Component | Supported contract |
+| --- | --- |
+| Helper and project | 2.0.0 with project, attempt and case schema 2 |
+| Capture | Adapter version 2, Node 24.19.0, Bun 1.4.2 |
+| Local installer | Inventory schema 1, checked separately from helper version |
+| Native reports | [Runner contracts](../references/foundation.md#native-runner-requirements), including workerd format 1 and sealed manifest format 1 |
+| Trust | Advisory local evidence with independent input policy and base for completion |
+| CI and client | CI IDs are labels. Project acceptance and model activation require separate evidence. |
 
-Verification path globs support `*`, `**` and `?`, including dotfiles and newline
-filenames; other characters are literal. Hidden policy and CI inputs are covered
-by regression fixtures.
+The dependency-free validator implements only the keywords used here,
+including types, enum, const, properties, required, additional properties,
+arrays, patterns and minimum lengths. Keep the pre/post manifest definitions
+aligned. Unsupported schema versions and unknown fields are rejected. Revisit
+these contracts after changes to the execution environment or client.
 
-Historical development provenance: reusable baseline
-`d5dfeba5ed495ab2087714c87083f17d0bbe09d3`, application baseline
-`b4ba3c317e255b2400ab0ace866e6339fd08e6ca`. VINE was added in repository commit
-`cfd2f28`; use the reviewed source checkout's full Git commit for an installation,
-with actual runtime file digests in each consumer's inventory and attempts.
-Local mechanics validation date: 2026-10-11. Last
-independent effectiveness evaluation: none. The initial implementation supports
-the Bun/Node tuple and Foundation report formats above; broader project/runtime
-compatibility requires its own policy and compatibility proof before adoption.
+## Upgrading a project from v1
 
-The instruction workflow can be used without these helpers. The optional helper
-profile uses Bun package scripts, `FOUNDATION_EVIDENCE_DIR`, Cloudflare artifact
-paths and Foundation removal-report identities. It is not a general runner for
-every repository. Node/Bun pins belong to this profile and its CI tests; shared
-repository generation and validation require only Python.
+1. Keep task evidence, the old runtime, its ownership inventory and the
+   independently approved policy available for rollback. Update from a
+   reviewed source using the [installer](installation.md). Inventory version
+   1 remains readable. The installer never rewrites project policy.
+2. Start with the existing policy and compare it with the
+   [v2 example](../references/project.example.json). Set `schemaVersion` to
+   `2` and `helperVersion` to `"2.0.0"`. Remove `scopes.targeted`. Keep
+   nonempty `routine` and `full` lists. The latter can be requested in addition
+   to task routing using `--full true`. Declare passive documentation narrowly.
+   Use `instructionPaths` for additional instruction names or trees.
+3. Review every required input, sensitive glob and authority path. Use one
+   canonical spelling without `./`, repeated slashes or parent traversal.
+   For cases, add `inputs.implementation` globs for production code, excluding
+   test code and fixtures. Include test sources in the case overlay.
+4. For each Vitest or Playwright report, review the full project's scenario
+   inventory and declare `expectedTests`. Old unqualified IDs may change.
+   Install the matching helper before collecting Vitest evidence. For a built
+   suite, declare the [build producer and seal link](../references/foundation.md#built-artifacts).
+   Coordinate the seal field with the project build owner. The previous
+   artifact-only format cannot prove a current-source build.
+5. Obtain a fresh independently approved policy digest. Re-run the checks
+   and regenerate cases with [the case generator](../scripts/cases.mjs).
+   Keep v1 records for review only. Do not edit old versions or digests to
+   make attempts current. Use `--diagnostic true` while preparing a migration.
 
-Available local CLI: `codex-cli 0.162.1` (`--version` only). This identifies an
-installed executable; it does not establish discovery, activation, hooks or
-permission enforcement in the active client.
+## Local evidence
 
-## Audit corrections and policy migration
+The 2026-12-29 verification used the pinned runtime on Linux. The lifecycle
+suite exercises real Git and Bun, installed execution from a foreign working
+directory, nested Git roots, linked entrypoints, staged and untracked files,
+rollback, concurrent installation, and a replay from a second checkout.
+The installed guide's example is executed from its fenced shell commands.
 
-The optional helper supports the Foundation-compatible profile on Linux with the
-pinned runtime above. Windows runtime compatibility, fresh client discovery,
-real consumer integration, and effectiveness remain unverified.
+The optional integration suite uses Vitest 4.1.12 and Playwright Test 1.64.1
+with real JSON reporters and no browser. Projects containing a literal `#`
+in their root name failed Vitest collection in this environment. VINE treated
+that as incomplete. The live runner fixtures use paths containing spaces.
+The core lifecycle tests also cover paths containing `#`.
 
-Existing v1 policies must add `inputs.relevant`: nonempty source/test globs
-reviewed by the application owner. Every glob must match an included, nonsecret
-input outside the mandatory controls. Tracked deletions remain fingerprinted.
-`package.json`, `.vine/project.json`, and all authority files are always captured,
-even when include/exclude rules omit them. Routine and full scopes must be
-nonempty. Existing attempts without the mandatory controls or historical policy
-snapshot require replay. This tightens the experimental v1 contract before release.
-
-Completion CLI calls require both `--trusted-policy FILE` and
-`--trusted-policy-sha256 SHA256`. The maintainer or trusted CI configuration must
-supply the digest from an independently reviewed immutable policy revision,
-outside candidate-controlled scripts and evidence. A candidate-authored file or
-digest does not establish approval. Any policy change requires an explicit new
-approved digest. The CLI records that baseline identity; provenance remains the
-caller's trust responsibility. Use `--diagnostic true` for local inspection;
-the exported `verify()` and `verifyCase()` functions provide diagnostics only,
-never independent acceptance. Diagnostic exit success is not completion approval.
-
-`documentationPaths` explicitly permits passive documentation globs; absent or
-unknown paths select routine checks. Agent instruction filenames and agent
-configuration trees always select routine checks even if a broad glob matches.
-Each built suite must declare nonempty `expectedBoundaries` and an artifact.
-These are smoke execution identities, separate from applicability `boundaries`,
-which select suites. Reports must contain exactly the expected identities;
-additional, missing, duplicate, and empty identities fail. Sealed artifacts must
-inventory all release files except the root manifest itself.
-
-Vitest supports one configured JSON destination per suite, including nested
-paths. Red attempts capture `policy.json` alongside native evidence and validate
-commands, report inventory, policy digest, helper identity and runtime against
-that historical contract. The final fixture paths and digest in the case record
-identify the reproducer overlay; both attempts must include that exact overlay.
-Independent review must approve the overlay and its setup. A different historical
-helper requires replay with the current helper; arbitrary old helper versions are
-not supported. Historical report paths may differ from green report paths.
-
-Sensitive patch paths are listed without reading or hashing their contents.
-`patchIdentityComplete: false` means `patchDigest` cannot bind the entire proposal;
-exception requests then fail and require independent protected review/binding.
-
-### Local audit tightening (2026-10-11)
-
-The experimental v1 policy now requires a `category` on each suite: `command`
-for static/process checks or `behavioral` for scenario evidence. Existing policies
-must add this field and receive a new independently approved digest; prior
-attempts require replay because helper and policy identities change. No shipped
-VINE plugin or generated consumer exists in this repository.
-
-Completion additionally requires an independently supplied `--trusted-base` full
-commit identity and always derives task routing. Direct scopes remain available
-with `--diagnostic true`. Custom sensitive paths use optional `inputs.sensitive`
-globs. Changed unclassified input omissions fail task verification; explicit
-exclusions remain visible. See the canonical [execution contract](../references/verification-evidence.md)
-for routing, evidence categories, wrapper exit behavior and case constraints.
-
-The local lifecycle tests use real Git and Bun processes with synthetic native
-reports. They verify installed execution from another cwd, not genuine Vitest,
-Playwright or Foundation consumer interoperability. No network dependencies
-were installed during this audit; those integration claims remain unverified.
+Codex CLI 0.180.0 returned one enabled repository entry after a clean
+install and after both v2 replacement and v1-to-v2 upgrade. Two disposable
+projects and fresh profiles returned no VINE entry before install or after
+removal. All 22 runtime files matched the local v2 candidate. These
+`skills/list` checks cover repository discovery only. A production Foundation
+deployment, other operating systems, independent behavior grading, and
+cross-client discovery remain unverified. See [evaluation](evaluation.md)
+for repeatable checks and promotion criteria.

@@ -43,6 +43,12 @@ providers use their official guidance when it can be verified. Model-neutral
 targets use the shared provider-neutral rules without importing provider-specific
 assumptions.
 
+Prefine can read context you reference or authorize for refinement. A reference
+can supply facts and requirements you adopt, but it cannot grant access to
+other sources or add unrelated instructions to the prompt. The deliverable is
+one ready-to-use prompt. Host warnings, tool activity, approval requests, and
+required disclosures remain visible according to the host's rules.
+
 These are documented client procedures, not automated client compatibility
 claims. CI checks file portability, Git checkout, structure, and synchronization.
 For a manual client smoke check, verify Prefine is discovered. Use “Write a

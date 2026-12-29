@@ -21,7 +21,6 @@ The distribution paths have different owners:
 | --- | --- | --- |
 | Prefine skill/plugin | `agents/skills/prefine/`, plugin metadata and recipe | [Recipe](../agents/plugins/prefine/build.json) copies `SKILL.md` and renders the Codex manifest. [Inventory](../agents/plugins/prefine/.generated.json) owns exactly those output roots. |
 | VINE standalone skill | `agents/skills/vine/` | [Installer](../agents/skills/vine/scripts/install.mjs) copies 14 explicit runtime files into a consumer's `.agents/skills/vine/`; `.vine/install.json` records ownership, commit, bytes and modes. Docs/tests/research stay in source. |
-| Native client configs | `agents/configs/<platform>/` | Platform validators check native syntax and bounded path/runtime rules; installation remains an explicit client-owned copy/merge. |
 
 [repo-build.json](../repo-build.json) registers only the plugin collection.
 There is no VINE plugin, generated VINE bundle, repository `.vine/project.json`,
@@ -74,9 +73,9 @@ runs**, not six independent CI checks. The `check` job has six *steps*:
 | `actions/checkout@v4` | Supplies the checkout being checked. | Setup, not a validation check; applies to all assets. |
 | `actions/setup-python@v5` | Selects each declared supported Python version. | Setup, not a validation check; VINE helpers do not use Python. |
 | `scripts/check_docs.py` | Existing local Markdown paths and heading anchors throughout README, docs and agent trees. | Asset validation also checks skill links and now plugin package links, but does not replace repository-wide documentation discovery. |
-| `unittest discover -s tests` | Tests tooling behavior, including rejected inputs, ownership, rollback, portability and config rules; now also dispatches skill-owned Python suites. | Uses synthetic failures that a valid real checkout cannot exercise. Mostly predates VINE; no Node/Bun dependency. |
-| `scripts/repo.py validate` | Checks actual canonical skills, plugins, bundled skills/manifests and native configs against supported contracts. | Tests validate the validators; this command validates the current assets. Shares manifest checks with rendering and link checks with documentation. |
-| `scripts/repo.py sync --check` | Re-renders recipes, checks inventories, ownership and exact output bytes/types/modes without writing. | A valid but stale generated instruction/manifest can pass asset validation and fail here. Does not validate every canonical config or skill. |
+| `unittest discover -s tests` | Tests tooling behavior, including rejected inputs, ownership, rollback and portability. Also dispatches skill-owned Python suites. | Uses synthetic failures that a valid real checkout cannot exercise. Mostly predates VINE; no Node/Bun dependency. |
+| `scripts/repo.py validate` | Checks canonical skills, plugins, bundled skills and manifests against supported contracts. | Tests validate the validators; this command validates the current assets. Shares manifest checks with rendering and link checks with documentation. |
+| `scripts/repo.py sync --check` | Re-renders recipes, checks inventories, ownership and exact output bytes/types/modes without writing. | A valid but stale generated instruction/manifest can pass asset validation and fail here. Does not validate every canonical skill. |
 
 The separate `vine` job has checkout, Node setup, Bun setup and one test command:
 `node --test agents/skills/vine/tests/*.test.mjs`. It protects the shipped helper
@@ -108,8 +107,7 @@ were inspected, so the number of externally required status checks is unknown.
    `.codex/`, contradicting the explicit maintained/installed boundary.
    [Inventory discovery](../scripts/repo.py) now prunes that local tree while
    still rejecting forgotten inventories elsewhere. The regression demonstrated
-   rejection before the fix and preservation after it. Canonical nested Codex
-   configuration remains in validation scope.
+   rejection before the fix and preservation after it.
 
 3. **Medium: shared validation owned Prefine-specific evaluator data.**
    `skill()` constructed `tests/fixtures/prefine-behavior.json` for every skill.

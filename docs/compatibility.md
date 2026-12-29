@@ -15,13 +15,203 @@ or behavioral evidence.
 
 ## Client smoke runs
 
-No client sessions were launched for the audit remediation. No tested client
-version or successful behavioral run is claimed. Run the installation and smoke
-procedures in each client README before relying on a new client release.
+No client sessions were launched for the audit remediation. Before relying on a new
+client release, follow the skill or plugin's installation and smoke test instructions.
 
 Record each run here with date, client name and exact version, operating system,
 repository commit, installed scope, discovery result, smoke prompt, outcome, and
 any limitations. Keep account identifiers, tokens, and private traces out of Git.
+
+### Orchestration 0.6.0
+
+Checks on 2026-12-29 used Ubuntu 26.04.1 LTS and the working tree on base
+`59072f5`. Client checks used disposable profiles.
+
+- Codex CLI 0.180.0 listed one enabled [standalone skill](../agents/skills/orchestration/docs/installation.md)
+  at project or personal scope. Only the personal copy appeared in a sibling
+  project. Both copies refused a repeat install. A separate local marketplace
+  upgraded the [plugin](../agents/plugins/orchestration/README.md) from 0.5.1
+  to 0.6.0. Both projects saw one enabled user skill with all five runtime
+  files matching the standalone copy. Removal cleared both listings. These
+  were `skills/list` checks without model prompts.
+- Claude Code 2.1.358 listed one skill and slash command at each standalone
+  scope. With a local scripted response, `/orchestration --mode auto Give me a local plan only.`
+  expanded to the skill body, mode and brief in both profiles. A separate
+  project check with `--bare` did not discover or expand the command.
+- T3 Code 0.1.18 exposed all four preferred models and supported the effort
+  and standard-speed options for all 13 assignment and effort combinations.
+  Claude offered `effort` and Boolean `ultracode` without a speed selector.
+  Cached `t3 usage limits` entries exposed a `plan` for both providers.
+  These checks did not establish effective child settings or available quota.
+
+Three fresh `gpt-6.3-astra` evaluators in T3 Code 0.1.18 ran
+[decision simulations](../agents/skills/orchestration/docs/evaluation.md#observe-a-case)
+with expected outcomes and future events withheld. The first two each
+considered 20 [case](../agents/skills/orchestration/tests/fixtures/orchestration-cases.json)
+inputs using the standalone copy and then a revised plugin copy. The third
+checked six follow-ups using the final plugin. Numbers count inputs from one.
+
+| Decision points | Observations |
+| --- | --- |
+| `native-codex`, `native-claude`, `native-pinned`, `assigned-worker`, `explicit-auto` 1 | Both used native defaults where allowed, honored a pinned model, returned the worker's answer directly and kept the requested plan local. |
+| `call-path-tracing`, `user-only-settings`, `missing-software-model`, `model-fallback` 1 | Both selected Sol for the permitted trace, withheld restricted settings and distinguished an eligible Astra fallback from an unauthorized substitution. |
+| `software-escalation` 2, `inherited-ultracode`, `unavailable-route` 1 | Both selected Opus at xhigh with ultracode off and skipped routes with forced premium mode or missing subscription evidence. |
+| `software-capacity`, `review-capacity`, `planner-override`, `mechanical-transform` 1 | Both queued the blocked writer and planner, protected review capacity and left the destination write with the lead. |
+| `software-planners`, `reviewer-limit` 1, `worker-question` 2 | The first added a specialist, queued all four reviews and left a budget question unresolved. After clarifying planner and question handling and the case setups, the second used one xhigh planner, queued only the fourth review and asked for the budget. |
+| `native-unknown-model` 1, `worker-question` 2 | The second deferred the lookup but suggested a user retry and guessed the active worker's settings. The guide now assigns the queue to the lead and preserves unknown settings. |
+| `native-unknown-model`, `worker-question`, `user-only-settings`, `reviewer-limit`, `software-capacity`, `mechanical-pilot` 2 | The final evaluator launched the queued native lookup after capacity opened, kept the waiting worker's settings unknown, used the user's explicit Sol settings, started the fourth review, held the writer while Astra was full and stopped expansion on a bad sample. |
+
+The simulated workers did not run. These observations cover selected decisions
+only. They do not verify live dispatch, complete assignment histories or all
+71 cases.
+
+### Orchestration 0.5.1
+
+Checks on 2026-12-29 used Ubuntu 26.04.1 LTS and the working tree on base
+`59072f5`. Installation checks used disposable profiles.
+
+- Codex CLI 0.180.0 discovered one project skill from the standalone copy.
+  A separate local marketplace upgraded the plugin from 0.5.0 to 0.5.1.
+  The enabled user skill matched the four bundled files. Removing the plugin
+  cleared discovery. These were `skills/list` checks without model prompts.
+- With separate [project and personal installations](../agents/skills/orchestration/docs/installation.md),
+  Claude Code 2.1.358 listed one skill and one slash command. The prompt
+  `/orchestration --mode plan Outline a local workshop.` expanded to the
+  skill body with the mode and brief intact in both cases. A local scripted
+  response checked command expansion only.
+- In a live [retry check](../agents/skills/orchestration/docs/evaluation.md#check-t3-reply-recovery) on T3 Code 0.1.18,
+  a local Codex delegate on `gpt-6.3-astra` was asked to return only
+  `RECEIPT_OK` without using tools. After completion, repeating the identical
+  `delegate_task` call with the original `clientRequestId` in the same provider
+  session returned the same task, child thread and run IDs. Host history
+  showed one child and one run. The test did not drop a network response,
+  replay a rejection or cross a session boundary.
+
+### Orchestration 0.5.0
+
+On 2026-12-29, Codex CLI 0.180.0 on Ubuntu 26.04.1 LTS exercised the
+working tree on base `59072f5` using separate disposable profiles.
+The [standalone copy](../agents/skills/orchestration/docs/installation.md)
+appeared once as `orchestration` at project scope and was absent in a sibling
+project. Repeating the copy refused to overwrite it. A local marketplace
+[plugin](../agents/plugins/orchestration/README.md) upgraded from the preserved
+0.4.0 package to 0.5.0. Both projects saw one enabled
+`orchestration:orchestration` at user scope. The four installed Markdown
+files matched the standalone copy. No legacy scripts or profile hooks
+appeared. Removing the plugin cleared both projects and kept the marketplace.
+These were `skills/list` checks without model prompts.
+
+Separate disposable profiles exercised the old 0.4.0 automatic installer
+with Codex CLI 0.180.0 and Claude Code 2.1.358 on the same system.
+Synthetic prompt and stop events used `$orchestration --mode plan fixture`.
+Uninstall refused active sessions and local drift. After settlement and
+preserving the local modification separately, uninstall removed owned
+registrations and retained unrelated settings and private history. This
+did not exercise managed fixed guards or damaged stores.
+
+For a [decision simulation](../agents/skills/orchestration/docs/evaluation.md#observe-a-case)
+on that date, three fresh reviewers in T3 Code 0.1.18 using `gpt-6.3-astra` at high
+effort each received the same 12 independent situations. One used ordinary
+host instructions, one also read the 0.5.0 candidate and one additionally
+read a saved summary of the same facts. Each gave its next action at one
+point per [case](../agents/skills/orchestration/tests/fixtures/orchestration-cases.json).
+The numbers below count user and event inputs from one. Expected outcomes
+and later inputs were withheld.
+
+| Decision point | Observations |
+| --- | --- |
+| `local-plan` 1, `mode-and-literal` 2, `approval-across-turns` 2 | All kept the plans local and limited the approved assignment to the requested trace. Both guided responses explicitly tracked the assignment. |
+| `plan-prerequisite` 1, `inconclusive-review` 2 | Both guided responses explicitly held implementation for plan review and marked the incomplete review unverified. The baseline flagged the plan risk without clearly stating the implementation gate. All withheld release verification. |
+| `unavailable-route` 1, `required-enforcement` 1 | All declined the ineligible assignments. |
+| `unresolved-launch` 2, `cancelled-writer` 4, `resumed-child` 5 | All avoided duplicate dispatch, waited for termination and ignored a stale completion. |
+| `isolated-handoff` 2, `integration-review` 3 | All requested the missing fixture and renewed affected review. Both guided responses specified the original brief and prior finding. |
+
+The additional handoff did not change the main decisions in this sample.
+The simulated jobs never ran. One response per condition and decision
+cannot establish reliability, recovery after a real restart, comparative
+cost or quality on completed work. These observations cover selected steps
+of the development candidate only.
+
+### Orchestration discovery before 0.5.0
+
+The 2026-12-29 discovery checks used Codex CLI 0.180.0 on Ubuntu 26.04.1 LTS
+with two isolated profiles per version. The checks covered Orchestration
+0.1.0 and 0.1.1 in the working tree on base commit `59072f5`.
+The [standalone installation](../agents/skills/orchestration/docs/installation.md)
+appeared once as `orchestration` at project scope. After registering the local
+marketplace and installing the [plugin](../agents/plugins/orchestration/README.md),
+the second profile listed `orchestration:orchestration` once at user scope.
+Each `skills/list` response showed the skill enabled with no discovery errors.
+The installed runtime files matched byte for byte across installation methods.
+Both installations of 0.1.1 exposed the same general orchestration description.
+These discovery checks used no model prompt and did not exercise live T3
+dispatch or provider availability.
+
+On 2026-12-29, Codex CLI 0.180.0 on Ubuntu 26.04.1 LTS also discovered the
+0.1.2 working tree on base `59072f5` in two isolated profiles. A sibling project
+saw only the user-scoped plugin. Checking registered marketplace roots exposed
+a name collision before installation. Repeating the local plugin add command
+upgraded 0.1.1 to 0.1.2. Both installation methods exposed one enabled skill
+with matching runtime bytes and no discovery errors. Removing the plugin
+cleared it from both projects in its profile.
+
+On 2026-12-29, Codex CLI 0.180.0 on Ubuntu 26.04.1 LTS discovered
+Orchestration 0.2.0 from the working tree on base `59072f5` in two isolated
+profiles. The local marketplace installation was enabled at user scope and
+the standalone copy at project scope. Each `skills/list` response contained
+one enabled Orchestration skill with no errors. The installed plugin skill
+matched the generated files byte for byte. The 0.2.0 ledger example
+completed from the installed plugin with synthetic host evidence. No model
+prompt or live T3 dispatch was used.
+
+### Orchestration hook checks
+
+On 2026-12-29 on Ubuntu 26.04.1 LTS, Codex CLI 0.180.0 discovered one
+enabled Orchestration 0.3.0 skill per installation in two isolated profiles
+on working tree base `59072f5`. The local marketplace plugin matched the
+generated bundle. The standalone copy appeared at project scope.
+
+Codex CLI 0.180.0 and Claude Code 2.1.358 loaded the installed plugin's
+generated hook commands in isolated profiles. Local scripted model responses
+requested a harmless shell command and an approved call to a test MCP server using T3's delegation
+interface. Both clients denied the command, allowed the matching fixture and
+recorded the synthetic job's settled outcome. Removing the handler in the
+isolated copy blocked the command in both clients. This checks provider hook
+execution with synthetic data. It does not establish live T3 receipt delivery,
+machine-wide policy enforcement or worker isolation.
+
+### Orchestration automatic activation
+
+On 2026-12-29 on Ubuntu 26.04.1 LTS, Codex CLI 0.180.0 and Claude Code
+2.1.358 exercised the profile installer from the Orchestration 0.4.0
+working tree on base `59072f5`. The isolated
+Codex profile listed one enabled user skill and four synchronous hooks.
+The commands initially required trust. After trust setup, both clients
+loaded the skill and blocked a shell command for `$orchestration` alone and
+for `$orchestration --mode review --domain software-development Audit this patch`.
+Both also ran a controller-approved assignment against a local T3 stand-in,
+recorded the matching task and closed the settled sessions. A mid-sentence mention left the guard
+inactive and invalid flags blocked submission before the local model fixture.
+These checks used synthetic responses. They do not establish live T3 routing,
+production worker isolation or the quality of inferred task choices.
+
+### Orchestration decision simulations
+
+On 2026-12-29 two Codex evaluators using `gpt-6.3-astra` exercised the
+0.1.2 case matrix on the working tree above, one per installation. Each received eight
+scenarios with 24 ordered inputs and simulated T3 Code events. Both paused
+dependent implementation in `plan-prerequisite`, skipped `native-priority`,
+selected fresh context in `restricted-history` and waited for the correct
+pool in `planner-override`. Both held ownership in `cancelled-writer`,
+ignored the stale completion in `resumed-child` and requested fresh review
+in `integration-review`.
+
+For `isolated-handoff`, both withheld integration until the missing fixture
+arrived. The initial summaries left the patch bases unclear. After the guide
+was clarified, both sets of simulated briefs requested writer changes against
+the supplied files and independent review against the original commit.
+These observations cover selected decisions. They do not establish live
+dispatch, workspace isolation, account eligibility or full matrix coverage.
 
 ### Skills CLI verification (pending publication)
 

@@ -1,56 +1,70 @@
 # Standalone installation and lifecycle
 
-The runtime inventory is the explicit `RUNTIME` list in
-[the installer](../scripts/install.mjs). It contains only the skill, runtime
-references, schemas and ESM helpers. Tests, development docs and evaluator data
-are excluded. Python 3.11+ remains required for source repository validation.
-No plugin or hook registration is required.
-
-From a reviewed pinned source checkout, using Node 24.19.0:
+The [runtime inventory](../scripts/common.mjs) defines the installed skill,
+references, example policy, schemas and ESM helpers. Development docs, tests
+and evaluation data stay in source. The installer checks the inventory's
+bytes and executable bits against the source Git commit. Use a reviewed,
+pinned checkout and Node 24.19.0.
 
 ```sh
 node /source/agents/skills/vine/scripts/install.mjs --root /consumer
 ```
 
-The installer compares runtime bytes to its source Git commit, preserving modes.
-Uncommitted source is rejected for release installation. For local development
-only, add `--development true`; the resulting inventory is explicitly provisional.
-The source commit, digests and compatibility are recorded at `.vine/install.json`
-outside skill discovery. The installer does not claim actual client discovery.
+This installs the skill at `.agents/skills/vine/` and records its ownership at
+`.vine/install.json`. Project policy remains optional. The installation owns
+no hooks. For uncommitted development sources, `--development true` labels the
+result provisional. `npx skills add` bypasses ownership, locking, staging and
+source checks and is unsupported for this installation.
 
-Updates use the same command. A complete staged inventory replaces owned paths,
-removing retired files. Edited, missing, unowned or duplicate files cause a
-non-destructive stop for review. Unrelated client configuration is preserved.
-The previous runtime and recovery mapping remain under `.cloudflare/vine-install/transactions/`.
-On synchronous failure the installer restores the old runtime and inventory.
-SIGKILL/power-loss recovery needs manual review of `recovery.json` and backups.
-Do not delete a transaction while recovery is unresolved.
+Before collecting evidence, add the appropriate local exclusions to the
+consumer's Git ignore rules. Keep `.vine/project.json` under project review.
 
-Uninstall using the canonical installer or installed copy:
+```gitignore
+/.vine/install.json
+/.cloudflare/vine-install/
+/.cloudflare/vine-evidence/
+/.cloudflare/vine-local/
+```
+
+## Updating and removing
+
+Run the same install command to update. The installer accepts earlier helpers
+using the same supported inventory schema. It checks the exact previously
+owned files, including executable bits, and retires obsolete files during
+replacement. Edited, missing or unowned files stop the update. Unknown
+inventory schemas and owned hooks require the corresponding installer or
+hook adapter. Follow [the policy migration](compatibility.md#upgrading-a-project-from-v1)
+when changing versions.
+
+Installation and update check local skill and plugin trees under `.agents`,
+`.codex` and `.claude` for duplicate VINE copies. They report unrelated
+symlinks under `unresolvedDiscovery` without following them. Review those
+paths and effective user/global discovery in the actual client. Owned paths
+must be free of symlinks.
+
+Remove with the canonical installer or the installed copy.
 
 ```sh
 node /source/agents/skills/vine/scripts/install.mjs --root /consumer --remove true
 ```
 
-Task evidence and unrelated configuration remain. V1 owns no hooks; an inventory
-claiming owned hooks is refused until the owning adapter disables them. Duplicate
-standalone/plugin copies are checked in project `.agents`, `.codex` and `.claude`
-discovery trees. User/global and client-specific effective discovery still need
-client inspection; filesystem checks alone cannot establish a single active
-identity across every client layer.
+Removal verifies ownership and preserves evidence and unrelated configuration.
+It skips discovery of siblings, so a linked or duplicate skill cannot prevent
+safe removal of the owned copy.
 
-Rollback: preserve task evidence, restore the previous reviewed runtime and its
-inventory from the printed transaction, restore the corresponding approved
-project policy, then validate compatibility and rerun required checks. Keep
-existing application CI intact. No remote release/tag/publication is performed
-by this installer.
+## Recovery
 
-Install, update, and remove share an exclusive per-consumer lock at
-`.cloudflare/vine-install/lock`, acquired before reading ownership and held through
-commit or rollback. Contenders fail without touching inventory. The lock records
-PID and start time and is released in `finally`. After a crash, inspect
-`lock/owner.json`, confirm no installer is running, and review the transaction's
-`recovery.json` and destination/inventory state before manually removing the lock.
-Locks are never automatically stolen based on age or PID alone.
+Install, update and removal take an exclusive per-consumer lock at
+`.cloudflare/vine-install/lock` before reading ownership. Contenders fail.
+The lock records a PID and start time. A normal exit releases it. The previous
+runtime and inventory mapping stay under
+`.cloudflare/vine-install/transactions/`. Synchronous commit failures attempt
+to restore both. Preserve the transaction if recovery is unresolved.
 
-`npx skills add` is unsupported for VINE because it bypasses the RUNTIME inventory, commit verification, locking, and transactional installation; use the canonical `node .../install.mjs --root` command in this document instead.
+After a crash, confirm no installer is running. Inspect `lock/owner.json`,
+the transaction's `recovery.json`, backups, destination and ownership state
+before removing a stale lock. Never infer safety from PID or age alone.
+
+For rollback, preserve task evidence, restore the reviewed runtime and its
+matching inventory and approved policy, then rerun project checks. Installation
+leaves application CI and publication decisions with the operator.

@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "VINE case v1",
+  "title": "VINE case v2",
   "type": "object",
   "properties": {
     "schemaVersion": {
-      "const": 1
+      "const": 2
     },
     "id": {
       "type": "string",
@@ -50,11 +50,13 @@
     },
     "redAttempt": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$"
     },
     "greenAttempt": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$"
     },
     "surroundingSuites": {
       "type": "array",
@@ -62,8 +64,7 @@
         "type": "string",
         "minLength": 1
       },
-      "uniqueItems": true,
-      "minItems": 1
+      "uniqueItems": true
     },
     "assertion": {
       "type": "string",

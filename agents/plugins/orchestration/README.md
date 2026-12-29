@@ -1,0 +1,70 @@
+# Orchestration
+
+Ask for orchestration or delegation to plan work, coordinate assignments and verify the combined result. The current parent leads the work. You can limit a request to planning or review.
+
+The package contains [portable metadata](plugin.json), a [Codex compatibility manifest](.codex-plugin/plugin.json) and the [Orchestration skill](skills/orchestration/SKILL.md) with its [runtime references](skills/orchestration/references/).
+
+## Client requirements
+
+The plugin targets Codex clients with local plugin support. [Shared coordination](skills/orchestration/references/coordination.md) applies across tasks. The [software development guide](skills/orchestration/references/domains/software-development.md) defines worker models, effort, concurrency and review requirements for software work. Other outcomes keep their own settings and share overall capacity and budgets.
+
+[T3 Code](skills/orchestration/references/hosts/t3-code.md) controls dispatch in its sessions. Standalone Codex can use [native workers](skills/orchestration/references/hosts/native.md) and their configured defaults when preferred settings are unavailable. The lead discloses substitutions and missing coverage. Installing the plugin cannot enable providers, change billing or enforce limits across threads. Client discovery and live dispatch require separate verification.
+
+This package contains instructions and references only. The lead tracks ownership and verification in the current plan and uses host task records. No Python installation, database or provider hooks are required. If the user requires technical enforcement, use an authorized host that provides it.
+
+## Install from a local marketplace
+
+The marketplace source lives in a project. Codex CLI installs the plugin **for the user profile**, so other projects under that profile can discover it too. For project-only use, copy the [bundled skill directory](skills/orchestration/) to the project's `.agents/skills/orchestration/` and skip plugin installation. Keep one copy in scope.
+
+1. Copy this entire directory, including hidden files, to `plugins/orchestration/` in the target project. The package is ready to use from a checkout.
+2. Run `codex plugin marketplace list` and compare names and root paths. For a new marketplace choose a name unique to this profile, such as `workshop-tools`. If another project has that name, choose a different one. Running commands from a different directory does not change a registered name's source.
+3. In the project's `.agents/plugins/marketplace.json`, add the following entry to the `plugins` array. For a new marketplace, give the containing object the chosen `name` and a `plugins` array. For an existing marketplace, preserve its name and other entries.
+
+   ```json
+   {
+     "name": "orchestration",
+     "source": {
+       "source": "local",
+       "path": "./plugins/orchestration"
+     },
+     "policy": {
+       "installation": "AVAILABLE",
+       "authentication": "ON_INSTALL"
+     },
+     "category": "Productivity"
+   }
+   ```
+
+4. From the project root, run `codex plugin marketplace add .` unless the name is already registered **at this root**. Run `codex plugin marketplace list` again. Proceed only when the name resolves to the intended root. Substitute your marketplace name for `workshop-tools` throughout.
+
+   ```sh
+   codex plugin add orchestration@workshop-tools
+   codex plugin list --marketplace workshop-tools
+   ```
+
+5. Confirm the source path, installed version and enabled status, then start a new session.
+
+## Update or remove
+
+If you tested an earlier build with hooks, settle outstanding work and preserve private state before removing its registrations separately. Marketplace updates leave profile hooks in place.
+
+For a local update, verify the registered root, replace the complete package there with the new release and repeat the two plugin commands in step 4. Check the new version and start a fresh session. The marketplace upgrade command applies to Git sources.
+
+Run `codex plugin remove orchestration@workshop-tools` to remove the plugin from the profile. Leave the marketplace registered if other plugins use it. Start a fresh session and check discovery.
+
+## Use and smoke check
+
+In a disposable project, confirm one enabled `orchestration:orchestration` skill. Invoke it with `$orchestration:orchestration` and optionally `--mode auto` (the default), `--mode plan`, `--mode review` or `--mode delivery`. Alternatively try these requests in separate sessions.
+
+- “Orchestrate planning for a workshop. Use only the current lead. Stop after the plan and open decisions.” Expect a plan without software checks, edits or child launches.
+- “Review this proposal.” A review request alone should leave orchestration inactive.
+
+### Independent review
+
+**Review mode launches an independent reviewer by default** when authorized and available. This uses worker capacity and quota. Say “use only the lead” to keep review local.
+
+With an authorized route, ask “Delegate a read-only review of the current code changes. Report findings, evidence and coverage gaps.” Check the trace for independent review of the correct revision and no edits. If the required route is unavailable, expect the lead to identify the gap.
+
+## Maintain
+
+Edit the canonical skill under `agents/skills/orchestration/` and the plugin's [metadata](plugin.json) and [recipe](build.json) in the repository. Run `python3 scripts/repo.py sync` from the repository root to regenerate the bundled skill, Codex manifest and ownership inventory.

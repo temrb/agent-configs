@@ -1,7 +1,7 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "prefine",
-	"version": "0.2.5",
+	"version": "0.2.6",
 	"description": "A prompt compiler with a default OpenAI target that refines or explicitly expands draft prompts without executing the underlying task.",
 	"author": {
 		"name": "Plugin owner"
@@ -11,7 +11,7 @@
 			"interface": {
 				"displayName": "Prefine",
 				"shortDescription": "Refine and expand prompts",
-				"longDescription": "Turn rough drafts into lean instructional prompts without executing the underlying task. Uses the default OpenAI target unless explicitly overridden by a model, provider, or model-neutral selector. Supports OpenAI, Anthropic / Claude, other providers, and model-neutral prompts; resolves current official prompting guidance when applicable; preserves scope in Refine mode and adds requirements only when Expand is explicitly requested. The final output is only the compiled prompt.",
+				"longDescription": "Turn a rough draft into one ready-to-use instructional prompt without executing the underlying task. Prefine uses the default OpenAI target unless you select a model, provider, or model-neutral target. It consults current official prompting guidance for OpenAI, Anthropic / Claude, and other providers when applicable. Refine preserves scope. Expand adds supporting requirements only when explicitly requested.",
 				"developerName": "Plugin owner",
 				"category": "Productivity",
 				"capabilities": [],

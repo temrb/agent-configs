@@ -1,20 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "VINE attempt v1",
+  "title": "VINE attempt v2",
   "type": "object",
   "properties": {
     "schemaVersion": {
-      "const": 1
+      "const": 2
     },
     "helperVersion": {
-      "const": "1.0.0"
+      "const": "2.0.0"
     },
     "helperDigest": {
       "type": "string",
       "minLength": 1
     },
     "adapterVersion": {
-      "const": 1
+      "const": 2
     },
     "id": {
       "type": "string",
@@ -248,8 +248,34 @@
                 "type": "string",
                 "enum": ["observed", "unknown"]
               },
-              "filtered": {
-                "type": "boolean"
+              "selection": {
+                "type": "string",
+                "enum": ["full", "filtered", "unknown"]
+              },
+              "scenarios": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source": {
+                      "type": ["string", "null"]
+                    },
+                    "expectation": {
+                      "type": "string",
+                      "enum": ["ordinary", "inverted", "unknown"]
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": ["passed", "failed", "skipped"]
+                    }
+                  },
+                  "required": ["id", "source", "expectation", "outcome"]
+                }
               }
             },
             "required": [
@@ -258,7 +284,8 @@
               "failed",
               "expectedFailure",
               "discovery",
-              "filtered"
+              "selection",
+              "scenarios"
             ],
             "additionalProperties": false
           },
@@ -269,9 +296,32 @@
               "minLength": 1
             },
             "uniqueItems": true
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "seal": {
+            "type": "object",
+            "properties": {
+              "buildId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "manifestSHA256": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": ["buildId", "manifestSHA256"],
+            "additionalProperties": false
           }
         },
-        "required": ["path", "adapter", "status", "limitations"],
+        "required": ["path", "adapter", "status", "limitations", "issues"],
         "additionalProperties": false
       }
     },
@@ -307,7 +357,7 @@
     "artifact": {
       "type": ["object", "null"],
       "additionalProperties": false,
-      "required": ["path", "digest", "buildId", "filesDigest"],
+      "required": ["path", "digest", "buildId", "filesDigest", "inputDigest"],
       "properties": {
         "path": {
           "type": "string",
@@ -324,6 +374,10 @@
         "filesDigest": {
           "type": "string",
           "minLength": 1
+        },
+        "inputDigest": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
         }
       }
     },
