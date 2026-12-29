@@ -73,7 +73,8 @@ class BehaviorFixtureTests(unittest.TestCase):
         neutral = next(c for c in value['cases'] if c['id'] == 'neutral')
         self.assertIn('target: model-neutral/auto\n', neutral['turns'][0])
         required = {'unsupported-mixed-target', 'default', 'openai-override',
-                    'wrong-guide', 'default-guide-unavailable'}
+                    'wrong-guide', 'default-guide-unavailable', 'retrieval-failure',
+                    'mixed-context', 'authorized-second-source', 'guidance-boundary'}
         self.assertFalse(required.difference(c['id'] for c in value['cases']))
 
 
