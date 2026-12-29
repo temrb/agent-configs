@@ -7,8 +7,7 @@ This document describes the repository's shared generation engine, not a client 
 Canonical skills live in `agents/skills/<name>/`. Plugin metadata stays canonical in
 `agents/plugins/<name>/plugin.json`. Generated skill trees and Codex manifests are
 committed, so each plugin installs independently without a build step.
-Repository validation requires Python 3.11+ for native TOML parsing.
-Edit canonical inputs, then run:
+Use Python 3.11+ to run the following commands after editing canonical inputs.
 
 ```bash
 python3 scripts/repo.py sync
@@ -36,10 +35,8 @@ must be replaced with `check`; repository settings are managed separately.
 
 `repo-build.json` registers `agents/plugins`; collection paths are relative to
 the repository root. `scripts/agent_paths.py` defines shared collection roots
-for asset and reserved manifest discovery. Native configuration layouts belong
-with their platform-specific validators, rather than in the shared path module.
-Each collection's immediate
-entry directories may contain a version-1 `build.json` recipe. Prefine declares:
+for asset and reserved manifest discovery. Each collection's immediate entry
+directories may contain a version-1 `build.json` recipe. Prefine uses this recipe.
 
 ```json
 {
@@ -64,8 +61,7 @@ repository; outputs must stay inside their entry. `copy-skill` is the standard
 for skill bundles: it copies only `SKILL.md` into the output directory. Skill-local
 `docs/`, `tests/`, and fixtures stay in the canonical source.
 For a skill with relative links to runtime resources, use separate `copy-tree`
-steps for `SKILL.md` and the required resources, as in the
-[Opportunity Research recipe](../agents/plugins/opportunity-research/build.json).
+steps for `SKILL.md` and each required file or directory, such as `references/`.
 `copy-tree` copies regular files or complete directories, preserving
 Git-compatible regular/executable modes (0644/0755).
 Links in distributed files must resolve inside the package, including when it is
@@ -113,25 +109,17 @@ coverage for a new renderer to the shared standard-library test suite.
 
 ## Extending the repository
 
-
-
 Introduce a new asset type with a collection README defining canonical location,
 entry shape, validation, and consumption. Plain snippets may remain plain files.
 Recipes are optional; extend asset validation when the type arrives. No catalog
 or dependency graph is required for the current collections.
 
-Registering a collection enables build recipe discovery, not automatic asset validation. Each new asset type needs its own validator or an explicit decision that it is unvalidated. Client-native layouts and parsing belong in platform modules (for example `scripts/configs/codex.py`), not in the shared renderer interface.
+Registering a collection enables build recipe discovery. Each new asset type
+needs its own validator or an explicit decision to leave it unvalidated.
 
 ## Asset validation and retirement
 
-`python3 scripts/repo.py validate` also checks native Codex TOML/JSON and Muse/OpenCode
-JSON independently of recipes (see [configuration entries](../agents/configs/README.md)).
-Client modules under `scripts/configs/` require canonical files and check path
-safety and known runtime artifacts. Muse and OpenCode share bounded JSON tree
-checks; Muse schema and installation details remain unverified because its
-official documentation requires login. These trees are never generated or
-installed by plugin synchronization; `repo-build.json` is unchanged.
-It inspects every canonical skill and plugin,
+`python3 scripts/repo.py validate` checks every canonical skill and plugin,
 including entries without recipes, plus bundled skills and existing Codex
 manifests. The local contract requires plugin README, name, semantic version,
 description, author name, typed optional interface/keywords, and existing skill
@@ -145,9 +133,9 @@ standard-library validator enforces the repository's supported subset; a
 New manifest features need corresponding validation before use.
 
 Build discovery uses registered immediate entry directories. Inventory discovery
-also checks outside registered collections, excluding the ignored root `.codex/`
-installation. Reserved Codex output directories
-require inventories. In Git working trees, deleting a tracked inventory while
+also checks outside registered collections and skips the root `.codex/`
+directory. Reserved Codex output directories require inventories. In Git
+working trees, deleting a tracked inventory while
 entry files remain is diagnosed. Arbitrary copies with all ownership evidence
 removed cannot be identified reliably as generated; never erase the evidence
 before retiring outputs.

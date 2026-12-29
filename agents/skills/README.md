@@ -27,6 +27,6 @@ For a skill with runtime resources, use separate `copy-tree` steps for the
 contract file and required resource directories. Links must resolve inside the
 distributed package.
 
-Standalone skills use a Git commit as their release identity; generated plugin bundles use the consuming plugin's version/tag. Client installation paths and discovery behavior are documented with the relevant plugin or client, rather than assumed to be universal.
+Standalone skills use a Git commit as their release identity. Generated bundles use the consuming plugin's version and tag. See the skill or plugin documentation for client-specific installation paths and discovery behavior.
 
 `skills add` sources must be scoped to `agents/skills` to avoid discovering generated plugin copies. See the [Prefine installation guide](prefine/docs/installation.md). VINE uses its [custom installer](vine/docs/installation.md).

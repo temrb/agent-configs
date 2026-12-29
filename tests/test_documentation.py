@@ -102,7 +102,7 @@ class DocumentationTests(unittest.TestCase):
 
     def test_checker_discovers_arbitrary_nested_feature_markdown_and_anchors(self):
         (self.repo / "README.md").write_text("# Repository\n")
-        for collection in ("skills", "plugins", "configs"):
+        for collection in ("skills", "plugins"):
             relative = Path("agents") / collection / "example/docs/nested/guide.md"
             guide = self.repo / relative
             guide.parent.mkdir(parents=True)

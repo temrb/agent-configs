@@ -1,5 +1,4 @@
 """Regression probes for audit findings, using isolated filesystem fixtures."""
-import fnmatch
 import json
 from pathlib import Path
 import shutil
@@ -103,8 +102,7 @@ class RegressionTests(unittest.TestCase):
             skill(directory, self.root, repo.safe)
 
     def test_optional_plugin_components(self):
-        shutil.copytree(ROOT / 'agents/configs', self.root / 'agents/configs')
-        (self.root / 'agents/skills').mkdir()
+        (self.root / 'agents/skills').mkdir(parents=True)
         plugin = self.root / 'agents/plugins/sample'
         plugin.mkdir(parents=True)
         (plugin / 'README.md').write_text('# Sample')
@@ -120,23 +118,6 @@ class RegressionTests(unittest.TestCase):
         path.write_text(json.dumps(dict(value, skills='./missing')))
         with self.assertRaisesRegex(ValueError, 'missing plugin skills'):
             validate_assets(self.root, repo.safe)
-
-    def test_reviewer_denies_mutation_delegation_and_services(self):
-        value = json.loads((ROOT / 'agents/configs/opencode/.config/opencode/opencode.json').read_text())
-        rules = value['permissions'] + value['agents']['reviewer']['permissions']
-        def effect(action, resource):
-            result = 'ask'
-            for rule in rules:
-                if fnmatch.fnmatchcase(action, rule['action']) and fnmatch.fnmatchcase(resource, rule['resource']):
-                    result = rule['effect']
-            return result
-        for action, resource in (('shell', 'git diff --no-index --output=protected.md before after'),
-                                 ('shell', 'git diff'), ('edit', 'file'), ('subagent', 'build'),
-                                 ('execute', '*'), ('service_write', '*'), ('read', '.env.local')):
-            with self.subTest(action=action):
-                self.assertEqual(effect(action, resource), 'deny')
-        self.assertEqual(effect('read', 'source.py'), 'allow')
-        self.assertEqual(effect('read', '.env.example'), 'allow')
 
     def test_all_detached_plugin_markdown_links(self):
         plugin = self.root / 'plugin'

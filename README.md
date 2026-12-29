@@ -6,7 +6,7 @@ Maintainable, reusable agent assets for supported clients. The filesystem is the
 
 - **One canonical source:** edit an asset in its canonical collection rather than a bundled or installed copy.
 - **Explicit distribution:** generated plugin assets are reproducible and committed so packages can be used independently.
-- **Client-neutral core:** common skill, plugin, and build policies apply across clients; client-specific configuration and adapters belong in client-specific locations.
+- **Shared policies** apply to skills, plugins, and builds across clients. Client-specific plugin metadata belongs in extensions.
 - **Documented compatibility:** a portable file layout is not a promise that every agent client installs or executes it identically.
 - **Safe maintenance:** validate sources, generated artifacts, and ownership before release; never commit runtime credentials or state.
 
@@ -16,12 +16,13 @@ Maintainable, reusable agent assets for supported clients. The filesystem is the
 | --- | --- | --- |
 | [Skills](agents/skills/README.md) | Reusable Agent Skills | `agents/skills/<name>/` |
 | [Plugins](agents/plugins/README.md) | Distributable plugin packages with optional bundled components | `agents/plugins/<name>/` |
-| [Configurations](agents/configs/README.md) | Client-native configuration and companion assets | `agents/configs/<platform>/` |
 
-Each collection README defines its asset contract, installation or consumption boundary, and extension procedure. Client-specific instructions, including [Codex](agents/configs/codex/README.md), [Meta Muse Code](agents/configs/muse/README.md), [OpenCode](agents/configs/opencode/README.md), and [Prefine installation](agents/plugins/prefine/README.md), live with their entries.
+Each collection README describes the asset format and how to add entries.
+Installation instructions live with each skill or plugin, as in the
+[Prefine plugin guide](agents/plugins/prefine/README.md).
 
-Feature documentation lives beside its canonical skill, plugin, or platform
-configuration; root `docs/` holds only shared repository documentation. See the
+Feature documentation lives beside its canonical skill or plugin.
+Root `docs/` holds shared repository documentation. See the
 [documentation ownership policy](docs/standards.md#documentation-responsibilities).
 
 ## Maintain
@@ -47,7 +48,7 @@ See [Build and maintenance](docs/build-system.md) for recipes, ownership, recove
 
 ## Adding entries
 
-Add a skill, plugin, or native configuration beneath its collection using that collection's README. No manually maintained root catalog is needed. New *generated* collections are registered in `repo-build.json`; new asset types or validators also require explicit code and test coverage. See [extension boundaries](docs/build-system.md#extending-the-repository).
+Follow the collection README to add a skill or plugin. The directory listing serves as the catalog. Register new *generated* collections in `repo-build.json` and include code and tests for new asset types or validators. See [extension boundaries](docs/build-system.md#extending-the-repository).
 
 ## Releases
 

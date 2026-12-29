@@ -2,14 +2,14 @@
 
 ## Source of truth
 
-Each asset has exactly one canonical location. The repository distinguishes:
+Each asset has exactly one canonical location.
 
-- **Canonical source:** manually maintained input to a plugin, skill, or native configuration.
-- **Generated output:** files under an output root declared in `build.json` and owned by `.generated.json`. Never edit directly.
-- **Installed configuration:** a client-native copy in a user or project destination. The root `.codex/`, if present locally, is an ignored installation, not a maintained repository source.
-- **Compatibility artifact:** a client-specific format rendered from a portable source, such as `.codex-plugin/plugin.json`.
+- **Canonical sources** are the manually maintained inputs to skills and plugins.
+- **Generated outputs** live under roots declared in `build.json` and owned by `.generated.json`. Never edit them directly.
+- **Installed copies** live in a user's or project's skill or plugin directory.
+- **Compatibility artifacts** adapt portable sources for a specific client. For example, the build renders `.codex-plugin/plugin.json` from `plugin.json`.
 
-Do not infer compatibility with an agent client merely from a portable package layout. Each client entry documents installation scope, runtime precedence, and support status.
+Check the skill or plugin documentation for installation scope and supported clients. A portable package layout alone cannot establish runtime compatibility.
 
 ## External specifications and local policies
 
@@ -17,11 +17,8 @@ Do not infer compatibility with an agent client merely from a portable package l
 | --- | --- | --- |
 | Portable plugin | [Agent Plugins v1.0.0](https://agent-plugins.org/specification) | The portable `plugin.json` uses the canonical v1.0.0 `$schema` when declared (required for this repository's published plugin). This repository additionally requires `version` (semantic version), `description`, and `author.name` for releases. Core manifest fields cannot be replaced by client-specific ones. |
 | Skill | [Agent Skills](https://agentskills.io/specification) | `SKILL.md` requires matching name, description, and body. The standard-library validator currently accepts a documented **single-line YAML frontmatter subset**, not arbitrary YAML; name and description length limits are enforced. |
-| Meta Muse Code configuration | [Muse configuration](https://ai.developer.meta.com/docs/muse-code/configuration) | Context-derived JSON with syntax/path/runtime-artifact checks; the [public developer docs](https://meta-models.github.io/muse-code-sdk/next/guides/extend/) establish the XDG user destination; full settings compatibility and precedence remain unverified. |
-| OpenCode configuration | [OpenCode V2 configuration](https://opencode.ai/v2/docs/config/) | Native JSON syntax, configuration object, path safety, and runtime-artifact checks; no full upstream schema or runtime guarantee. |
-| Codex configuration | [Codex config reference](https://developers.openai.com/codex/config-reference) | Native TOML/JSON syntax and repository path safety are checked, not full Codex runtime or schema compatibility. |
 
-Client-specific settings and extensions stay in their platform namespaces; they must not be generalized into the root asset contract. This repository validates the supported local subset and cannot claim exhaustive upstream schema coverage without an explicit conformance test suite.
+Keep client-specific plugin extensions in their platform namespaces. This repository validates the supported local subset and cannot claim exhaustive upstream schema coverage without an explicit conformance test suite.
 
 ## Naming and metadata
 
@@ -49,7 +46,6 @@ Feature-specific documentation belongs beside the canonical feature that owns it
 | `agents/skills/<name>/docs/` | Documentation specific to a canonical skill |
 | `agents/skills/<name>/tests/` | Feature-specific tests, evaluation fixtures, and supporting test resources |
 | `agents/plugins/<name>/docs/` | Documentation owned by a plugin rather than an individual bundled skill |
-| `agents/configs/<platform>/docs/` | Documentation specific to a platform configuration |
 | Root `tests/` | Shared tooling, cross-feature tests, and repository-wide integration tests |
 
 Collection and entry `README.md` files retain their navigation, installation, and
