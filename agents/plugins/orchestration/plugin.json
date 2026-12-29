@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "orchestration",
+  "version": "0.6.0",
+  "description": "Plan and verify work on request. Coordinate delegated assignments and independent reviews in Codex or T3 Code.",
+  "author": {
+    "name": "Plugin owner"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Orchestration",
+        "shortDescription": "Plan, coordinate and verify work",
+        "longDescription": "Plan work locally or coordinate authorized workers in standalone Codex or T3 Code. Software assignments use task-specific model, effort and concurrency preferences. Review mode uses an independent worker by default. Track ownership and report missing evidence.",
+        "developerName": "Plugin owner",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Orchestrate planning for this project. Keep it local and stop after the plan and open decisions.",
+          "Orchestrate a summary of these notes. Use only the current lead and check each conclusion against the notes."
+        ]
+      }
+    }
+  }
+}
