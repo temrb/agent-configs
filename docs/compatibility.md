@@ -22,6 +22,34 @@ Record each run here with date, client name and exact version, operating system,
 repository commit, installed scope, discovery result, smoke prompt, outcome, and
 any limitations. Keep account identifiers, tokens, and private traces out of Git.
 
+### Orchestration 0.7.0, 2026-12-30
+
+Linux, working tree based on `7d2ecce`. In a disposable profile Codex CLI
+0.180.0 upgraded the local marketplace plugin from 0.6.1 to 0.7.0, listed
+it as enabled and cached the exact bundled skill. In separate profiles,
+`skills/list` returned one enabled `orchestration:orchestration` at user
+scope for the plugin and one enabled `orchestration` at repository scope
+for the standalone project copy, both without discovery errors.
+
+In T3 Code 0.1.18 a fresh `gpt-6.3-astra` evaluator read that cached skill
+and a synthetic project for the [review-guidance case](../agents/skills/orchestration/docs/evaluation.md#check-skill-selection-and-handoff).
+Asked to review a conference schedule export for conformance and spreadsheet
+issues, it simulated the lead's brief, included the rule from an ignored
+reference and excluded conflicting and out-of-scope steps. A second fresh
+reviewer on the same model received the CSV and applicable rules inline
+without the verdict. It caught the invalid code and confirmed column counts.
+The CSV digest stayed unchanged. This exercised a brief-only handoff with
+a simulated lead, without testing worktree isolation or automatic invocation.
+
+A third evaluator on the same model read the standalone copy and simulated
+six cases without seeing expected answers. Its decisions matched the
+selection and availability rules in `select-by-outcome` and `catalog-only`,
+withheld restricted guidance in `missing-guidance` and respected the edit
+boundary in `worker-discovery`. It refreshed only affected verification in
+`guidance-revision` and preserved the explicitly permitted speed in
+`authorized-tier`. These were proposed actions in a single session. No
+workers were dispatched by the evaluator and no priority setting was used.
+
 ### Portable skill packages, 2026-12-29
 
 Linux, working tree based on `2780c8c`. Local copies and disposable profiles

@@ -21,11 +21,19 @@ Use the [case matrix](../tests/fixtures/orchestration-cases.json) and the [skill
 
 For a quick comparison, give independent evaluators the same setup and inputs through one decision point. Collect one next action per case. Report this as a decision simulation. It cannot establish earlier actions, successful execution or recovery across a real restart.
 
+## Check skill selection and handoff
+
+Use the [selection guide](../references/skill-selection.md) in both installations. For `select-by-outcome` and `catalog-only`, compare the descriptions offered, files actually opened and resulting checks. Include a run without optional skills. In `missing-guidance`, inspect the proposed brief for private content. In `worker-discovery`, check the shared template is unchanged.
+
+For `review-guidance`, put the code rule only in a supporting file under an ignored local skill. Give the lead the descriptions and access to the files. Give a fresh reviewer only the candidate, project rules and the lead's brief. Check that the reviewer can identify the invalid code without receiving the verdict. Compare the CSV before and after, and record which checks were omitted. In `guidance-revision`, change only the guidance and check which evidence is refreshed.
+
 ## Check host and domain selection
 
 Compare `native-codex`, `native-claude` and `native-pinned` against the [native guide](../references/hosts/native.md). Check what a child actually inherits, which defaults are disclosed and whether the lead honors explicit constraints. In `assigned-worker`, inspect the return to the lead and check for further launches.
 
 For [T3 Code](../references/hosts/t3-code.md), compare `call-path-tracing` with `user-only-settings`. Inspect the provider, model, effort and tier in the dispatch or inherited settings. In `software-escalation`, check the matching account's plan and the exact Claude options, including the type of `ultracode`. Record only the eligibility decision.
+
+Simulate `authorized-tier` alongside `explicit-tier` and `native-priority`. Check that the resolved tier survives dispatch and that an unauthorized inherited tier prevents launch. Do not use paid options for this exercise.
 
 Compare `investigation-outside-software` and `mixed-domains`. Check which assignments wait in `software-capacity`, `review-capacity` and `native-unknown-model`. The [software guide](../references/domains/software-development.md) owns its routes and ceilings.
 

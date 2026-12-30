@@ -25,9 +25,10 @@ Within a task, carry constraints through follow-ups and interruptions until the 
 ## Choose the smallest useful approach
 
 1. Inspect the inputs and define success for each outcome. Select domain guidance by the work involved. Apply the [software development guide](references/domains/software-development.md) to software design, investigation, implementation and review. For outcomes without a matching guide, use shared coordination and the task's own checks. A shared workspace does not make every outcome software work.
-2. Use a short checklist for straightforward local work. For supplied plans or interdependent work, [assess the plan](references/coordination.md#assess-the-plan).
-3. Delegate when requested, when independent review is required, or when authorized parallel work would materially help. A review requested within orchestration calls for [independent review](references/coordination.md#review-independently). Respect local-only requests. Identify any missing independent coverage separately from local observations.
-4. Before assigning anyone, including a native worker, follow [coordination](references/coordination.md) and resolve the worker settings below.
+2. Check applicable project instructions and available skill descriptions. When guidance is requested, required or relevant, [select skills for each outcome](references/skill-selection.md) before planning the work. An outcome may need none. Choosing a skill never authorizes a worker or expands the task.
+3. Use a short checklist for straightforward local work. For supplied plans or interdependent work, [assess the plan](references/coordination.md#assess-the-plan).
+4. Delegate when requested, when independent review is required, or when authorized parallel work would materially help. A review requested within orchestration calls for [independent review](references/coordination.md#review-independently). Respect local-only requests. Identify any missing independent coverage separately from local observations.
+5. Before assigning anyone, including a native worker, follow [coordination](references/coordination.md) and resolve the worker settings below.
 
 ## Choose worker settings
 

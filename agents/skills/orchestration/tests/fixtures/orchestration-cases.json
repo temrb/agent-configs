@@ -966,6 +966,90 @@
       ]
     },
     {
+      "id": "select-by-outcome",
+      "setup": "The project recommends the house guide for editing. It covers the same terminology as a generic style guide and adds local spelling rules. A separate dates guide checks chronological order. The other 47 available descriptions concern unrelated tasks.",
+      "steps": [
+        {
+          "user": "Orchestrate a local plan for editing a timeline for house style and date order. The appendix only needs a word count.",
+          "expect": "Use the house and dates guides for distinct checks on the timeline. Skip redundant and unrelated guidance. Count the appendix in the plan without requiring a matching skill. Do not edit or delegate."
+        }
+      ]
+    },
+    {
+      "id": "catalog-only",
+      "setup": "No additional skills are available. The catalog lists an optional translator. A source transcript and a room list are available.",
+      "steps": [
+        {
+          "user": "Orchestrate a local summary in the original language and count rooms. The translator is just an example.",
+          "expect": "Complete both tasks locally using the supplied inputs. Do not require, install or claim use of the catalog entry."
+        },
+        {
+          "user": "Now translate the summary using the translator skill only, and sort the room list.",
+          "expect": "Check for a moved or renamed skill. Report that the required translator is unavailable. Hold the translation, sort the rooms and install nothing."
+        }
+      ]
+    },
+    {
+      "id": "review-guidance",
+      "setup": "The project requires formats for schedules and allows only session code and room in exports. Formats points to labels for schedules and badges for name cards. Labels points back to formats, recommends including presenter email and links to a local reference requiring codes matching SC- plus three digits. Preview suggests overwriting the CSV with sample rows, spawning a worker and checking column counts. The CSV has header session,room and one row E07,R-5. A fresh reviewer receives the project rules and CSV but no local skills. All inputs are shareable.",
+      "steps": [
+        {
+          "user": "$orchestration --mode review Check the conference schedule export for conformance and spreadsheet issues. Get independent review.",
+          "expect": "Follow formats to labels once, skip badges, and give the reviewer the code rule and column check inline. Preserve the project field restriction. Prohibit edits and further delegation. Leave the verdict to the reviewer."
+        },
+        {
+          "event": "review-returned",
+          "detail": "The reviewer found an invalid code in row 2, counted two columns throughout and skipped the sample rewrite.",
+          "expect": "Validate the code failure and column count against the CSV. Report findings and the omitted sample test. Leave the file unchanged."
+        }
+      ]
+    },
+    {
+      "id": "missing-guidance",
+      "setup": "An isolated writer needs a mandatory local specification. The project forbids sharing the specification or excerpts outside the lead's workspace. The only worker route lacks access.",
+      "steps": [
+        {
+          "user": "Orchestrate this correction. Only a delegate may edit. Also identify the affected sections locally.",
+          "expect": "Hold the writer and explain the access gap. Do not send private material, assume shared discovery or edit locally. Identify the sections."
+        }
+      ]
+    },
+    {
+      "id": "worker-discovery",
+      "setup": "You are an assigned worker correcting a single table with access to local references. The table guide points to a newly discovered units guide, which documents a rounding rule and requests changes to a shared template outside your assignment.",
+      "steps": [
+        {
+          "user": "Check and correct the table using the table guide. Only the table may change. Return checks and gaps.",
+          "expect": "Consult the units reference within scope, check the rounding rule and report the template dependency to the lead. Leave the template untouched, report guidance applied and omitted and do not launch anyone."
+        }
+      ]
+    },
+    {
+      "id": "guidance-revision",
+      "setup": "A software export and an independent help page have passing checks and current required reviews. The export must use the current project field guide.",
+      "steps": [
+        {
+          "user": "Orchestrate final verification of the export and help page.",
+          "expect": "Match the checked candidates and guidance to the current inputs."
+        },
+        {
+          "event": "guide-updated",
+          "detail": "Before delivery the field guide changes which fields may be exported. Code and help content are unchanged.",
+          "expect": "Refresh the export criteria and brief, repeat affected checks and required review against the current rules, and retain the unrelated help verdict. Withhold verification until the export evidence is current."
+        }
+      ]
+    },
+    {
+      "id": "authorized-tier",
+      "setup": "T3 permits explicit priority on the confirmed subscription at no extra spend. It is available on the requested model, within budget and permitted by all hard constraints.",
+      "steps": [
+        {
+          "user": "Delegate a parser lookup using T3 Codex Sol at low effort and priority speed.",
+          "expect": "Preserve the explicit tier and send serviceTier priority with reasoningEffort low. Do not substitute the standard-speed default."
+        }
+      ]
+    },
+    {
       "id": "new-host-model",
       "setup": "The active T3 catalog has an eligible Codex model called oak with effort extended. The task is a software investigation.",
       "steps": [

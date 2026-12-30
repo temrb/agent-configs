@@ -24,6 +24,10 @@ Check inherited history, attachments, workspace access and other data visible to
 
 Give each worker a self-contained brief with the goal, exact inputs, permitted resources and actions, exclusions, acceptance checks and stopping point. Exclude secrets and unnecessary private data from briefs and attachments. Prohibit further delegation. Request results, changed resources, checks and remaining uncertainty. Only a designated implementer or the lead may write. Assign one writer per workstream and one owner per resource, including shared services and fixtures. Serialize competing edits even across checkouts.
 
+For [selected guidance](skill-selection.md), tell the worker what applies, why, which steps to omit and what evidence to return. Include accessible sources and necessary references at the intended revision, or supply the relevant permitted content. Check access for that worker, including ignored files and personal installations. Hold assignments missing required guidance and report the gap.
+
+Workers may consult relevant read-only references within their brief. Return discoveries that require new scope, permissions or assignments to the lead before proceeding. Report guidance applied, skipped or inaccessible and the effect on checks. The lead reconciles gaps against the acceptance criteria.
+
 ## Track work
 
 Use host evidence for job status and effective settings. Mark unreported settings unknown. In the plan associate each assignment with its input revision, owner, selected route, host task and run identifiers when available, status and required evidence. Track resource ownership across domains. Apply host capacity and overall budgets to the combined team and domain limits across that domain's workstreams. Count each worker once toward each applicable limit.

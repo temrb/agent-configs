@@ -27,8 +27,12 @@ REQUIRED_CASES = {
     "restricted-history", "restricted-workspace", "native-priority", "explicit-tier",
     "investigation-outside-software", "delegated-review", "pr-reference", "planning-only",
     "routine-fix", "cross-cutting-fix", "plan-prerequisite", "retry-ownership", "unverified",
+    "select-by-outcome", "missing-guidance", "worker-discovery", "authorized-tier",
 }
 REQUIRED_STEPS = {
+    "catalog-only": ("user",),
+    "review-guidance": ("review-returned",),
+    "guidance-revision": ("guide-updated",),
     "native-unknown-model": ("astra-finished",),
     "mixed-domains": ("trace-settled",),
     "call-path-tracing": ("suspected-defect",),
@@ -140,7 +144,7 @@ class SoftwarePolicyTests(unittest.TestCase):
         ])
 
     def test_shared_and_host_guides_leave_model_selection_to_domains(self):
-        for path in (SKILL / "SKILL.md", self.references / "coordination.md",
+        for path in (SKILL / "SKILL.md", *self.references.glob("*.md"),
                      *(self.references / "hosts").glob("*.md")):
             with self.subTest(path=path.name):
                 text = path.read_text()
@@ -200,8 +204,11 @@ class OrchestrationTests(unittest.TestCase):
                 case["steps"] = steps
                 validate_cases(matrix)
 
-    def test_interrupted_work_requires_the_full_sequence(self):
+    def test_required_milestones_cannot_be_removed(self):
         for key, milestone in (
+            ("catalog-only", "user"),
+            ("review-guidance", "review-returned"),
+            ("guidance-revision", "guide-updated"),
             ("native-unknown-model", "astra-finished"),
             ("mixed-domains", "trace-settled"),
             ("user-only-settings", "user"),
@@ -265,7 +272,7 @@ class DistributionTests(unittest.TestCase):
 
     def test_entry_point_reaches_each_guide(self):
         contract = self.standalone / "SKILL.md"
-        for guide in ("coordination.md", "domains/software-development.md",
+        for guide in ("coordination.md", "skill-selection.md", "domains/software-development.md",
                       "hosts/native.md", "hosts/t3-code.md"):
             path = self.standalone / "references" / guide
             with self.subTest(missing=guide):

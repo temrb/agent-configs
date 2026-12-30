@@ -12,7 +12,7 @@ Apply the host's current instructions for routing, settings, limits and waiting.
 
 ## Apply the selected settings
 
-For a T3 delegate, select `target.providerInstanceId` and `target.model`. In `target.options`, combine the selected effort under the provider's key with the speed and premium settings below. Omitted options can be inherited.
+For a T3 delegate, set the resolved provider and model in `target.providerInstanceId` and `target.model`. Translate the resolved effort and speed into `target.options`. Use the table's additional options for standard speed. Preserve other explicitly authorized settings within host and spending limits. Omitted options can be inherited.
 
 | Provider | Effort key | Additional options for standard speed |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ For a T3 delegate, select `target.providerInstanceId` and `target.model`. In `ta
 
 For Codex, verify the inherited tier if `serviceTier` cannot be set. For Claude without a separate speed control, explicitly setting `ultracode` to `false` counts as standard speed, even if the lead has it on. Omit `serviceTier` for Claude.
 
-Check native children against the same effective settings using their own controls. Skip a route if premium mode might remain on or an available speed control has an unknown effective value. When T3 requires the user to choose an alternative, report the unavailable model and use only a user-authorized alternative.
+Check native children against the same effective settings using their own controls. Skip a route if it could enable an unauthorized premium mode or an available speed control has an unknown effective value. When T3 requires the user to choose an alternative, report the unavailable model and use only a user-authorized alternative.
 
 When subscription backing is required, match the provider instance and active account to an entry in `t3 usage limits`. Check that its `plan` identifies a subscription. A model listing, another account's plan or remaining quota alone is insufficient. If the match or plan is unclear, obtain equivalent account evidence or skip the assignment. Never authorize extra spend or redeem credits.
 
