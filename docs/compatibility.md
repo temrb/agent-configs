@@ -22,6 +22,25 @@ Record each run here with date, client name and exact version, operating system,
 repository commit, installed scope, discovery result, smoke prompt, outcome, and
 any limitations. Keep account identifiers, tokens, and private traces out of Git.
 
+### Orchestration 0.7.1, 2026-12-30
+
+Linux, working tree based on `9629297`. Codex CLI 0.180.0 upgraded a disposable
+local marketplace installation from 0.7.0 to 0.7.1. In separate profiles,
+`skills/list` found one enabled plugin skill at user scope and one enabled
+standalone skill at repository scope. Both copies matched the canonical
+instructions and references.
+
+Three fresh `gpt-6.3-astra` evaluators in T3 Code 0.1.18 simulated decisions
+from the [six verification and review cases](../agents/skills/orchestration/docs/evaluation.md#check-verification-and-review-decisions)
+without expected answers. The standalone evaluator planned how to hold
+shared resources and check for duplicate reservations after a lost reply.
+The plugin evaluators preserved a competing listener, retained unrelated
+evidence after a fixture reset, proposed regression checks across all three
+readers and stopped when coverage was current. The simulated design review
+brief challenged both the extra dependency and the simpler writer's safeguards.
+These were separate decision points. No concurrent client runs or actual
+review loops were exercised in the simulations.
+
 ### Orchestration 0.7.0, 2026-12-30
 
 Linux, working tree based on `7d2ecce`. In a disposable profile Codex CLI

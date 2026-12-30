@@ -13,6 +13,6 @@ If a requested skill is missing, check for a moved or renamed copy and disclose 
 
 ## Carry decisions through verification
 
-Keep the applicable rules and observable checks with the outcome in the existing plan or checklist. For example, if a guide recommends extra report fields but the project restricts exports, check both completeness and the absence of excluded fields.
+Translate applicable rules into observable checks in the existing plan or checklist. Choose representative cases that would expose a plausible failure. For example, if a report must hide restricted fields, check what happens when access changes while a report is open. A correct initial view alone cannot establish that the fields disappear.
 
 Use the [worker brief](coordination.md#assign-work) for delegated work. Revisit the selection when new evidence changes the task. If a rule, source revision or missing reference could change a verdict, repeat the affected checks and required reviews on the current candidate. Retain unaffected evidence. Loading a skill alone proves no result.

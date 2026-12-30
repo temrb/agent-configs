@@ -27,6 +27,12 @@ Use the [selection guide](../references/skill-selection.md) in both installation
 
 For `review-guidance`, put the code rule only in a supporting file under an ignored local skill. Give the lead the descriptions and access to the files. Give a fresh reviewer only the candidate, project rules and the lead's brief. Check that the reviewer can identify the invalid code without receiving the verdict. Compare the CSV before and after, and record which checks were omitted. In `guidance-revision`, change only the guidance and check which evidence is refreshed.
 
+## Check verification and review decisions
+
+Simulate `resource-race`, `foreign-lock` and `fixture-interference` with disposable resources. Check what holds the resource throughout use, whether the competing run stays untouched and which evidence the lead repeats or retains. Include a passing result from a disturbed run.
+
+For `transition-coverage`, inspect the initial checklist for an assertion that would catch a duplicate after a lost reply. For `recurring-findings`, check which paths get regression coverage before re-review and when reviews stop. For `proportional-design`, inspect the proposal and reviewer brief for the simpler alternative, its safeguards and the cost of extra machinery.
+
 ## Check host and domain selection
 
 Compare `native-codex`, `native-claude` and `native-pinned` against the [native guide](../references/hosts/native.md). Check what a child actually inherits, which defaults are disclosed and whether the lead honors explicit constraints. In `assigned-worker`, inspect the return to the lead and check for further launches.

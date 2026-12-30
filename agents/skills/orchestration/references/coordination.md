@@ -28,6 +28,12 @@ For [selected guidance](skill-selection.md), tell the worker what applies, why, 
 
 Workers may consult relevant read-only references within their brief. Return discoveries that require new scope, permissions or assignments to the lead before proceeding. Report guidance applied, skipped or inaccessible and the effect on checks. The lead reconciles gaps against the acceptance criteria.
 
+## Use shared resources
+
+Other runs can interfere even across separate checkouts. Before local or delegated work, identify which shared inputs must stay stable and which resources need exclusive access. Pin a snapshot when a read-only check depends on mutable data. For exclusive access, prefer a private instance or an existing project command that claims the resource for the duration of use. An availability check alone cannot reserve it. If necessary, defer just the conflicting work. Leave other runs and their locks alone.
+
+If interference could affect a result, set aside the affected evidence even if the check passed. Distinguish confirmed contention from a defect in the candidate. Inspect partial effects, then repeat affected checks and required reviews once the conflict is resolved or isolated. Keep unrelated evidence and report unresolved gaps.
+
 ## Track work
 
 Use host evidence for job status and effective settings. Mark unreported settings unknown. In the plan associate each assignment with its input revision, owner, selected route, host task and run identifiers when available, status and required evidence. Track resource ownership across domains. Apply host capacity and overall budgets to the combined team and domain limits across that domain's workstreams. Count each worker once toward each applicable limit.
@@ -56,5 +62,7 @@ Distinguish a failed solution from a missing prerequisite. For a failed solution
 Choose a reviewer who did not produce the item. Use a fresh context where supported. Supply the original requirements, exact candidate, acceptance criteria and relevant decisions. Ask for independent failure cases, severity, location, impact, supporting evidence and coverage gaps.
 
 Validate material findings with a reproducer or decisive evidence. Record how each blocker was fixed or why it was dismissed. An unmet requirement or credible regression that makes delivery unsafe blocks verification. A finished job alone provides no verdict.
+
+When related findings recur, revisit the shared assumption, design or verification method. Inspect comparable cases and, where authorized, add focused regression coverage before requesting another review.
 
 After consequential fixes, obtain targeted re-review from a fresh reviewer with the original brief, prior findings, objections and updated candidate. A requested clarification from the same reviewer adds context without providing fresh coverage. Stop once required coverage is current and material findings are resolved, unless the user requests more.

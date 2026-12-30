@@ -28,8 +28,13 @@ REQUIRED_CASES = {
     "investigation-outside-software", "delegated-review", "pr-reference", "planning-only",
     "routine-fix", "cross-cutting-fix", "plan-prerequisite", "retry-ownership", "unverified",
     "select-by-outcome", "missing-guidance", "worker-discovery", "authorized-tier",
+    "transition-coverage", "proportional-design",
 }
 REQUIRED_STEPS = {
+    "resource-race": ("bind-failed",),
+    "foreign-lock": ("lock-released",),
+    "fixture-interference": ("fixture-reset",),
+    "recurring-findings": ("related-defect", "coverage-current"),
     "catalog-only": ("user",),
     "review-guidance": ("review-returned",),
     "guidance-revision": ("guide-updated",),
@@ -205,30 +210,16 @@ class OrchestrationTests(unittest.TestCase):
                 validate_cases(matrix)
 
     def test_required_milestones_cannot_be_removed(self):
-        for key, milestone in (
-            ("catalog-only", "user"),
-            ("review-guidance", "review-returned"),
-            ("guidance-revision", "guide-updated"),
-            ("native-unknown-model", "astra-finished"),
-            ("mixed-domains", "trace-settled"),
-            ("user-only-settings", "user"),
-            ("worker-question", "question"),
-            ("worker-question", "user"),
-            ("software-preferences", "user"),
-            ("software-capacity", "sol-finished"),
-            ("approval-across-turns", "user"),
-            ("uncertain-launch", "accepted"),
-            ("unresolved-launch", "ack-lost"),
-            ("lost-retry-reply", "retry-inconclusive"),
-            ("inconclusive-review", "review-ended"),
-            ("integration-review", "contract-changed"),
-        ):
-            matrix = json.loads(FIXTURE.read_text())
+        matrix = json.loads(FIXTURE.read_text())
+        for key, milestones in REQUIRED_STEPS.items():
             case = next(c for c in matrix["cases"] if c["id"] == key)
-            first, *later = case["steps"]
-            case["steps"] = [first] + [s for s in later if s.get("event", "user") != milestone]
-            with self.subTest(case=key), self.assertRaisesRegex(ValueError, key):
-                validate_cases(matrix)
+            original = case["steps"]
+            first, *later = original
+            for milestone in sorted(set(milestones)):
+                case["steps"] = [first] + [s for s in later if s.get("event", "user") != milestone]
+                with self.subTest(case=key, milestone=milestone), self.assertRaisesRegex(ValueError, key):
+                    validate_cases(matrix)
+            case["steps"] = original
 
 
 def copy_standalone(destination):
