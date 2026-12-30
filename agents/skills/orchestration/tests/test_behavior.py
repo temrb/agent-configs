@@ -228,6 +228,7 @@ def copy_standalone(destination):
     destination.mkdir(parents=True)
     shutil.copyfile(SKILL / "SKILL.md", destination / "SKILL.md")
     shutil.copytree(SKILL / "references", destination / "references")
+    shutil.copyfile(ROOT / "LICENSE", destination / "LICENSE")
 
 
 def contents(directory):
@@ -254,8 +255,10 @@ class DistributionTests(unittest.TestCase):
             self.assertFalse({"hooks", "mcp", "apps"} & metadata.keys())
         for directory in (self.standalone, bundled):
             with self.subTest(directory=directory):
-                self.assertEqual({p.name for p in directory.iterdir()}, {"SKILL.md", "references"})
+                self.assertEqual({p.name for p in directory.iterdir()}, {"SKILL.md", "references", "LICENSE"})
                 for path in contents(directory):
+                    if path == Path("LICENSE"):
+                        continue
                     self.assertEqual(path.suffix, ".md")
                     self.assertEqual(local_link_errors(directory / path, directory), [])
         self.assertEqual(local_link_errors(plugin / "README.md", plugin), [])
@@ -283,6 +286,7 @@ class DistributionTests(unittest.TestCase):
         plugin = repo / "agents/plugins/orchestration"
         bundle = plugin / "skills/orchestration"
         copy_standalone(skill)
+        (skill / "LICENSE").rename(repo / "LICENSE")
         shutil.copytree(ROOT / "scripts", repo / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copyfile(ROOT / "repo-build.json", repo / "repo-build.json")
         plugin.mkdir(parents=True)

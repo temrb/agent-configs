@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "outputs": [
+    ".codex-plugin/plugin.json",
+    "skills/vine/LICENSE",
+    "skills/vine/SKILL.md",
+    "skills/vine/references/regression-triage.md",
+    "skills/vine/references/test-oracles.md",
+    "skills/vine/references/test-ownership.md"
+  ]
+}

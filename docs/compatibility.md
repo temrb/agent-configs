@@ -22,6 +22,30 @@ Record each run here with date, client name and exact version, operating system,
 repository commit, installed scope, discovery result, smoke prompt, outcome, and
 any limitations. Keep account identifiers, tokens, and private traces out of Git.
 
+### Portable skill packages, 2026-12-29
+
+Linux, working tree based on `2780c8c`. Local copies and disposable profiles
+only. These checks cover files and discovery. No model prompts, remote
+marketplace publication or production Foundation deployment were involved.
+
+- Codex CLI 0.180.0 installed and upgraded local marketplace packages for
+  [VINE](../agents/plugins/vine/README.md) (synthetic 0.0.1 to 0.1.0),
+  Prefine (0.2.6 to 0.2.7) and Orchestration (0.6.0 to 0.6.1). Cached skill
+  files matched the new packages. `skills/list` reported one enabled
+  `vine:vine` at user scope and none after removal.
+- Skills CLI 1.11.0 copied the three exact local bundle directories for
+  Codex with matching bytes. A separate whole-directory catalog fixture
+  pinned a temporary Git commit, checked the MIT notice, added provenance
+  and refused a repeat install. Manual, CLI, catalog and managed VINE
+  installations each yielded one enabled project skill when tested alone.
+- With all three catalog copies installed, default Vitest 4.1.12 and Python
+  3.14.4 unittest discovery ran only their respective consumer tests. As a
+  negative control, copying the full VINE development tree caused Vitest
+  to collect nine Node test files despite Git exclusions.
+- In an isolated overwrite test, Skills CLI 1.11.0 replaced a managed
+  installation and left its ownership record stale. Follow the
+  [owner transition procedure](../agents/skills/vine/docs/installation.md#changing-owners).
+
 ### Orchestration 0.6.0
 
 Checks on 2026-12-29 used Ubuntu 26.04.1 LTS and the working tree on base

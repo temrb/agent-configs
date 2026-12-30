@@ -2,7 +2,7 @@
 
 Ask for orchestration or delegation to plan work, coordinate assignments and verify the combined result. The current parent leads the work. You can limit a request to planning or review.
 
-The package contains [portable metadata](plugin.json), a [Codex compatibility manifest](.codex-plugin/plugin.json) and the [Orchestration skill](skills/orchestration/SKILL.md) with its [runtime references](skills/orchestration/references/).
+The package contains [portable metadata](plugin.json), a [Codex compatibility manifest](.codex-plugin/plugin.json) and the [Orchestration skill](skills/orchestration/SKILL.md) with its [runtime references](skills/orchestration/references/) and [MIT notice](skills/orchestration/LICENSE).
 
 ## Client requirements
 

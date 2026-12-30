@@ -18,8 +18,8 @@ Maintainable, reusable agent assets for supported clients. The filesystem is the
 | [Plugins](agents/plugins/README.md) | Distributable plugin packages with optional bundled components | `agents/plugins/<name>/` |
 
 Each collection README describes the asset format and how to add entries.
-Installation instructions live with each skill or plugin, as in the
-[Prefine plugin guide](agents/plugins/prefine/README.md).
+For project-local installs, use the [portable skill paths](agents/skills/README.md#installing-portable-skills).
+Each plugin README explains profile installation and updates.
 
 Feature documentation lives beside its canonical skill or plugin.
 Root `docs/` holds shared repository documentation. See the

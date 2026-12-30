@@ -3,10 +3,23 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { fixture, attempt, run, invoke } from "./fixtures.mjs";
+import os from "node:os";
+import { execFileSync } from "node:child_process";
+import { fixture, attempt, run, invoke, source } from "./fixtures.mjs";
 import { verify, verifyCase } from "../scripts/verify-evidence.mjs";
 import { makeCase } from "../scripts/cases.mjs";
 import { atomic } from "../scripts/common.mjs";
+
+function linkRunners(root) {
+  assert.ok(
+    process.env.VINE_RUNNERS,
+    "Set VINE_RUNNERS to the directory containing the pinned runner node_modules",
+  );
+  fs.symlinkSync(
+    path.resolve(process.env.VINE_RUNNERS, "node_modules"),
+    path.join(root, "node_modules"),
+  );
+}
 
 function native(t, adapter, expectedTests, files, command) {
   const root = fixture(
@@ -21,14 +34,7 @@ function native(t, adapter, expectedTests, files, command) {
     },
     "vine native with spaces ",
   );
-  assert.ok(
-    process.env.VINE_RUNNERS,
-    "Set VINE_RUNNERS to the directory containing the pinned runner node_modules",
-  );
-  fs.symlinkSync(
-    path.resolve(process.env.VINE_RUNNERS, "node_modules"),
-    path.join(root, "node_modules"),
-  );
+  linkRunners(root);
   return root;
 }
 const scenario = (root) => attempt(root).a.reports[0].observation;
@@ -129,3 +135,26 @@ for (const mode of ["ordinary", "inverted", "test-only edit"])
       assert.throws(() => verifyCase(root, file), /include the test source/);
     else assert.equal(verifyCase(root, file).complete, true);
   });
+
+test("default Vitest discovery sees only the consumer's tests after portable installation", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "vine discovery "));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  linkRunners(root);
+  fs.writeFileSync(path.join(root, ".gitignore"), "/.agents/skills/\n");
+  fs.writeFileSync(
+    path.join(root, "consumer.test.mjs"),
+    'import { test } from "vitest"; test("consumer", () => {});\n',
+  );
+  const list = () =>
+    execFileSync(process.execPath, ["node_modules/vitest/vitest.mjs", "list", "--filesOnly"], {
+      cwd: root,
+      encoding: "utf8",
+    }).trim().split(/\r?\n/);
+  assert.deepEqual(list(), ["consumer.test.mjs"]);
+  const dest = path.join(root, ".agents/skills/vine");
+  fs.cpSync(path.resolve(source, "../../plugins/vine/skills/vine"), dest, { recursive: true });
+  assert.deepEqual(list(), ["consumer.test.mjs"]);
+  // Prove the check would detect a leaked development test even under .agents.
+  fs.writeFileSync(path.join(dest, "leaked.test.mjs"), "");
+  assert.ok(list().some((file) => file.endsWith("leaked.test.mjs")));
+});

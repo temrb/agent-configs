@@ -41,7 +41,7 @@ class DocumentationTests(unittest.TestCase):
     def copy_repository_resources(self):
         for name in ("agents", "docs", ".github", "tests"):
             shutil.copytree(ROOT / name, self.repo / name)
-        for name in ("README.md", "repo-build.json", "AGENTS.md"):
+        for name in ("README.md", "repo-build.json", "AGENTS.md", "LICENSE"):
             shutil.copy2(ROOT / name, self.repo / name)
 
     def assert_evaluation_links(self, skill):
@@ -82,10 +82,27 @@ class DocumentationTests(unittest.TestCase):
         portable = self.outside / "portable"
         shutil.copytree(self.repo / PLUGIN, portable)
         shutil.rmtree(self.repo / "agents")
-        self.assertEqual({p.name for p in (portable / "skills/prefine").iterdir()}, {"SKILL.md"})
+        self.assertEqual({p.name for p in (portable / "skills/prefine").iterdir()}, {"SKILL.md", "LICENSE"})
         for resource in (Path("SKILL.md"),):
             self.assertEqual((portable / "skills/prefine" / resource).read_bytes(),
                              (ROOT / SKILL / resource).read_bytes())
+
+    def test_detached_advisory_skills_carry_the_notice_and_no_development_files(self):
+        for name in ("prefine", "orchestration", "vine"):
+            with self.subTest(skill=name):
+                bundled = ROOT / "agents/plugins" / name / "skills" / name
+                local = self.outside / ".agents/skills" / name
+                shutil.copytree(bundled, local, symlinks=True)
+                self.assertEqual((local / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
+                for file in local.rglob("*"):
+                    self.assertFalse(file.is_symlink(), file)
+                    if file.is_file() and file.name != "LICENSE":
+                        relative = file.relative_to(local)
+                        self.assertTrue(relative == Path("SKILL.md") or
+                                        (relative.parts[0] == "references" and file.suffix == ".md"),
+                                        relative)
+                        self.assertEqual(file.read_bytes(),
+                                         (ROOT / "agents/skills" / name / relative).read_bytes())
 
     def test_checker_checks_canonical_guides(self):
         self.copy_repository_resources()

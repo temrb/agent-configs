@@ -26,7 +26,14 @@ a child process, ordinary and inverted expectations, and changed test code.
 Run it again when changing adapters. The public fixtures use failures on
 purpose. Confirm the outer test summary and the expected failure reason.
 
+The live suite also runs default Vitest discovery with a detached VINE
+package. Only the consumer test should run. The skill-owned Python suite
+checks the documented project copy, exact bytes, references and notice.
+
 For discovery, use separate disposable projects and fresh Codex profiles.
+Test the manual copy, catalog, plugin and managed installation independently.
+Expect `vine` at project scope or `vine:vine` in the plugin profile.
+For the managed lifecycle, follow the procedure below.
 Check `skills/list` before installation, after install, after an update and
 after uninstall. Expect zero, one, one and zero enabled repository entries
 without discovery errors. Include an upgrade of the previous release.

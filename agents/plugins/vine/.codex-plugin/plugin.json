@@ -1,0 +1,21 @@
+{
+  "interface": {
+    "displayName": "VINE",
+    "shortDescription": "Choose and verify regression coverage",
+    "longDescription": "Find the test that observes a requirement, check that it catches the defect, and report the evidence and remaining gaps using the project's own verification policy.",
+    "developerName": "temrb",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Use VINE to identify the owning test and verify this bug fix."
+    ]
+  },
+  "name": "vine",
+  "version": "0.1.0",
+  "description": "Choose regression coverage, reproduce failures and verify the final change with project-owned checks.",
+  "author": {
+    "name": "temrb"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

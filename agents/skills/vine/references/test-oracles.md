@@ -21,5 +21,4 @@ Incompatible setup is inconclusive. Replay demonstrates discrimination and
 cannot establish that the test was originally written first.
 
 Preserve the actual source states, observed assertion, setup, result and
-surrounding checks in the project's usual record. If using VINE helpers, see
-[case evidence](verification-evidence.md#cases).
+surrounding checks in the project's usual record.

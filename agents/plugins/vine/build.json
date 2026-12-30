@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "generator": "copy-tree",
+      "source": "../../skills/vine/SKILL.md",
+      "output": "skills/vine/SKILL.md"
+    },
+    {
+      "generator": "copy-tree",
+      "source": "../../skills/vine/references/regression-triage.md",
+      "output": "skills/vine/references/regression-triage.md"
+    },
+    {
+      "generator": "copy-tree",
+      "source": "../../skills/vine/references/test-oracles.md",
+      "output": "skills/vine/references/test-oracles.md"
+    },
+    {
+      "generator": "copy-tree",
+      "source": "../../skills/vine/references/test-ownership.md",
+      "output": "skills/vine/references/test-ownership.md"
+    },
+    {
+      "generator": "copy-tree",
+      "source": "../../../LICENSE",
+      "output": "skills/vine/LICENSE"
+    },
+    {
+      "generator": "codex-manifest",
+      "source": "plugin.json",
+      "output": ".codex-plugin/plugin.json"
+    }
+  ]
+}

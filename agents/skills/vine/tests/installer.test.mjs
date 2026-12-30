@@ -8,6 +8,23 @@ import { atomic, readJSON, sha } from "../scripts/common.mjs";
 import { install, RUNTIME } from "../scripts/install.mjs";
 import { source, fixture, git } from "./fixtures.mjs";
 
+test("the managed entrypoint routes Foundation adopters to approval and runner guidance", (t) => {
+  const root = fixture(t);
+  install(root, source, true);
+  const dest = path.join(root, ".agents/skills/vine");
+  const entry = fs.readFileSync(path.join(dest, "SKILL.md"), "utf8");
+  // This path is conditional on adoption. Portable copies have no local evidence guide.
+  const route = entry.match(/adopted Foundation[^.]*`(references\/verification-evidence\.md)`/);
+  assert.ok(route, "Missing conditional Foundation instructions");
+  const guide = path.join(dest, route[1]);
+  const evidence = fs.readFileSync(guide, "utf8");
+  assert.match(evidence, /independent maintainer review bound to the actual patch/);
+  assert.match(evidence, /--exception REQUEST\.json/);
+  const runner = evidence.match(/\]\((foundation\.md)\)/);
+  assert.ok(runner, "Missing runner guide link");
+  assert.ok(fs.statSync(path.join(path.dirname(guide), runner[1])).isFile());
+});
+
 test("standalone install, foreign cwd, upgrade retirement, edited-file preservation, duplicate detection and removal", async (t) => {
   const root = fixture(t);
   const first = install(root, source, true);
@@ -234,4 +251,37 @@ test("installer rollback restores the previous inventory and runtime on commit f
       );
     assert.equal(fs.existsSync(path.join(root, ".cloudflare/vine-install/lock")), false);
   }
+});
+
+test("changing owners preserves the managed recovery pair, policy and evidence", (t) => {
+  const root = fixture(t);
+  const dest = path.join(root, ".agents/skills/vine");
+  const record = path.join(root, ".vine/install.json");
+  const policy = path.join(root, ".vine/project.json");
+  const before = fs.readFileSync(policy);
+  const original = install(root, source, true).record;
+  const evidence = path.join(root, ".cloudflare/vine-evidence/sentinel");
+  fs.mkdirSync(path.dirname(evidence), { recursive: true });
+  fs.writeFileSync(evidence, "retained");
+  const { rollback } = install(root, source, false, true);
+  const recovery = readJSON(path.join(rollback, "recovery.json"));
+  assert.deepEqual(recovery.previous, original);
+  assert.equal(fs.existsSync(record), false);
+  assert.equal(fs.existsSync(dest), false);
+
+  fs.cpSync(path.resolve(source, "../../plugins/vine/skills/vine"), dest, { recursive: true });
+  fs.renameSync(path.join(dest, "LICENSE"), path.join(dest, "UPSTREAM-LICENSE"));
+  atomic(path.join(dest, "SOURCE.json"), { source: "fixture" });
+  for (const remove of [false, true])
+    assert.throws(() => install(root, source, false, remove), /Unowned VINE/);
+  assert.deepEqual(readJSON(path.join(dest, "SOURCE.json")), { source: "fixture" });
+  assert.equal(fs.existsSync(record), false);
+
+  fs.renameSync(dest, path.join(root, "saved-portable"));
+  fs.cpSync(path.join(rollback, "previous"), dest, { recursive: true });
+  atomic(record, recovery.previous);
+  // The installer checks every restored byte and executable bit before removal.
+  assert.equal(install(root, source, false, true).action, "removed");
+  assert.deepEqual(fs.readFileSync(policy), before);
+  assert.equal(fs.readFileSync(evidence, "utf8"), "retained");
 });

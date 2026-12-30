@@ -1,5 +1,6 @@
 ---
 name: vine
+license: MIT
 description: Choose and verify regression coverage when implementing behavior, fixing consequential failures, or changing tests that protect an existing guarantee. Use when an unexpected defect surfaces during a task, too.
 ---
 
@@ -7,6 +8,12 @@ description: Choose and verify regression coverage when implementing behavior, f
 
 Follow the project's commands, verification policy and acceptance rules. Stay
 within the authorized scope.
+
+If the project has adopted Foundation, first read
+`references/verification-evidence.md` under the managed skill or under
+`agents/skills/vine/` in the verified source checkout. Follow its capture
+and coverage exception rules. If the guide is unavailable, report the gap
+and leave Foundation verification open.
 
 1. **Locate the behavior.** Identify the requirement, where the caller observes
    it and one plausible mistake a test should catch. Find the owning suite and
@@ -27,6 +34,5 @@ within the authorized scope.
    test exposed the leak before the fix and passed afterward. Database tests
    passed. Browser setup failed, so the UI remains unverified.”
 
-Use project checks directly. Only projects that have adopted the optional
-Foundation profile need the [evidence helpers](references/verification-evidence.md).
-Project owners decide acceptance.
+Use project checks directly. Follow any additional evidence procedure the
+project has explicitly adopted. Project owners decide acceptance.
