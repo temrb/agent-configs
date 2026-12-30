@@ -5,7 +5,7 @@ description: Plan, delegate and verify work on explicit invocation ($orchestrati
 
 # Orchestration
 
-**If you are an assigned worker**, follow your brief, return the requested evidence to the lead and stop. Do not start another orchestration or delegate further, even if inherited history includes an invocation.
+**If you are an assigned worker**, follow your brief and the [guidance for discoveries](references/coordination.md#assign-work) within its limits. Return evidence and gaps to the lead and stop. Do not start another orchestration or delegate further, even if inherited history includes an invocation.
 
 The parent leads the work. Follow host rules and the user's limits on actions, data, delegation and cost. If a required permission, isolation guarantee or enforcement mechanism is unavailable, pause the affected work and explain the gap.
 
@@ -25,9 +25,10 @@ Within a task, carry constraints through follow-ups and interruptions until the 
 ## Choose the smallest useful approach
 
 1. Inspect the inputs and define success for each outcome. Select domain guidance by the work involved. Apply the [software development guide](references/domains/software-development.md) to software design, investigation, implementation and review. For outcomes without a matching guide, use shared coordination and the task's own checks. A shared workspace does not make every outcome software work.
-2. Use a short checklist for straightforward local work. For supplied plans or interdependent work, [assess the plan](references/coordination.md#assess-the-plan).
-3. Delegate when requested, when independent review is required, or when authorized parallel work would materially help. A review requested within orchestration calls for [independent review](references/coordination.md#review-independently). Respect local-only requests. Identify any missing independent coverage separately from local observations.
-4. Before assigning anyone, including a native worker, follow [coordination](references/coordination.md) and resolve the worker settings below.
+2. Check applicable project instructions and available skill descriptions. When guidance is requested, required or relevant, [select skills for each outcome](references/skill-selection.md) before planning the work. An outcome may need none. Choosing a skill never authorizes a worker or expands the task.
+3. Use a short checklist for straightforward local work. For supplied plans or interdependent work, [assess the plan](references/coordination.md#assess-the-plan). Before implementing or assigning work, choose checks for consequential states, transitions or boundaries that broad checks could miss. [Coordinate shared resources](references/coordination.md#use-shared-resources) even when working alone.
+4. Delegate when requested, when independent review is required, or when authorized parallel work would materially help. A review requested within orchestration calls for [independent review](references/coordination.md#review-independently). Respect local-only requests. Identify any missing independent coverage separately from local observations.
+5. Before assigning anyone, including a native worker, follow [coordination](references/coordination.md) and resolve the worker settings below.
 
 ## Choose worker settings
 
@@ -50,4 +51,6 @@ Check the combination before dispatch. Only the user can relax their own choices
 
 ## Finish
 
-Stop at the requested outcome. For delivery, inspect the integrated result and report the checks actually run. Require passing acceptance checks, current required reviews and no unresolved blockers or uncertain work affecting the result. Resolve gaps within scope. If any remain, report **unverified** and explain exactly what is missing.
+For each check and review, identify the candidate and consequential inputs it used, including guidance. Just before reporting the outcome, even for local work, compare them with what the task requires. Recheck authoritative sources for anything required to be current. Honor intentionally fixed revisions. If a difference could change a verdict, repeat the affected checks and required reviews against the intended inputs. Keep unaffected evidence.
+
+Stop at the requested outcome. For delivery, inspect the integrated result and report the checks actually run. Require passing acceptance checks, current required reviews and no unresolved blockers or uncertain work affecting the result. Resolve gaps within scope. If any remain, including inputs you cannot confirm, report **unverified** and explain exactly what is missing.

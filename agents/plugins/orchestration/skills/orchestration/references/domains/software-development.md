@@ -23,6 +23,7 @@ If a preferred model is unavailable, the same provider's default model on the sa
 
 ## Plan and escalate
 
+- For consequential designs, compare the simplest approach that meets current requirements and safeguards with any proposed abstraction, dependency or operational step. Identify the need it serves and weigh maintenance, failure handling and removal costs. Defer speculative extensions.
 - Keep planning local when the lead can resolve it. For delegated planning, assign one planner per approach or workstream. Use `high` in Complex for routine sequencing. If an unresolved constraint could reverse the plan, give that planner `xhigh` in Deep reasoning. This uses one planner slot and one Deep reasoning slot without a separate specialist. Add a second planner only for an independent complex workstream or a materially different approach.
 - For uncertain dependencies or shared contracts, first establish the affected paths, prerequisites, ordered steps, edge cases, tests, reviews and rollback. A difficult fix with a sound checklist can go directly to a Complex execution writer. Reassess scope and ownership if investigation uncovers a defect.
 - Escalate unresolved technical disagreements to Deep reasoning or Expert consultation. Give Opus one read-only question with evidence, constraints and the relevant diff. Use `high` by default and `xhigh` for a difficult tradeoff or critical assumption. Ask for a recommendation, rationale, uncertainty and a counterexample or decisive test. End the consultation there. Keep execution, monitoring and repeated reviews with Codex by default.
@@ -53,7 +54,7 @@ Include every stage the user requests. Assess these requirements separately.
 
 | Stage | When independent review is required | Review target |
 | --- | --- | --- |
-| Plan | A wrong design assumption would be costly to reverse | Requirements, dependencies, failure handling and rollback |
+| Plan | A wrong design assumption would be costly to reverse | Requirements, justification for added complexity, dependencies, failure handling and rollback |
 | Implementation | Changes are substantial or consequential, including public contracts | The actual change, edge cases, regressions and tests |
 | Integration | Changes interact materially, even with a single writer | Shared contracts and end-to-end behavior on the combined candidate |
 

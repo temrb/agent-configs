@@ -6,6 +6,8 @@ The package contains [portable metadata](plugin.json), a [Codex compatibility ma
 
 ## Client requirements
 
+The lead [selects skills](skills/orchestration/references/skill-selection.md) by outcome and role, then includes applicable guidance and checks in worker briefs. Project rules govern optional advice. No additional skills are required to use Orchestration.
+
 The plugin targets Codex clients with local plugin support. [Shared coordination](skills/orchestration/references/coordination.md) applies across tasks. The [software development guide](skills/orchestration/references/domains/software-development.md) defines worker models, effort, concurrency and review requirements for software work. Other outcomes keep their own settings and share overall capacity and budgets.
 
 [T3 Code](skills/orchestration/references/hosts/t3-code.md) controls dispatch in its sessions. Standalone Codex can use [native workers](skills/orchestration/references/hosts/native.md) and their configured defaults when preferred settings are unavailable. The lead discloses substitutions and missing coverage. Installing the plugin cannot enable providers, change billing or enforce limits across threads. Client discovery and live dispatch require separate verification.

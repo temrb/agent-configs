@@ -19,6 +19,8 @@ All three forms accept the same optional `--mode`. Omit it or use `--mode auto` 
 
 ## What to expect
 
+- The lead [selects relevant skills](references/skill-selection.md) for each outcome using your instructions, project guidance and available descriptions. No registry or extra installation is needed. For example, when reviewing a report, the lead can use a style guide for terminology and a separate checklist for missing sections without rewriting the report.
+- Workers receive the rules, references and checks they need. If a worker cannot access required guidance, the lead supplies permitted content or identifies which work must wait.
 - Planning returns a plan and open decisions. Review reports findings and coverage gaps. Neither mode edits the target. **Review launches an independent reviewer by default** when authorized and available, consuming worker capacity and quota. Say “use only the lead” for a local review.
 - The lead chooses worker settings per outcome. The [software policy](references/domains/software-development.md#choose-software-workers) sets model, effort and concurrency preferences for software assignments only. Your explicit instructions and standing preferences take precedence within host, privacy and budget limits.
 - [T3 Code](references/hosts/t3-code.md) controls dispatch in its sessions. Standalone Codex and Claude Code can use [native workers](references/hosts/native.md) with their configured defaults when preferred settings are unavailable. The lead discloses substitutions and missing coverage. Invoking the skill cannot override host restrictions or approve extra spending.

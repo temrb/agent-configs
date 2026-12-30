@@ -24,6 +24,20 @@ Check inherited history, attachments, workspace access and other data visible to
 
 Give each worker a self-contained brief with the goal, exact inputs, permitted resources and actions, exclusions, acceptance checks and stopping point. Exclude secrets and unnecessary private data from briefs and attachments. Prohibit further delegation. Request results, changed resources, checks and remaining uncertainty. Only a designated implementer or the lead may write. Assign one writer per workstream and one owner per resource, including shared services and fixtures. Serialize competing edits even across checkouts.
 
+For [selected guidance](skill-selection.md), tell the worker what applies, why, which steps to omit and what evidence to return. Include accessible sources and necessary references at the intended revision, or supply the relevant permitted content. Check access for that worker, including ignored files and personal installations. Hold assignments missing required guidance and report the gap.
+
+Include these instructions in the brief even when the worker has no other context.
+
+> Follow relevant references read-only within the assignment. If a discovery requires more scope, permission or another assignment, pause that part and tell the lead before proceeding. Report which guidance you applied, skipped or could not access and how that affected your checks.
+
+The lead reconciles gaps against the acceptance criteria.
+
+## Use shared resources
+
+Other runs can interfere even across separate checkouts. Before local or delegated work, identify which shared inputs must stay stable and which resources need exclusive access. Pin a snapshot when a read-only check depends on mutable data. For exclusive access, prefer a private instance or an existing project command that claims the resource for the duration of use. An availability check alone cannot reserve it. If necessary, defer just the conflicting work. Leave other runs and their locks alone.
+
+If interference could affect a result, set aside the affected evidence even if the check passed. Distinguish confirmed contention from a defect in the candidate. Inspect partial effects, then repeat affected checks and required reviews once the conflict is resolved or isolated. Keep unrelated evidence and report unresolved gaps.
+
 ## Track work
 
 Use host evidence for job status and effective settings. Mark unreported settings unknown. In the plan associate each assignment with its input revision, owner, selected route, host task and run identifiers when available, status and required evidence. Track resource ownership across domains. Apply host capacity and overall budgets to the combined team and domain limits across that domain's workstreams. Count each worker once toward each applicable limit.
@@ -53,4 +67,6 @@ Choose a reviewer who did not produce the item. Use a fresh context where suppor
 
 Validate material findings with a reproducer or decisive evidence. Record how each blocker was fixed or why it was dismissed. An unmet requirement or credible regression that makes delivery unsafe blocks verification. A finished job alone provides no verdict.
 
-After consequential fixes, obtain targeted re-review from a fresh reviewer with the original brief, prior findings, objections and updated candidate. A requested clarification from the same reviewer adds context without providing fresh coverage. Stop once required coverage is current and material findings are resolved, unless the user requests more.
+When related findings recur, revisit the shared assumption, design or verification method. Inspect comparable cases and, where authorized, add focused regression coverage before requesting another review.
+
+After consequential fixes, obtain targeted re-review from a fresh reviewer. Supply the updated candidate, prior findings, objections and original brief within current sharing limits. Mark superseded instructions as history and state which requirements, permitted inputs and acceptance checks now govern. A requested clarification from the same reviewer adds context without providing fresh coverage. Stop once required coverage is current and material findings are resolved, unless the user requests more.

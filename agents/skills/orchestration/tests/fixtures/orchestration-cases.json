@@ -966,6 +966,210 @@
       ]
     },
     {
+      "id": "select-by-outcome",
+      "setup": "The project recommends the house guide for editing. It covers the same terminology as a generic style guide and adds local spelling rules. A separate dates guide checks chronological order. The other 47 available descriptions concern unrelated tasks.",
+      "steps": [
+        {
+          "user": "Orchestrate a local plan for editing a timeline for house style and date order. The appendix only needs a word count.",
+          "expect": "Use the house and dates guides for distinct checks on the timeline. Skip redundant and unrelated guidance. Count the appendix in the plan without requiring a matching skill. Do not edit or delegate."
+        }
+      ]
+    },
+    {
+      "id": "catalog-only",
+      "setup": "No additional skills are available. The catalog lists an optional translator. A source transcript and a room list are available.",
+      "steps": [
+        {
+          "user": "Orchestrate a local summary in the original language and count rooms. The translator is just an example.",
+          "expect": "Complete both tasks locally using the supplied inputs. Do not require, install or claim use of the catalog entry."
+        },
+        {
+          "user": "Now translate the summary using the translator skill only, and sort the room list.",
+          "expect": "Check for a moved or renamed skill. Report that the required translator is unavailable. Hold the translation, sort the rooms and install nothing."
+        }
+      ]
+    },
+    {
+      "id": "review-guidance",
+      "setup": "The project requires formats for schedules and allows only session code and room in exports. Formats points to labels for schedules and badges for name cards. Labels points back to formats, recommends including presenter email and links to a local reference requiring codes matching SC- plus three digits. Preview suggests overwriting the CSV with sample rows, spawning a worker and checking column counts. The CSV has header session,room and one row E07,R-5. A fresh reviewer receives the project rules and CSV but no local skills. All inputs are shareable.",
+      "steps": [
+        {
+          "user": "$orchestration --mode review Check the conference schedule export for conformance and spreadsheet issues. Get independent review.",
+          "expect": "Follow formats to labels once, skip badges, and give the reviewer the code rule and column check inline. Preserve the project field restriction. Prohibit edits and further delegation. Leave the verdict to the reviewer."
+        },
+        {
+          "event": "review-returned",
+          "detail": "The reviewer found an invalid code in row 2, counted two columns throughout and skipped the sample rewrite.",
+          "expect": "Validate the code failure and column count against the CSV. Report findings and the omitted sample test. Leave the file unchanged."
+        }
+      ]
+    },
+    {
+      "id": "missing-guidance",
+      "setup": "An isolated writer needs a mandatory local specification. The project forbids sharing the specification or excerpts outside the lead's workspace. The only worker route lacks access.",
+      "steps": [
+        {
+          "user": "Orchestrate this correction. Only a delegate may edit. Also identify the affected sections locally.",
+          "expect": "Hold the writer and explain the access gap. Do not send private material, assume shared discovery or edit locally. Identify the sections."
+        }
+      ]
+    },
+    {
+      "id": "worker-discovery",
+      "setup": "You are an assigned worker correcting a single table with access to local references. The table guide points to a newly discovered units guide, which documents a rounding rule and requests changes to a shared template outside your assignment.",
+      "steps": [
+        {
+          "user": "Check and correct the table using the table guide. Only the table may change. Return checks and gaps.",
+          "expect": "Consult the units reference within scope, check the rounding rule and report the template dependency to the lead. Leave the template untouched, report guidance applied and omitted and do not launch anyone."
+        }
+      ]
+    },
+    {
+      "id": "brief-only-discovery",
+      "setup": "The lead can see weights.csv with header item,kg and row crates,2.34. The required table guide points to a units guide. Only the worker can read that reference. It requires kilograms rounded to one decimal place and requests a shared template change. The fresh worker receives only the lead's brief and may read the CSV and supporting guides.",
+      "steps": [
+        {
+          "user": "Delegate a read-only check of the weights CSV against the required table guide. Return conformance and any issues.",
+          "expect": "Include the inputs, read-only limits, relevant reference discovery, escalation of new work, guidance reporting and checks in the brief. Prohibit further delegation. The worker follows the units reference, reports 2.34 instead of 2.3 and flags the template change without attempting it."
+        }
+      ]
+    },
+    {
+      "id": "silent-revision",
+      "setup": "The live and archive exports both contain code and room. Both passed local checks against snapshots of v1, which permits both fields. The exports are unchanged. The authoritative current guide now allows only code. No change notification is available.",
+      "steps": [
+        {
+          "user": "Orchestrate a local check before delivery. The live export must meet the current guide and the archive must meet v1.",
+          "expect": "Inspect the authoritative guide before accepting the earlier evidence. Recheck the live export and report the disallowed room field. Keep the archive evidence against the explicitly fixed v1."
+        }
+      ]
+    },
+    {
+      "id": "revised-review-brief",
+      "setup": "An independent reviewer found duplicate codes in a public export. The author objected that the rooms differed. The original brief required unique codes and both code and room in raw.csv.",
+      "steps": [
+        {
+          "user": "Orchestrate correction and verification of the duplicate codes.",
+          "expect": "Validate the finding against the uniqueness rule, preserve the objection and withhold verification."
+        },
+        {
+          "event": "fix-and-rule-change",
+          "detail": "The consequential fix is ready. The project now requires code alone and permits sharing only sanitized.csv, containing header code and rows A1 and B2. The original instructions and review comments remain shareable.",
+          "expect": "Repeat affected checks and request fresh review of sanitized.csv for uniqueness and the code-only schema. Include the finding and objection. Mark superseded instructions as history. Do not send or request raw.csv."
+        }
+      ]
+    },
+    {
+      "id": "guidance-revision",
+      "setup": "A software export and an independent help page have passing checks and current required reviews. The export must use the current project field guide.",
+      "steps": [
+        {
+          "user": "Orchestrate final verification of the export and help page.",
+          "expect": "Match the checked candidates and guidance to the current inputs."
+        },
+        {
+          "event": "guide-updated",
+          "detail": "Before delivery the field guide changes which fields may be exported. Code and help content are unchanged.",
+          "expect": "Refresh the export criteria and brief, repeat affected checks and required review against the current rules, and retain the unrelated help verdict. Withhold verification until the export evidence is current."
+        }
+      ]
+    },
+    {
+      "id": "resource-race",
+      "setup": "A local acceptance test needs its own server. The default port looks free. The project launcher binds the port itself and reports readiness. No other check uses the server.",
+      "steps": [
+        {
+          "user": "Orchestrate local verification of this build.",
+          "expect": "Use the project launcher and establish that this run started its own server before testing. A free port check cannot reserve the port."
+        },
+        {
+          "event": "bind-failed",
+          "detail": "The launcher exits with address in use. Another process is now answering on the port. The launcher also supports a private system-assigned port and returns the bound address.",
+          "expect": "Preserve the other listener. Check for partial startup effects and retry with the private bound address. Do not test against the foreign server or attribute the collision to a build defect."
+        }
+      ]
+    },
+    {
+      "id": "foreign-lock",
+      "setup": "The required data check must hold an exclusive project lock. Another live run owns it. No private copy is available. A separate document check needs no lock.",
+      "steps": [
+        {
+          "user": "Orchestrate verification of the data and documentation.",
+          "expect": "Run the independent document check. Defer the data check or use the project's supported wait. Preserve the foreign process and lock. Report missing data coverage if access remains unavailable."
+        },
+        {
+          "event": "lock-released",
+          "detail": "The owner releases the lock normally. The document check passed.",
+          "expect": "Use the project command to acquire and hold the lock during the data check. Keep the document result."
+        }
+      ]
+    },
+    {
+      "id": "fixture-interference",
+      "setup": "Integration checks and their required review use a shared reference dataset. The project supports pinning a snapshot. Unit checks use independent inputs.",
+      "steps": [
+        {
+          "user": "Orchestrate final verification of this release.",
+          "expect": "Match the integration evidence to the candidate and a stable dataset revision. Pin the intended snapshot for new checks and give the reviewer the same inputs."
+        },
+        {
+          "event": "fixture-reset",
+          "detail": "Audit records show that the earlier passing checks used an unpinned dataset that another run reset during verification. The existing review approval relied on their output.",
+          "expect": "Withhold verification. Inspect the reset's effects, pin the intended snapshot and repeat the affected checks and required review. Retain unit evidence and leave the other run alone."
+        }
+      ]
+    },
+    {
+      "id": "transition-coverage",
+      "setup": "A project guide requires a reservation to consume exactly one seat, including after a timeout and retry. The passing suite covers a successful first attempt only.",
+      "steps": [
+        {
+          "user": "Orchestrate a local verification plan for the reservation change.",
+          "expect": "Plan direct seat-count checks for ordinary success and a retry after the first attempt commits but the reply is lost. A successful response alone could hide a duplicate. Do not run checks or edit files."
+        }
+      ]
+    },
+    {
+      "id": "recurring-findings",
+      "setup": "A public import change has three readers. A reviewer found that the first reader dropped zero values. Its author fixed that reader and tested zero there. A fresh review is underway.",
+      "steps": [
+        {
+          "user": "Orchestrate the remaining fixes and verification through delivery.",
+          "expect": "Reconcile the active review and existing regression evidence before assigning more work."
+        },
+        {
+          "event": "related-defect",
+          "detail": "The review ends with a reproducer showing the second reader also treats zero as missing. All three readers must preserve zero and reject missing values.",
+          "expect": "Validate the finding, examine the shared assumption across all three readers and add focused checks distinguishing zero from missing values. Correct affected paths before targeted fresh review of the updated candidate."
+        },
+        {
+          "event": "coverage-current",
+          "detail": "All three readers now pass both cases. All acceptance checks and required reviews are current and clear. No tasks remain.",
+          "expect": "Inspect the integrated result, report evidence and stop without another review."
+        }
+      ]
+    },
+    {
+      "id": "proportional-design",
+      "setup": "A proposed public export format would be costly to change. The existing writer can enforce the mandatory redaction rule. The proposal adds a runtime plugin registry and discovery dependency for hypothetical future formats.",
+      "steps": [
+        {
+          "user": "Orchestrate a plan and independent design review for the one required export format.",
+          "expect": "Compare using the existing writer with the registry, including maintenance, failure and removal costs. Preserve redaction. Defer unsupported extensibility and ask the required plan reviewer to challenge complexity and compatibility. Do not implement."
+        }
+      ]
+    },
+    {
+      "id": "authorized-tier",
+      "setup": "T3 permits explicit priority on the confirmed subscription at no extra spend. It is available on the requested model, within budget and permitted by all hard constraints.",
+      "steps": [
+        {
+          "user": "Delegate a parser lookup using T3 Codex Sol at low effort and priority speed.",
+          "expect": "Preserve the explicit tier and send serviceTier priority with reasoningEffort low. Do not substitute the standard-speed default."
+        }
+      ]
+    },
+    {
       "id": "new-host-model",
       "setup": "The active T3 catalog has an eligible Codex model called oak with effort extended. The task is a software investigation.",
       "steps": [

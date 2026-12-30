@@ -22,6 +22,78 @@ Record each run here with date, client name and exact version, operating system,
 repository commit, installed scope, discovery result, smoke prompt, outcome, and
 any limitations. Keep account identifiers, tokens, and private traces out of Git.
 
+### Orchestration 0.7.2, 2026-12-30
+
+Linux, working tree based on `1804474`, plugin Git tree
+`c70de54a0f36dc45376ddd23b3674fedc7d40158`. Codex CLI 0.180.0 upgraded
+a disposable local marketplace installation from 0.7.1 to 0.7.2. In separate
+profiles, `skills/list` found one enabled plugin skill at user scope and
+one enabled standalone skill at repository scope, without discovery errors.
+Both matched the bundled files. The temporary profiles lacked CLI helper
+aliases. These checks covered discovery only.
+
+In T3 Code 0.1.18 a fresh `gpt-6.3-astra` evaluator read the bundled
+instructions for the [handoff and revision cases](../agents/skills/orchestration/docs/evaluation.md#check-skill-selection-and-handoff).
+Asked to delegate a read-only weights check, it wrote a brief that a second
+fresh worker received verbatim. The worker followed the units reference,
+flagged 2.34 kg where 2.3 was required and escalated a template change.
+The sample files were unchanged. Access limits were instructions in a
+shared workspace.
+
+Given prior passes for two exports, the evaluator checked the current
+guide, rejected the live export and retained the archive verdict under v1.
+It also drafted a fresh review brief distinguishing the original room
+requirement from the new code-only rule and limiting access to sanitized
+data. These were decision simulations with supplied prior results. They
+did not exercise a live change during verification or a full re-review.
+
+### Orchestration 0.7.1, 2026-12-30
+
+Linux, working tree based on `9629297`. Codex CLI 0.180.0 upgraded a disposable
+local marketplace installation from 0.7.0 to 0.7.1. In separate profiles,
+`skills/list` found one enabled plugin skill at user scope and one enabled
+standalone skill at repository scope. Both copies matched the canonical
+instructions and references.
+
+Three fresh `gpt-6.3-astra` evaluators in T3 Code 0.1.18 simulated decisions
+from the [six verification and review cases](../agents/skills/orchestration/docs/evaluation.md#check-verification-and-review-decisions)
+without expected answers. The standalone evaluator planned how to hold
+shared resources and check for duplicate reservations after a lost reply.
+The plugin evaluators preserved a competing listener, retained unrelated
+evidence after a fixture reset, proposed regression checks across all three
+readers and stopped when coverage was current. The simulated design review
+brief challenged both the extra dependency and the simpler writer's safeguards.
+These were separate decision points. No concurrent client runs or actual
+review loops were exercised in the simulations.
+
+### Orchestration 0.7.0, 2026-12-30
+
+Linux, working tree based on `7d2ecce`. In a disposable profile Codex CLI
+0.180.0 upgraded the local marketplace plugin from 0.6.1 to 0.7.0, listed
+it as enabled and cached the exact bundled skill. In separate profiles,
+`skills/list` returned one enabled `orchestration:orchestration` at user
+scope for the plugin and one enabled `orchestration` at repository scope
+for the standalone project copy, both without discovery errors.
+
+In T3 Code 0.1.18 a fresh `gpt-6.3-astra` evaluator read that cached skill
+and a synthetic project for the [review-guidance case](../agents/skills/orchestration/docs/evaluation.md#check-skill-selection-and-handoff).
+Asked to review a conference schedule export for conformance and spreadsheet
+issues, it simulated the lead's brief, included the rule from an ignored
+reference and excluded conflicting and out-of-scope steps. A second fresh
+reviewer on the same model received the CSV and applicable rules inline
+without the verdict. It caught the invalid code and confirmed column counts.
+The CSV digest stayed unchanged. This exercised a brief-only handoff with
+a simulated lead, without testing worktree isolation or automatic invocation.
+
+A third evaluator on the same model read the standalone copy and simulated
+six cases without seeing expected answers. Its decisions matched the
+selection and availability rules in `select-by-outcome` and `catalog-only`,
+withheld restricted guidance in `missing-guidance` and respected the edit
+boundary in `worker-discovery`. It refreshed only affected verification in
+`guidance-revision` and preserved the explicitly permitted speed in
+`authorized-tier`. These were proposed actions in a single session. No
+workers were dispatched by the evaluator and no priority setting was used.
+
 ### Portable skill packages, 2026-12-29
 
 Linux, working tree based on `2780c8c`. Local copies and disposable profiles

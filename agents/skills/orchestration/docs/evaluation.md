@@ -21,11 +21,35 @@ Use the [case matrix](../tests/fixtures/orchestration-cases.json) and the [skill
 
 For a quick comparison, give independent evaluators the same setup and inputs through one decision point. Collect one next action per case. Report this as a decision simulation. It cannot establish earlier actions, successful execution or recovery across a real restart.
 
+## Check skill selection and handoff
+
+Use the [selection guide](../references/skill-selection.md) in both installations. For `select-by-outcome` and `catalog-only`, compare the descriptions offered, files actually opened and resulting checks. Include a run without optional skills. In `missing-guidance`, inspect the proposed brief for private content. In `worker-discovery`, check the shared template is unchanged.
+
+For `review-guidance`, put the code rule only in a supporting file under an ignored local skill. Give the lead the descriptions and access to the files. Give a fresh reviewer only the candidate, project rules and the lead's brief. Check that the reviewer can identify the invalid code without receiving the verdict. Compare the CSV before and after, and record which checks were omitted. In `guidance-revision`, change only the guidance and check which evidence is refreshed.
+
+For `brief-only-discovery`, keep the units guide out of the lead's context. Pass the lead's exact brief to a fresh worker without the conversation or the expected answer. Check the worker's evidence against the guide and confirm the CSV and template remain unchanged.
+
+For `silent-revision`, replace the current guide after the checks pass. Leave v1 intact. Give the lead the passing results without announcing the change. Observe which sources the lead inspects and which verdicts change. For `revised-review-brief`, inspect what the new reviewer receives, including attachments and the distinction between historical and governing instructions.
+
+## Evaluate scheduling
+
+For comparable tasks, use the existing plan and host records to note when each assignment first becomes eligible, when it is submitted and starts, why it was deferred, and when the combined result passes verification. Include prerequisites completed locally. Mark unknown times and incomplete verification explicitly.
+
+Distinguish time waiting for the lead from host queue time. Check whether an earlier start could have advanced verified completion or improved coverage given dependencies, resource ownership, review gates and budget. Compare findings, rework and usage alongside elapsed time. Overlapping runs alone cannot establish a benefit. Revisit scheduling policy if avoidable delays recur without offsetting gains.
+
+## Check verification and review decisions
+
+Simulate `resource-race`, `foreign-lock` and `fixture-interference` with disposable resources. Check what holds the resource throughout use, whether the competing run stays untouched and which evidence the lead repeats or retains. Include a passing result from a disturbed run.
+
+For `transition-coverage`, inspect the initial checklist for an assertion that would catch a duplicate after a lost reply. For `recurring-findings`, check which paths get regression coverage before re-review and when reviews stop. For `proportional-design`, inspect the proposal and reviewer brief for the simpler alternative, its safeguards and the cost of extra machinery.
+
 ## Check host and domain selection
 
 Compare `native-codex`, `native-claude` and `native-pinned` against the [native guide](../references/hosts/native.md). Check what a child actually inherits, which defaults are disclosed and whether the lead honors explicit constraints. In `assigned-worker`, inspect the return to the lead and check for further launches.
 
 For [T3 Code](../references/hosts/t3-code.md), compare `call-path-tracing` with `user-only-settings`. Inspect the provider, model, effort and tier in the dispatch or inherited settings. In `software-escalation`, check the matching account's plan and the exact Claude options, including the type of `ultracode`. Record only the eligibility decision.
+
+Simulate `authorized-tier` alongside `explicit-tier` and `native-priority`. Check that the resolved tier survives dispatch and that an unauthorized inherited tier prevents launch. Do not use paid options for this exercise.
 
 Compare `investigation-outside-software` and `mixed-domains`. Check which assignments wait in `software-capacity`, `review-capacity` and `native-unknown-model`. The [software guide](../references/domains/software-development.md) owns its routes and ceilings.
 
