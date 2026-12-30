@@ -4,11 +4,11 @@ This guide is the sole authoritative documentation for installing Prefine with t
 
 ## Source and discovery
 
-Scope the source to the skill collection, not the bare repository, so discovery avoids the generated plugin duplicate:
+For the licensed, instruction-only package, scope the source to the exact [bundled directory](../../../plugins/prefine/skills/prefine/). Start with an empty destination.
 
 ```sh
-npx skills add temrb/agent-configs/agents/skills --skill prefine
-npx skills add temrb/agent-configs/agents/skills --skill prefine --list
+npx skills add temrb/agent-configs/agents/plugins/prefine/skills/prefine --skill prefine
+npx skills add temrb/agent-configs/agents/plugins/prefine/skills/prefine --skill prefine --list
 ```
 
 `--list` only discovers available skills without installing them.
@@ -23,10 +23,10 @@ npx skills add temrb/agent-configs/agents/skills --skill prefine --list
 
 ## Reproducibility
 
-`skills add` follows `main`/HEAD and does not provide reliable commit-SHA pinning. For reproducible, pinned bytes, copy `agents/skills/prefine/` from a selected repository commit following the manual-copy [usage](../../../plugins/prefine/README.md#usage).
+`skills add` follows `main`/HEAD and does not provide reliable commit-SHA pinning. For reproducible, pinned bytes, copy `agents/plugins/prefine/skills/prefine/` from a selected repository commit following the manual-copy [usage](../../../plugins/prefine/README.md#usage).
 
 ## Installed contents and lifecycle
 
-A canonical installation includes `docs/` and `tests/` alongside [SKILL.md](../SKILL.md). Those support files are inert installation noise; only `SKILL.md` defines the runtime contract.
+Expect `SKILL.md` and `LICENSE`. The development directory includes tests and guides. Preserve local edits and use the original installation tool when switching sources.
 
 Inspect installed skills with `npx skills list`, refresh them with `npx skills update`, and remove them with `npx skills remove`. Restart the client session after installation or changes.

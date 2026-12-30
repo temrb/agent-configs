@@ -1,9 +1,20 @@
 # Compatibility and migration
 
 The [instruction workflow](../SKILL.md) works with project-owned checks.
-The optional Foundation helper is a standalone Linux profile. Its source
-identity is the reviewed Git commit and installed inventory. No plugin,
-hook, hosted service or automatic merge gate is part of VINE.
+The [portable package](../../../plugins/vine/README.md) contains only
+instructions and the MIT notice. A full Git commit identifies the standalone
+copy. The plugin version tracks its package independently of the helper.
+Neither installation enables hooks, a hosted service or a merge gate.
+
+Foundation is an optional Linux profile. Its [installation method](installation.md)
+determines who verifies and maintains the source. The helper digest includes
+runtime scripts and schemas, including the installer. Editorial changes alone
+leave that digest unchanged. Verification also checks project inputs, policy,
+revision, working directory and execution arguments. In particular, Vitest
+records an absolute reporter path. Changing helper locations can invalidate
+attempts even with identical bytes. Preserve historical attempts and rerun
+affected checks after an incompatible change. Never rewrite captured paths
+or digests to reuse a record.
 
 ## V2 contracts
 

@@ -36,16 +36,22 @@ must be replaced with `check`; repository settings are managed separately.
 `repo-build.json` registers `agents/plugins`; collection paths are relative to
 the repository root. `scripts/agent_paths.py` defines shared collection roots
 for asset and reserved manifest discovery. Each collection's immediate entry
-directories may contain a version-1 `build.json` recipe. Prefine uses this recipe.
+directories may contain a version-1 `build.json` recipe. This example shows
+the [Prefine package](../agents/plugins/prefine/build.json).
 
 ```json
 {
   "version": 1,
   "steps": [
     {
-      "generator": "copy-skill",
-      "source": "../../skills/prefine",
-      "output": "skills/prefine"
+      "generator": "copy-tree",
+      "source": "../../skills/prefine/SKILL.md",
+      "output": "skills/prefine/SKILL.md"
+    },
+    {
+      "generator": "copy-tree",
+      "source": "../../../LICENSE",
+      "output": "skills/prefine/LICENSE"
     },
     {
       "generator": "codex-manifest",
@@ -57,13 +63,16 @@ directories may contain a version-1 `build.json` recipe. Prefine uses this recip
 ```
 
 Paths are relative to the recipe directory. Sources must stay inside the
-repository; outputs must stay inside their entry. `copy-skill` is the standard
-for skill bundles: it copies only `SKILL.md` into the output directory. Skill-local
-`docs/`, `tests/`, and fixtures stay in the canonical source.
-For a skill with relative links to runtime resources, use separate `copy-tree`
-steps for `SKILL.md` and each required file or directory, such as `references/`.
+repository and outputs must stay inside their entry. For a licensed
+[portable skill](standards.md#portable-skill-distribution), use separate
+`copy-tree` steps for `SKILL.md`, the repository license and each required
+file or directory. Keep development guides, tests and fixtures in the source.
 `copy-tree` copies regular files or complete directories, preserving
 Git-compatible regular/executable modes (0644/0755).
+See the [VINE recipe](../agents/plugins/vine/build.json) for selecting
+individual guides from a directory containing optional resources.
+Reserve `copy-skill` for a directory containing only `SKILL.md`. It owns
+the entire output directory, so nested output steps would overlap.
 Links in distributed files must resolve inside the package, including when it is
 copied outside the repository.
 Meaningful empty directories require a committed placeholder such as `.gitkeep`;

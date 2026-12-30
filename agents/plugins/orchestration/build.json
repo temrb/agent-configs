@@ -12,6 +12,11 @@
       "output": "skills/orchestration/references"
     },
     {
+      "generator": "copy-tree",
+      "source": "../../../LICENSE",
+      "output": "skills/orchestration/LICENSE"
+    },
+    {
       "generator": "codex-manifest",
       "source": "plugin.json",
       "output": ".codex-plugin/plugin.json"

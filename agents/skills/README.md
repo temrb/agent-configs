@@ -20,13 +20,26 @@ repository-generated plugin ownership; see VINE's
 Plugins may bundle committed copies of these sources through declarative
 generation recipes. Edit only the canonical skill and run
 `python3 scripts/repo.py sync`, then `sync --check` and `validate` before committing;
-generated bundles install without a repository build step. Use `copy-skill` as
-the standard skill recipe: it creates the skill directory containing only
-`SKILL.md`. Development docs, tests, and fixtures stay in the canonical source.
-For a skill with runtime resources, use separate `copy-tree` steps for the
-contract file and required resource directories. Links must resolve inside the
-distributed package.
+generated bundles install without a repository build step. For licensed
+portable skills, use separate `copy-tree` steps for `SKILL.md`, the license
+and required resources. Reserve `copy-skill` for a contract-only directory.
+Keep development docs, tests and fixtures in the canonical source. Links must
+resolve inside the detached skill.
 
 Standalone skills use a Git commit as their release identity. Generated bundles use the consuming plugin's version and tag. See the skill or plugin documentation for client-specific installation paths and discovery behavior.
 
-`skills add` sources must be scoped to `agents/skills` to avoid discovering generated plugin copies. See the [Prefine installation guide](prefine/docs/installation.md). VINE uses its [custom installer](vine/docs/installation.md).
+## Installing portable skills
+
+For a pinned catalog use a reviewed Git commit and the exact entrypoint
+below. Copy its containing directory, including the license. Avoid a bare
+repository search since source and generated entries share a skill name.
+The canonical directories include development tests that a consumer may run.
+
+| Guide | Portable entrypoint |
+| --- | --- |
+| [Prefine](prefine/docs/installation.md) | [agents/plugins/prefine/skills/prefine/SKILL.md](../plugins/prefine/skills/prefine/SKILL.md) |
+| [Orchestration](orchestration/docs/installation.md) | [agents/plugins/orchestration/skills/orchestration/SKILL.md](../plugins/orchestration/skills/orchestration/SKILL.md) |
+| [VINE](vine/README.md) | [agents/plugins/vine/skills/vine/SKILL.md](../plugins/vine/skills/vine/SKILL.md) |
+
+Keep one installation per discovery scope. Before changing a managed VINE
+installation follow its [migration procedure](vine/docs/installation.md#changing-owners).

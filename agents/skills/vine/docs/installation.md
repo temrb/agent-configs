@@ -1,4 +1,69 @@
-# Standalone installation and lifecycle
+# Install and maintain VINE
+
+## Portable instructions
+
+Use the [project copy or Codex plugin](../../../plugins/vine/README.md) for
+everyday regression work. The project chooses commands, toolchains and
+acceptance. For a catalog, pin a reviewed commit of `temrb/agent-configs`
+and select `agents/plugins/vine/skills/vine/SKILL.md`. Keep the whole
+containing directory and verify the MIT notice against the same revision.
+A catalog can rename the notice and add its own source record.
+
+Avoid installing this development directory through a whole-directory
+installer. Its nine Node test files are discoverable by default Vitest even
+when Git ignores the destination. A noninteractive skill update can overwrite
+local changes and leave the managed ownership record stale.
+
+### Skills CLI
+
+For a fresh project with no VINE ownership record, pending transaction,
+existing skill or plugin, use the exact local path from a reviewed checkout.
+From the **consumer** directory, with Skills CLI 1.11.0 available, run
+
+```sh
+skills add /source/agents/plugins/vine/skills/vine --skill vine -a codex --copy
+skills list
+```
+
+Replace `/source` with the checkout root. The CLI has its own runtime
+requirements. Verify the selected path and license. Preserve edits before
+updates. For a different pin, use `skills remove vine -a codex` for this
+CLI-owned copy, then install from the newly reviewed checkout. Stop if an
+overwrite is proposed. Never let the CLI overwrite a project-owned
+`skills-lock.json`. Use the project catalog directly in that case.
+
+## Changing owners
+
+1. Check the destination, `.vine/install.json`, the installer lock, other
+   project and profile copies and any links. Stop competing installers.
+   Resolve edited, unknown, linked or partially removed installations with
+   their owner. Do not create, delete or rewrite inventory to claim a copy.
+2. Stage and review the replacement outside discovery. Preserve the previous
+   files, modes, matching ownership record, source revision, reviewed policy,
+   evidence, drafts and transactions. For active Foundation work retain the
+   original helper and checkout paths until verification is settled.
+3. Use [verified removal](#updating-and-removing) for managed installs.
+   For a catalog, manual or plugin installation, use that owner's removal
+   procedure. Install only into a clean destination. Never merge the two
+   file sets. Generic installers do not participate in the Foundation lock.
+4. Verify a single enabled skill, the expected files and unchanged project
+   checks. On failure, preserve the failed copy outside discovery and use
+   [recovery](#recovery) to restore the prior installation. A portable copy
+   alone cannot resume automated evidence capture.
+
+## Foundation from a checkout
+
+Only use Foundation when the project has adopted its
+[policy and runner contracts](compatibility.md). A portable installation can
+coexist with a **separate**, verified source checkout outside project and
+profile discovery. Verify its commit against an independently reviewed pin,
+check the working tree for edited or extra files and keep that checkout
+stable. Direct invocation skips the installer's Git and ownership checks.
+Set `VINE` to the absolute path of `agents/skills/vine` in that checkout.
+Use the [evidence commands](../references/verification-evidence.md) with
+the consumer as the working directory or pass `--root` explicitly.
+
+## Managed Foundation
 
 The [runtime inventory](../scripts/common.mjs) defines the installed skill,
 references, example policy, schemas and ESM helpers. Development docs, tests
@@ -16,10 +81,15 @@ no hooks. For uncommitted development sources, `--development true` labels the
 result provisional. `npx skills add` bypasses ownership, locking, staging and
 source checks and is unsupported for this installation.
 
-Before collecting evidence, add the appropriate local exclusions to the
-consumer's Git ignore rules. Keep `.vine/project.json` under project review.
+Keep the [MIT notice](../../../../LICENSE) with any redistributed managed copy.
+The v2 inventory does not own a separate license file. Do not add files to its
+managed directory.
+
+For both Foundation methods, exclude local state from Git before capture.
+Keep `.vine/project.json` under project review.
 
 ```gitignore
+/.agents/skills/vine/
 /.vine/install.json
 /.cloudflare/vine-install/
 /.cloudflare/vine-evidence/
@@ -65,6 +135,8 @@ After a crash, confirm no installer is running. Inspect `lock/owner.json`,
 the transaction's `recovery.json`, backups, destination and ownership state
 before removing a stale lock. Never infer safety from PID or age alone.
 
-For rollback, preserve task evidence, restore the reviewed runtime and its
-matching inventory and approved policy, then rerun project checks. Installation
+For rollback, preserve task evidence. Verify the transaction’s `previous/`
+files against the digests and modes in the `previous` record in `recovery.json`.
+Restore that runtime and matching inventory together at their original paths,
+restore the approved policy, then rerun project checks. Installation
 leaves application CI and publication decisions with the operator.

@@ -2,9 +2,14 @@
   "version": 1,
   "steps": [
     {
-      "generator": "copy-skill",
-      "source": "../../skills/prefine",
-      "output": "skills/prefine"
+      "generator": "copy-tree",
+      "source": "../../skills/prefine/SKILL.md",
+      "output": "skills/prefine/SKILL.md"
+    },
+    {
+      "generator": "copy-tree",
+      "source": "../../../LICENSE",
+      "output": "skills/prefine/LICENSE"
     },
     {
       "generator": "codex-manifest",

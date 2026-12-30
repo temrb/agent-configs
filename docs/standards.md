@@ -28,6 +28,21 @@ Keep client-specific plugin extensions in their platform namespaces. This reposi
 - User-facing defaults belong in the canonical skill contract; examples and client metadata must agree with it. Avoid independently maintaining a model catalog or copying the same default into multiple documents.
 - Extension-specific metadata may be validated locally, but unknown extensions are not assumed to have a portable meaning.
 
+## Portable skill distribution
+
+- Keep one canonical instruction source. A plugin can expose its committed
+  `skills/<name>/` subdirectory as a standalone package. Document the exact
+  source path and copy the complete package from a single reviewed commit.
+- Select required resources explicitly. Include the [repository notice](../LICENSE)
+  in MIT distributions. Keep development tests, fixtures and optional tooling
+  outside the portable package. Declare any runtime requirements separately.
+- Check a detached copy for missing resources, escaping links, incorrect bytes
+  and extra files. An advisory install must leave application test discovery,
+  dependencies, hooks and acceptance rules unchanged.
+- Give every installed directory one owner. Preserve local edits and recovery
+  records. Remove through the current owner before switching methods. Review
+  both project and profile discovery to avoid duplicate activation.
+
 ## Documentation responsibilities
 
 | Document | Owns |

@@ -1,6 +1,6 @@
 # Install Orchestration
 
-Choose one copy per session. Standalone installations need only [SKILL.md](../SKILL.md) and the complete [references directory](../references/) from the same revision.
+Choose one copy per session. Install the [bundled skill](../../../plugins/orchestration/skills/orchestration/) with its instructions, references and MIT notice from the same reviewed revision.
 
 | Client and scope | Destination | Invocation |
 | --- | --- | --- |
@@ -17,12 +17,12 @@ From this repository's root, set `project` to an existing project you control or
 ```sh
 project="/absolute/path/to/your/project"
 client=".agents"  # Use ".claude" for Claude Code.
-skill="agents/skills/orchestration"
+skill="agents/plugins/orchestration/skills/orchestration"
 skills="$project/$client/skills"
 test -d "$project" &&
   mkdir -p "$skills" &&
   mkdir "$skills/orchestration" &&
-  cp -R "$skill/SKILL.md" "$skill/references" "$skills/orchestration/"
+  cp -R "$skill/." "$skills/orchestration/"
 ```
 
 The copy stops if the destination already exists. Keep the relative paths intact. No hooks, database or provider configuration changes are required.

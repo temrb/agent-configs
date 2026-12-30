@@ -7,7 +7,8 @@ requirements](foundation.md) and [project schema](../schemas/project.schema.json
 
 ## Run and review
 
-Set `VINE` to the installed skill's absolute path. Run from the project root
+Set `VINE` to the absolute path of the managed skill or the verified
+Foundation source directory. Run from the project root
 or pass `--root /path/to/project`. Use the project's actual suite IDs.
 
 ```sh
@@ -54,6 +55,25 @@ node "$VINE/scripts/verify-evidence.mjs" --scope task \
   even after successful retries. `--history true` rechecks attachments for
   unrelated attempts too. `--reconcile true` marks records orphaned only when
   their wrapper process is gone. A diagnostic success grants no acceptance.
+
+## Coverage exceptions
+
+For quarantine, retirement or reductions in protected policy, obtain
+independent maintainer review bound to the actual patch.
+
+Use the diff auditor to inventory changes. Its syntax checks cannot prove
+that coverage was preserved.
+The auditor compares the merge base, index and working files. Resolve divergent
+staged edits before claiming completion. Keep requests outside the proposal,
+for example in the ignored `.cloudflare/vine-local/` directory.
+
+To check an exception request, pass `--exception REQUEST.json` to the diff auditor.
+The strict request fields are `invariant`, `reason`, `replacementEvidence`,
+`scope`, `owner`, `expiry` (future timestamp or `permanent`),
+`retirementRationale`, `patchDigest` and `approvalReference`. Every field is a
+nonempty string. A request for a different patch or expired scope is rejected.
+The maintainer must independently authenticate `approvalReference`. A request
+never waives an obligation.
 
 ## Cases
 

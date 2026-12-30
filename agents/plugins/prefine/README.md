@@ -8,10 +8,11 @@ The bundled [skill contract](skills/prefine/SKILL.md#default-target) defines the
 
 - `plugin.json` — plugin metadata (machine source of truth for name, version, and description).
 - `skills/prefine/SKILL.md` — the skill definition and interaction contract.
+- [MIT notice](skills/prefine/LICENSE) — retain with standalone copies.
 
 ## Usage
 
-For Codex standalone use, copy the repository's canonical `agents/skills/prefine/`
+For Codex standalone use, copy this package's [bundled skill](skills/prefine/)
 directory to `~/.agents/skills/prefine/`, or a project's `.agents/skills/prefine/`.
 Start a new session and invoke `$prefine` with a draft. Use one installed copy to
 avoid duplicate discovery. To update, replace that installed directory from the
@@ -80,8 +81,8 @@ The repository's `agents/skills/prefine/` is canonical. This plugin's
 
 See the [repository generation workflow](https://github.com/temrb/agent-configs/blob/main/docs/build-system.md#repository-generation)
 for checking output and adding entries. Generated files and their inventory are
-committed, so this plugin installs independently. Only `SKILL.md` is bundled from
-the canonical skill directory.
+committed, so this plugin installs independently. The recipe copies the skill contract
+and the repository license.
 
 The canonical skill's `tests/fixtures/prefine-behavior.json` and
 `docs/evaluation.md` provide semantic regression cases and a trace-based
