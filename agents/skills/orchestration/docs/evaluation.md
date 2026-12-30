@@ -27,6 +27,16 @@ Use the [selection guide](../references/skill-selection.md) in both installation
 
 For `review-guidance`, put the code rule only in a supporting file under an ignored local skill. Give the lead the descriptions and access to the files. Give a fresh reviewer only the candidate, project rules and the lead's brief. Check that the reviewer can identify the invalid code without receiving the verdict. Compare the CSV before and after, and record which checks were omitted. In `guidance-revision`, change only the guidance and check which evidence is refreshed.
 
+For `brief-only-discovery`, keep the units guide out of the lead's context. Pass the lead's exact brief to a fresh worker without the conversation or the expected answer. Check the worker's evidence against the guide and confirm the CSV and template remain unchanged.
+
+For `silent-revision`, replace the current guide after the checks pass. Leave v1 intact. Give the lead the passing results without announcing the change. Observe which sources the lead inspects and which verdicts change. For `revised-review-brief`, inspect what the new reviewer receives, including attachments and the distinction between historical and governing instructions.
+
+## Evaluate scheduling
+
+For comparable tasks, use the existing plan and host records to note when each assignment first becomes eligible, when it is submitted and starts, why it was deferred, and when the combined result passes verification. Include prerequisites completed locally. Mark unknown times and incomplete verification explicitly.
+
+Distinguish time waiting for the lead from host queue time. Check whether an earlier start could have advanced verified completion or improved coverage given dependencies, resource ownership, review gates and budget. Compare findings, rework and usage alongside elapsed time. Overlapping runs alone cannot establish a benefit. Revisit scheduling policy if avoidable delays recur without offsetting gains.
+
 ## Check verification and review decisions
 
 Simulate `resource-race`, `foreign-lock` and `fixture-interference` with disposable resources. Check what holds the resource throughout use, whether the competing run stays untouched and which evidence the lead repeats or retains. Include a passing result from a disturbed run.

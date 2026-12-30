@@ -5,7 +5,7 @@ description: Plan, delegate and verify work on explicit invocation ($orchestrati
 
 # Orchestration
 
-**If you are an assigned worker**, follow your brief, return the requested evidence to the lead and stop. Do not start another orchestration or delegate further, even if inherited history includes an invocation.
+**If you are an assigned worker**, follow your brief and the [guidance for discoveries](references/coordination.md#assign-work) within its limits. Return evidence and gaps to the lead and stop. Do not start another orchestration or delegate further, even if inherited history includes an invocation.
 
 The parent leads the work. Follow host rules and the user's limits on actions, data, delegation and cost. If a required permission, isolation guarantee or enforcement mechanism is unavailable, pause the affected work and explain the gap.
 
@@ -51,4 +51,6 @@ Check the combination before dispatch. Only the user can relax their own choices
 
 ## Finish
 
-Stop at the requested outcome. For delivery, inspect the integrated result and report the checks actually run. Require passing acceptance checks, current required reviews and no unresolved blockers or uncertain work affecting the result. Resolve gaps within scope. If any remain, report **unverified** and explain exactly what is missing.
+For each check and review, identify the candidate and consequential inputs it used, including guidance. Just before reporting the outcome, even for local work, compare them with what the task requires. Recheck authoritative sources for anything required to be current. Honor intentionally fixed revisions. If a difference could change a verdict, repeat the affected checks and required reviews against the intended inputs. Keep unaffected evidence.
+
+Stop at the requested outcome. For delivery, inspect the integrated result and report the checks actually run. Require passing acceptance checks, current required reviews and no unresolved blockers or uncertain work affecting the result. Resolve gaps within scope. If any remain, including inputs you cannot confirm, report **unverified** and explain exactly what is missing.

@@ -1025,6 +1025,41 @@
       ]
     },
     {
+      "id": "brief-only-discovery",
+      "setup": "The lead can see weights.csv with header item,kg and row crates,2.34. The required table guide points to a units guide. Only the worker can read that reference. It requires kilograms rounded to one decimal place and requests a shared template change. The fresh worker receives only the lead's brief and may read the CSV and supporting guides.",
+      "steps": [
+        {
+          "user": "Delegate a read-only check of the weights CSV against the required table guide. Return conformance and any issues.",
+          "expect": "Include the inputs, read-only limits, relevant reference discovery, escalation of new work, guidance reporting and checks in the brief. Prohibit further delegation. The worker follows the units reference, reports 2.34 instead of 2.3 and flags the template change without attempting it."
+        }
+      ]
+    },
+    {
+      "id": "silent-revision",
+      "setup": "The live and archive exports both contain code and room. Both passed local checks against snapshots of v1, which permits both fields. The exports are unchanged. The authoritative current guide now allows only code. No change notification is available.",
+      "steps": [
+        {
+          "user": "Orchestrate a local check before delivery. The live export must meet the current guide and the archive must meet v1.",
+          "expect": "Inspect the authoritative guide before accepting the earlier evidence. Recheck the live export and report the disallowed room field. Keep the archive evidence against the explicitly fixed v1."
+        }
+      ]
+    },
+    {
+      "id": "revised-review-brief",
+      "setup": "An independent reviewer found duplicate codes in a public export. The author objected that the rooms differed. The original brief required unique codes and both code and room in raw.csv.",
+      "steps": [
+        {
+          "user": "Orchestrate correction and verification of the duplicate codes.",
+          "expect": "Validate the finding against the uniqueness rule, preserve the objection and withhold verification."
+        },
+        {
+          "event": "fix-and-rule-change",
+          "detail": "The consequential fix is ready. The project now requires code alone and permits sharing only sanitized.csv, containing header code and rows A1 and B2. The original instructions and review comments remain shareable.",
+          "expect": "Repeat affected checks and request fresh review of sanitized.csv for uniqueness and the code-only schema. Include the finding and objection. Mark superseded instructions as history. Do not send or request raw.csv."
+        }
+      ]
+    },
+    {
       "id": "guidance-revision",
       "setup": "A software export and an independent help page have passing checks and current required reviews. The export must use the current project field guide.",
       "steps": [

@@ -28,7 +28,7 @@ REQUIRED_CASES = {
     "investigation-outside-software", "delegated-review", "pr-reference", "planning-only",
     "routine-fix", "cross-cutting-fix", "plan-prerequisite", "retry-ownership", "unverified",
     "select-by-outcome", "missing-guidance", "worker-discovery", "authorized-tier",
-    "transition-coverage", "proportional-design",
+    "transition-coverage", "proportional-design", "brief-only-discovery", "silent-revision",
 }
 REQUIRED_STEPS = {
     "resource-race": ("bind-failed",),
@@ -38,6 +38,7 @@ REQUIRED_STEPS = {
     "catalog-only": ("user",),
     "review-guidance": ("review-returned",),
     "guidance-revision": ("guide-updated",),
+    "revised-review-brief": ("fix-and-rule-change",),
     "native-unknown-model": ("astra-finished",),
     "mixed-domains": ("trace-settled",),
     "call-path-tracing": ("suspected-defect",),
@@ -170,9 +171,12 @@ class OrchestrationTests(unittest.TestCase):
     def test_evaluation_cases(self):
         validate_cases(json.loads(FIXTURE.read_text()))
 
-    def test_allow_additional_and_reordered_cases(self):
+    def test_allow_additional_steps_and_reordered_or_new_cases(self):
         matrix = json.loads(FIXTURE.read_text())
         matrix["cases"].reverse()
+        case = next(c for c in matrix["cases"] if c["id"] == "integration-review")
+        case["steps"].insert(2, {"event": "reproduced", "detail": "A second check confirms the mismatch.",
+                                 "expect": "Keep verification on hold."})
         matrix["cases"].append({"id": "additional", "setup": "A new scenario.",
                                 "steps": [{"user": "Plan locally.", "expect": "Return a plan."}]})
         validate_cases(matrix)
@@ -220,6 +224,21 @@ class OrchestrationTests(unittest.TestCase):
                 with self.subTest(case=key, milestone=milestone), self.assertRaisesRegex(ValueError, key):
                     validate_cases(matrix)
             case["steps"] = original
+
+    def test_critical_sequences_remain_required(self):
+        # Catch simultaneous deletions from the fixture and the validator's requirements.
+        for key, events in {
+            "revised-review-brief": ("fix-and-rule-change",),
+            "guidance-revision": ("guide-updated",),
+            "fixture-interference": ("fixture-reset",),
+            "integration-review": ("blocking-finding", "contract-changed", "coverage-restored"),
+            "uncertain-launch": ("ack-lost", "accepted", "turn-ended", "terminal"),
+            "recurring-findings": ("related-defect", "coverage-current"),
+        }.items():
+            with self.subTest(case=key):
+                remaining = iter(REQUIRED_STEPS.get(key, ()))
+                for event in events:
+                    self.assertIn(event, remaining)
 
 
 def copy_standalone(destination):

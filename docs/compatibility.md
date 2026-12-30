@@ -22,6 +22,31 @@ Record each run here with date, client name and exact version, operating system,
 repository commit, installed scope, discovery result, smoke prompt, outcome, and
 any limitations. Keep account identifiers, tokens, and private traces out of Git.
 
+### Orchestration 0.7.2, 2026-12-30
+
+Linux, working tree based on `1804474`, plugin Git tree
+`c70de54a0f36dc45376ddd23b3674fedc7d40158`. Codex CLI 0.180.0 upgraded
+a disposable local marketplace installation from 0.7.1 to 0.7.2. In separate
+profiles, `skills/list` found one enabled plugin skill at user scope and
+one enabled standalone skill at repository scope, without discovery errors.
+Both matched the bundled files. The temporary profiles lacked CLI helper
+aliases. These checks covered discovery only.
+
+In T3 Code 0.1.18 a fresh `gpt-6.3-astra` evaluator read the bundled
+instructions for the [handoff and revision cases](../agents/skills/orchestration/docs/evaluation.md#check-skill-selection-and-handoff).
+Asked to delegate a read-only weights check, it wrote a brief that a second
+fresh worker received verbatim. The worker followed the units reference,
+flagged 2.34 kg where 2.3 was required and escalated a template change.
+The sample files were unchanged. Access limits were instructions in a
+shared workspace.
+
+Given prior passes for two exports, the evaluator checked the current
+guide, rejected the live export and retained the archive verdict under v1.
+It also drafted a fresh review brief distinguishing the original room
+requirement from the new code-only rule and limiting access to sanitized
+data. These were decision simulations with supplied prior results. They
+did not exercise a live change during verification or a full re-review.
+
 ### Orchestration 0.7.1, 2026-12-30
 
 Linux, working tree based on `9629297`. Codex CLI 0.180.0 upgraded a disposable

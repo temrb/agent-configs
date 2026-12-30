@@ -26,7 +26,11 @@ Give each worker a self-contained brief with the goal, exact inputs, permitted r
 
 For [selected guidance](skill-selection.md), tell the worker what applies, why, which steps to omit and what evidence to return. Include accessible sources and necessary references at the intended revision, or supply the relevant permitted content. Check access for that worker, including ignored files and personal installations. Hold assignments missing required guidance and report the gap.
 
-Workers may consult relevant read-only references within their brief. Return discoveries that require new scope, permissions or assignments to the lead before proceeding. Report guidance applied, skipped or inaccessible and the effect on checks. The lead reconciles gaps against the acceptance criteria.
+Include these instructions in the brief even when the worker has no other context.
+
+> Follow relevant references read-only within the assignment. If a discovery requires more scope, permission or another assignment, pause that part and tell the lead before proceeding. Report which guidance you applied, skipped or could not access and how that affected your checks.
+
+The lead reconciles gaps against the acceptance criteria.
 
 ## Use shared resources
 
@@ -65,4 +69,4 @@ Validate material findings with a reproducer or decisive evidence. Record how ea
 
 When related findings recur, revisit the shared assumption, design or verification method. Inspect comparable cases and, where authorized, add focused regression coverage before requesting another review.
 
-After consequential fixes, obtain targeted re-review from a fresh reviewer with the original brief, prior findings, objections and updated candidate. A requested clarification from the same reviewer adds context without providing fresh coverage. Stop once required coverage is current and material findings are resolved, unless the user requests more.
+After consequential fixes, obtain targeted re-review from a fresh reviewer. Supply the updated candidate, prior findings, objections and original brief within current sharing limits. Mark superseded instructions as history and state which requirements, permitted inputs and acceptance checks now govern. A requested clarification from the same reviewer adds context without providing fresh coverage. Stop once required coverage is current and material findings are resolved, unless the user requests more.
