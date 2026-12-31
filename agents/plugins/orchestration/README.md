@@ -2,7 +2,7 @@
 
 Ask for orchestration or delegation to plan work, coordinate assignments and verify the combined result. The current parent leads the work. You can limit a request to planning or review.
 
-The package contains [portable metadata](plugin.json), a [Codex compatibility manifest](.codex-plugin/plugin.json) and the [Orchestration skill](skills/orchestration/SKILL.md) with its [runtime references](skills/orchestration/references/) and [MIT notice](skills/orchestration/LICENSE).
+The package contains [portable metadata](plugin.json), a [Codex compatibility manifest](.codex-plugin/plugin.json) and the [Orchestration skill](skills/orchestration/SKILL.md) with its [runtime references](skills/orchestration/references/), optional [checkout comparison script](skills/orchestration/scripts/jobcheck.py) and [MIT notice](skills/orchestration/LICENSE).
 
 ## Client requirements
 
@@ -16,7 +16,7 @@ A Full job keeps its plan and decision log in an ignored `.orchestration/` folde
 
 [T3 Code](skills/orchestration/references/hosts/t3-code.md) controls dispatch in its sessions. Standalone Codex can use [native workers](skills/orchestration/references/hosts/native.md) and their configured defaults when preferred settings are unavailable. The lead discloses substitutions and missing coverage. Installing the plugin cannot enable providers, change billing or enforce limits across threads. Client discovery and live dispatch require separate verification.
 
-This package contains instructions and references only. The lead tracks ownership and verification in the plan and uses host task records. No Python installation, database or provider hooks are required. If the user requires technical enforcement, use an authorized host that provides it.
+The lead tracks ownership and verification in the plan and uses host task records. No database or provider hooks are required. The one script compares a Git checkout before and after delegated work. It needs Python 3.11 or later, and without that the lead checks by hand and says so. If the user requires technical enforcement, use an authorized host that provides it.
 
 ## Install from a local marketplace
 

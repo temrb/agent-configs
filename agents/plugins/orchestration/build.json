@@ -13,6 +13,11 @@
     },
     {
       "generator": "copy-tree",
+      "source": "../../skills/orchestration/scripts/jobcheck.py",
+      "output": "skills/orchestration/scripts/jobcheck.py"
+    },
+    {
+      "generator": "copy-tree",
       "source": "../../../LICENSE",
       "output": "skills/orchestration/LICENSE"
     },

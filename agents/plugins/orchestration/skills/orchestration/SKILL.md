@@ -64,4 +64,6 @@ Check the combination before dispatch. Only the user can relax their own choices
 
 For each check and review, identify the candidate and consequential inputs it used, including guidance. Just before reporting the outcome, even for local work, compare them with what the task requires. Recheck authoritative sources for anything required to be current. Honor intentionally fixed revisions. If a difference could change a verdict, repeat the affected checks and required reviews against the intended inputs. Keep unaffected evidence.
 
+Where Python 3.11+ is available, use [jobcheck.py](scripts/jobcheck.py) to `snapshot` a Git checkout and `compare` it later. See `--help`. Exit 2 means it could not check, never a pass. Without it, check by hand and say so.
+
 Stop at the requested outcome. For delivery, inspect the integrated result and report the checks actually run. Require passing acceptance checks, current required reviews and no unresolved blockers or uncertain work affecting the result. Resolve gaps within scope. If any remain, including inputs you cannot confirm, report **unverified** and explain exactly what is missing.
