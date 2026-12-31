@@ -7,7 +7,7 @@ T3 injects its own rules for choosing between native children and `delegate_task
 - T3 reserves explicit settings on a same-provider delegate for user-requested ones. The task or a standing user instruction can request them. This skill cannot.
 - For a native child, check inherited history, workspace access and effective settings. Use a fresh brief-only context when needed and supported.
 - A T3 delegate receives the brief without parent history and normally shares the checkout. Local `isolation: "worktree"` starts at the parent commit and excludes uncommitted inputs. Supply the exact working inputs separately. A worktree alone cannot guarantee confidentiality.
-- T3 delegates have no read-only mode. Narrower runtime modes pause for the user's approval. For a review, state the no-edit limit in the brief and [check the candidate afterwards](../coordination.md#review-independently).
+- T3 delegates have no read-only mode. Narrower runtime modes pause for the user's approval. For a review, state the no-edit limit in the brief and [check the candidate afterwards](../review.md#brief-the-reviewer).
 - Choose the tool role by activity. Use `design` for planning, `research` for investigation or consultation, `implementation` for writes, `review` for independent review and `general` for mechanical processing or deep analysis.
 
 ## Apply the selected settings
@@ -23,7 +23,7 @@ For Codex, verify the inherited tier if `serviceTier` cannot be set. For Claude 
 
 Check native children against the same effective settings using their own controls. Skip a route if it could enable an unauthorized premium mode or an available speed control has an unknown effective value.
 
-When subscription backing is required, match the provider instance and active account to an entry in `t3 usage limits`. Check that its `plan` identifies a subscription. A model listing, another account's plan or remaining quota alone is insufficient. If the match or plan is unclear, obtain equivalent account evidence or skip the assignment. Never authorize extra spend or redeem credits.
+When subscription backing is required, match the provider instance and active account to an entry in `t3 usage limits`. Check that its `plan` identifies a subscription. A model listing, another account's plan or remaining quota alone is insufficient. If the match or plan is unclear, obtain equivalent account evidence or skip the assignment. Never redeem credits.
 
 For optional expansion, check the matching account's quota windows, notices and freshness, for example with `t3 usage limits`. Treat a reading older than a reset or substantial intervening use as unknown. Estimate the next batch plus remaining verification in each window's units. Shrink or defer optional work if headroom is insufficient and defer expansion if evidence is missing.
 
@@ -32,6 +32,8 @@ For optional expansion, check the matching account's quota windows, notices and 
 Use a fresh `clientRequestId` for each new submission where supported. Record it before dispatch and associate the returned `taskId` with the worker and child run. A follow-up can start a new task in the same thread. Track it separately.
 
 Continue independent work while a task runs and end the turn when nothing else is ready. Confirm settlement against the current task and outstanding child work before releasing capacity or replacing a worker.
+
+Only the lead manages PR watches, when the user requests monitoring or T3 requires it for pending work. A PR reference or one-time review alone never starts a watch.
 
 ## Recover a lost reply
 

@@ -8,29 +8,25 @@ For each delegated software assignment, assess the work and difficulty before ap
 
 | Assignment | Responsibility | Tier | Use for |
 | --- | --- | --- | --- |
-| Intake | Investigator | `intake` | [Refining the request](../coordination.md#refine-the-request) |
 | Mechanical | Investigator | `batch` | Read-only extraction, classification or transformation. Return output for the lead to check and apply |
 | Investigation | Investigator | `scout` | Direct lookups, call paths and dependency tracing |
-| Planning | Planner | `senior` | An optional plan, or one alternative worth comparing |
+| Full plan | Planner | `senior` | Drafting a Full job's plan, unless [the lead writes it](../full-job.md#run-a-full-job) |
+| Extra planning | Planner | `senior` | A materially different approach, an independent complex workstream or one bounded question |
 | Routine implementation | Implementer | `builder` | Well-defined features, tests, bulk edits and known fixes |
 | Complex implementation | Implementer | `senior` | Cross-cutting changes and difficult debugging |
-| Independent review | Reviewer | `senior` | Challenge a plan, implementation or integrated candidate |
+| Plan review | Reviewer | `senior` | Challenging a plan before dependent edits |
+| Change review | Reviewer | `senior` | Challenging an implementation or integrated candidate |
 | Expert consultation | Specialist | `expert` | One consequential decision, competing constraint or persistent unexplained failure |
-
-By default, confirm subscription backing, standard speed and premium modes off before dispatch. Use the host guide for account and setting checks. On standalone clients, the active session's settings or user confirmation can establish these conditions. If they remain uncertain, skip the route and report the gap.
-
-If a tier's model is unavailable, use its listed fallback when the host permits substitution and the budget allows it. Standalone clients may also use the native defaults described in their host guide. Disclose either change. Honor user-specified models and efforts, including standing choices, unless the user authorized an alternative. Never switch models to bypass a worker limit or a missing account or speed check.
 
 ## Plan and escalate
 
 - For consequential designs, compare the simplest approach that meets current requirements and safeguards with any proposed abstraction, dependency or operational step. Identify the need it serves and weigh maintenance, failure handling and removal costs. Defer speculative extensions.
-- Add a second planner only for an independent complex workstream or a materially different approach.
-- For uncertain dependencies or shared contracts, first establish the affected paths, order, edge cases and rollback. A difficult fix with a sound checklist can go directly to a Complex implementation writer.
-- Before the [round limit](../coordination.md#review-independently), escalate a disagreement to a specialist only when the answer could change the design and no test can settle it cheaply. Give one read-only question with evidence, constraints and the relevant diff. Ask for a recommendation, rationale, uncertainty and a counterexample or decisive test. End the consultation there.
+- For uncertain dependencies or shared contracts, first establish the affected paths, order, edge cases and rollback.
+- Before the [round limit](../review.md#limit-the-rounds), escalate a disagreement to a specialist only when the answer could change the design and no test can settle it cheaply. Give one read-only question with evidence, constraints and the relevant diff. Ask for a recommendation, rationale, uncertainty and a counterexample or decisive test. End the consultation there.
 
 ## Schedule software work
 
-Count native and host-managed workers together and exclude the lead. Concurrent jobs share the maximums. Lower user, host, provider and quota limits also apply. Only the user can raise a limit.
+Count native and host-managed workers together and exclude the lead. Concurrent jobs share the maximums. A job without a level has only the maximums. Lower user, host, provider and quota limits also apply. Only the user can raise a limit.
 
 | Limit | Lite | Full, start | Maximum |
 | --- | --- | --- | --- |
@@ -53,20 +49,17 @@ Include every stage the user requests.
 | Implementation | The job is Full, or a Lite change is substantial | The actual change, edge cases, regressions and tests |
 | Integration | The job is Full, or changes interact materially, even with a single writer | Shared contracts and end-to-end behavior on the combined candidate |
 
-A required plan review must clear before the lead or any worker begins dependent implementation. If unavailable, report the gap and continue only planning, investigation or unrelated work. Only the user can waive this.
+A required plan review must clear before the lead or any worker begins dependent implementation. If unavailable, report the gap and continue only planning, investigation or unrelated work.
 
-A design review covers the plan alone. One [independent review](../coordination.md#review-independently) can cover implementation and integration when it explicitly examines both. Give extra reviewers distinct risks unless the user specifies a count.
+A design review covers the plan alone. One [independent review](../review.md) can cover implementation and integration when it explicitly examines both. Give extra reviewers distinct risks unless the user specifies a count.
 
 ## Protect changes and hand off exact inputs
 
-1. **Assign ownership.** Give each implementer a checklist of permitted paths, checks and expected outputs. The lead owns shared contracts and lockfiles unless explicitly assigned. Coordinate access to generated files, Git state and services.
+1. **Assign ownership.** The lead owns shared contracts and lockfiles unless explicitly assigned. Coordinate access to generated files, Git state and services.
 2. **Capture inputs.** Snapshot the base commit, staging and exact working files, including unstaged changes, deletions and relevant untracked files. A diff against `HEAD` omits untracked files. Give an isolated writer a reachable commit or complete scoped patch and missing files. Have them confirm the inputs and take their own snapshot before editing.
 3. **Request the writer's delta.** Require changes relative to the supplied snapshot, including new files. A patch against the original commit could replay the user's edits. Confirm that changes stay inside owned paths, comparing with `--allow` where the writer worked, and obtain missing outputs before integration.
-4. **Integrate safely.** Before applying an isolated delta, compare your checkout without `--allow` and reconcile intervening edits. In a shared checkout, inspect the diff too, because a comparison cannot say who made an edit. Pause conflicting paths if intent is unclear. Check applicability and preserve unrelated work, untracked files and staging.
+4. **Integrate safely.** Before applying an isolated delta, compare your checkout without `--allow` and reconcile intervening edits. In a shared checkout, inspect the diff too, because a comparison cannot say who made an edit. Pause conflicting paths if intent is unclear. Check applicability and preserve unrelated work, untracked files and staging. Take a new snapshot of your checkout after each integration, because the old one now reports your own edit.
 5. **Supply the review candidate.** Confirm the reviewer's base. Send the full relevant change against that base, including user edits, integrated changes and untracked fixtures.
+6. **Verify the result.** Inspect the combined diff and run acceptance checks on the final files.
 
-## Verify the integrated result
-
-Inspect the combined diff and run acceptance checks on the final files.
-
-Only the lead manages PR watches, when the user requests monitoring or the host requires it for pending work. A PR reference or one-time review alone never starts a watch.
+Commit only when the user or project rules call for it, on the job branch as well as in a writer's worktree. Without commits, give each later writer a patch that includes the packages already integrated.
