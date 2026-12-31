@@ -22,6 +22,35 @@ Record each run here with date, client name and exact version, operating system,
 repository commit, installed scope, discovery result, smoke prompt, outcome, and
 any limitations. Keep account identifiers, tokens, and private traces out of Git.
 
+### Orchestration 0.9.1, 2026-12-31
+
+Linux, Python 3.14.4 and Git 2.53.0, uncommitted working tree based on `d0e2c74`.
+All repository checks passed. `jobcheck.py` is unchanged.
+
+In a scratch repository, two writers sharing a checkout
+each made the other's `--allow` comparison fail, although both stayed inside their
+paths. Allowing both sets of paths at once passed even when one writer edited the
+other's file. Separate worktrees and one writer at a time gave the right result. The
+guide now requires one of those. Starting a job no longer deletes older job folders.
+
+**Limits.** `concurrent-writers` and the changed `job-folder-leftover` and
+`software-capacity` cases have no recorded results. No client session, installed copy
+or real job has used this version.
+
+### Orchestration 0.9.0, 2026-12-31
+
+Linux, Python 3.14.4 and Git 2.53.0, uncommitted working tree based on `411dbf8`.
+This version adds `scripts/jobcheck.py`, which compares a Git checkout before and
+after delegated work. Deterministic checks passed: 63 skill tests, including 36 for
+the script, the root suite, documentation links, asset validation, synchronization
+and VINE's 73 lifecycle tests. Removing each of 18 safeguards from a scratch copy of
+the script made at least one test fail.
+
+**Limits.** Python 3.11, macOS and Windows were not run locally. No client session,
+installed copy or real worker has used the script. The cases
+`reviewer-edits-candidate` and `comparison-unavailable` have no recorded results,
+and the reworded handoff rules were not simulated.
+
 ### Orchestration 0.8.0, 2026-12-31
 
 Linux, uncommitted working tree based on `1a15108`. Deterministic checks passed:

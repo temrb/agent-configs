@@ -12,6 +12,7 @@ SKILL = Path(__file__).resolve().parents[1]
 FIXTURE = SKILL / "tests/fixtures/orchestration-cases.json"
 ROOT = SKILL.parents[2]
 PLUGIN = ROOT / "agents/plugins/orchestration"
+SCRIPT = Path("scripts/jobcheck.py")
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_docs import local_link_errors
 
@@ -88,6 +89,9 @@ REQUIRED_STEPS = {
     "retry-ownership": ("cause-found", "final-attempt-failed"),
     "review-round-limit": ("first-round-blocked", "second-round-blocked", "blocker-stands"),
     "reviewer-no-shell": ("needs-run",),
+    "reviewer-edits-candidate": ("review-returned",),
+    "concurrent-writers": ("worktree-refused",),
+    "comparison-unavailable": ("review-returned",),
     "review-fix-uncovered": ("fix-applied",),
     "review-refused": ("refused", "fallback-review"),
     "review-unselected-model": ("unselected-model", "fallback-refused"),
@@ -155,6 +159,7 @@ SAFEGUARDS = {
     "SKILL.md": {
         "level stays Full": "Then stay at Full.",
         "review waiver": "Only the user can waive a required review.",
+        "failed comparison": "Exit 2 means it could not check, never a pass. Without it, check by hand and say so.",
     },
     "references/models.md": {
         "consult limit": "Use expert for one question at a time, at most twice per Full job.",
@@ -175,11 +180,14 @@ SAFEGUARDS = {
                              "Deliver it ready to run and report it as held for the user.",
         "refused review": "Treat a refused or partial review, or one the provider answered with a model you did "
                           "not select, as missing coverage that uses no round.",
+        "older job folders": "Delete them only if the user asks, because another thread may be using them.",
         "advice is not review": "Advice cannot satisfy required review, except a specialist's decision at the "
                                 "[round limit](#review-independently).",
     },
     "references/domains/software-development.md": {
         "limits add up": "Lower user, host, provider and quota limits also apply.",
+        "one editor per comparison": "Between a worker's snapshot and comparison, let no other agent edit that "
+                                     "checkout.",
     },
 }
 
@@ -483,6 +491,8 @@ def copy_standalone(destination):
     destination.mkdir(parents=True)
     shutil.copyfile(SKILL / "SKILL.md", destination / "SKILL.md")
     shutil.copytree(SKILL / "references", destination / "references")
+    (destination / SCRIPT).parent.mkdir()
+    shutil.copyfile(SKILL / SCRIPT, destination / SCRIPT)
     shutil.copyfile(ROOT / "LICENSE", destination / "LICENSE")
 
 
@@ -499,7 +509,7 @@ class DistributionTests(unittest.TestCase):
         self.standalone = self.root / ".agents/skills/orchestration"
         copy_standalone(self.standalone)
 
-    def test_both_installations_are_self_contained_and_instruction_only(self):
+    def test_both_installations_are_self_contained_with_one_script(self):
         plugin = self.root / "portable"
         shutil.copytree(PLUGIN, plugin)
         manifest = json.loads((plugin / ".codex-plugin/plugin.json").read_text())
@@ -510,9 +520,9 @@ class DistributionTests(unittest.TestCase):
             self.assertFalse({"hooks", "mcp", "apps"} & metadata.keys())
         for directory in (self.standalone, bundled):
             with self.subTest(directory=directory):
-                self.assertEqual({p.name for p in directory.iterdir()}, {"SKILL.md", "references", "LICENSE"})
+                self.assertEqual({p.name for p in directory.iterdir()}, {"SKILL.md", "references", "scripts", "LICENSE"})
                 for path in contents(directory):
-                    if path == Path("LICENSE"):
+                    if path in (Path("LICENSE"), SCRIPT):
                         continue
                     self.assertEqual(path.suffix, ".md")
                     self.assertEqual(local_link_errors(directory / path, directory), [])
@@ -562,26 +572,27 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
 
         # Let the real generator establish ownership under the old recipe.
-        (skill / "scripts").mkdir()
-        (skill / "scripts/ledger.py").write_text("# obsolete")
+        (skill / "hooks").mkdir()
+        (skill / "hooks/ledger.py").write_text("# obsolete")
         (skill / "references/ledger.md").write_text("# Obsolete")
         recipe = json.loads((PLUGIN / "build.json").read_text())
-        recipe["steps"].append({"generator": "copy-tree", "source": "../../skills/orchestration/scripts",
-                                "output": "skills/orchestration/scripts"})
+        recipe["steps"].append({"generator": "copy-tree", "source": "../../skills/orchestration/hooks",
+                                "output": "skills/orchestration/hooks"})
         (plugin / "build.json").write_text(json.dumps(recipe))
         sync()
-        self.assertTrue((bundle / "scripts/ledger.py").is_file())
+        self.assertTrue((bundle / "hooks/ledger.py").is_file())
         self.assertTrue((bundle / "references/ledger.md").is_file())
 
-        shutil.rmtree(skill / "scripts")
+        shutil.rmtree(skill / "hooks")
         (skill / "references/ledger.md").unlink()
         shutil.copyfile(PLUGIN / "build.json", plugin / "build.json")
         sync("--check", expected=1)
-        self.assertTrue((bundle / "scripts/ledger.py").is_file())
+        self.assertTrue((bundle / "hooks/ledger.py").is_file())
         sync()
         sync("--check")
         self.assertEqual(contents(bundle), contents(self.standalone))
-        self.assertFalse((bundle / "scripts").exists())
+        self.assertFalse((bundle / "hooks").exists())
+        self.assertTrue((bundle / SCRIPT).is_file())
         self.assertEqual(neighbor.read_text(), "local notes")
 
 

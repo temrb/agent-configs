@@ -15,3 +15,9 @@ Both workers reached the same recommendation separately. The job had no plan rev
 ## Version 0.8.0
 
 No jobs recorded.
+
+## Version 0.9.0
+
+For each job, also note whether the lead ran both `jobcheck.py` commands and whether they caught anything.
+
+No jobs recorded.

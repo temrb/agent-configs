@@ -99,6 +99,7 @@ class DocumentationTests(unittest.TestCase):
                     if file.is_file() and file.name != "LICENSE":
                         relative = file.relative_to(local)
                         self.assertTrue(relative == Path("SKILL.md") or
+                                        (name, relative) == ("orchestration", Path("scripts/jobcheck.py")) or
                                         (relative.parts[0] == "references" and file.suffix == ".md"),
                                         relative)
                         self.assertEqual(file.read_bytes(),

@@ -1,10 +1,10 @@
 # Software development
 
-Inspect the repository instructions, relevant code, tests and working tree. Identify acceptance checks and independent reviews before editing. For routine, reversible changes with decisive checks, the lead can verify locally.
+Inspect the repository instructions, relevant code, tests and working tree. Identify acceptance checks and independent reviews before editing.
 
 ## Choose software workers
 
-For each delegated software assignment, assess the work and difficulty before applying overrides. [Models](../models.md) gives each tier's model, effort and fallback. Only the lead and designated implementers may edit files.
+For each delegated software assignment, assess the work and difficulty before applying overrides. [Models](../models.md) gives each tier's model, effort and fallback.
 
 | Assignment | Responsibility | Tier | Use for |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Count native and host-managed workers together and exclude the lead. Concurrent 
 | Planners and specialists combined | 0 or 1 | 0 or 1 | 2 |
 | All active workers, including investigators | 0 to 3 | 1 to 4 | 6 |
 
-Check every applicable limit before each launch and queue the assignment if one is full. Add a writer only when ready packages share nothing and integration keeps up. A validated mechanical batch may use all six slots if no review is waiting.
+Check every applicable limit before each launch and queue the assignment if one is full. Add a writer only when ready packages share nothing and integration keeps up. Between a worker's snapshot and comparison, let no other agent edit that checkout. Use separate worktrees or take turns. A validated mechanical batch may use all six slots if no review is waiting.
 
 When a required review is ready or its last prerequisite is running, protect one reviewer slot under every applicable limit from optional work. Release the hold on dispatch, deferral, cancellation or loss of eligibility.
 
@@ -59,14 +59,14 @@ A design review covers the plan alone. One [independent review](../coordination.
 
 ## Protect changes and hand off exact inputs
 
-1. **Assign ownership.** Give each implementer a checklist of permitted paths, checks and expected outputs. The lead owns shared contracts and lockfiles unless explicitly assigned. Coordinate access to generated files, Git state, fixtures, databases and services. A worker investigating a defect should return evidence before expanding scope.
-2. **Capture inputs.** Record the base commit, staging and exact working files, including unstaged changes, deletions and relevant untracked files. A diff against `HEAD` omits untracked files. Give an isolated writer a reachable commit or complete scoped patch and missing files. Have them confirm the reconstructed inputs before editing.
-3. **Request the writer's delta.** Require changes relative to the supplied snapshot, including new files. A patch against the original commit could replay the user's edits. Check returned paths and obtain missing outputs before integration.
-4. **Integrate safely.** Compare current files and staging with the captured inputs. Reconcile intervening edits before applying the delta. Pause conflicting paths if intent is unclear. Check applicability and preserve unrelated work, untracked files and staging.
-5. **Supply the review candidate.** Confirm the reviewer's base. Send the full relevant change against that base, including user edits, integrated changes and untracked fixtures. Skip a route if required inputs cannot be shared safely.
+1. **Assign ownership.** Give each implementer a checklist of permitted paths, checks and expected outputs. The lead owns shared contracts and lockfiles unless explicitly assigned. Coordinate access to generated files, Git state and services.
+2. **Capture inputs.** Snapshot the base commit, staging and exact working files, including unstaged changes, deletions and relevant untracked files. A diff against `HEAD` omits untracked files. Give an isolated writer a reachable commit or complete scoped patch and missing files. Have them confirm the inputs and take their own snapshot before editing.
+3. **Request the writer's delta.** Require changes relative to the supplied snapshot, including new files. A patch against the original commit could replay the user's edits. Confirm that changes stay inside owned paths, comparing with `--allow` where the writer worked, and obtain missing outputs before integration.
+4. **Integrate safely.** Before applying an isolated delta, compare your checkout without `--allow` and reconcile intervening edits. In a shared checkout, inspect the diff too, because a comparison cannot say who made an edit. Pause conflicting paths if intent is unclear. Check applicability and preserve unrelated work, untracked files and staging.
+5. **Supply the review candidate.** Confirm the reviewer's base. Send the full relevant change against that base, including user edits, integrated changes and untracked fixtures.
 
 ## Verify the integrated result
 
-Inspect the combined diff and run acceptance checks on the final files. After any change that could alter a verdict, repeat the affected checks and required reviews.
+Inspect the combined diff and run acceptance checks on the final files.
 
 Only the lead manages PR watches, when the user requests monitoring or the host requires it for pending work. A PR reference or one-time review alone never starts a watch.
