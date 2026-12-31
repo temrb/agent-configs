@@ -39,7 +39,7 @@ Count native and host-managed workers together and exclude the lead. Concurrent 
 | Planners and specialists combined | 0 or 1 | 0 or 1 | 2 |
 | All active workers, including investigators | 0 to 3 | 1 to 4 | 6 |
 
-Check every applicable limit before each launch and queue the assignment if one is full. Add a writer only when ready packages share nothing and integration keeps up. A validated mechanical batch may use all six slots if no review is waiting.
+Check every applicable limit before each launch and queue the assignment if one is full. Add a writer only when ready packages share nothing and integration keeps up. Between a worker's snapshot and comparison, let no other agent edit that checkout. Use separate worktrees or take turns. A validated mechanical batch may use all six slots if no review is waiting.
 
 When a required review is ready or its last prerequisite is running, protect one reviewer slot under every applicable limit from optional work. Release the hold on dispatch, deferral, cancellation or loss of eligibility.
 

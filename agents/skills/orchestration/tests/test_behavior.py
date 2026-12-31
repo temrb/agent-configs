@@ -90,6 +90,7 @@ REQUIRED_STEPS = {
     "review-round-limit": ("first-round-blocked", "second-round-blocked", "blocker-stands"),
     "reviewer-no-shell": ("needs-run",),
     "reviewer-edits-candidate": ("review-returned",),
+    "concurrent-writers": ("worktree-refused",),
     "comparison-unavailable": ("review-returned",),
     "review-fix-uncovered": ("fix-applied",),
     "review-refused": ("refused", "fallback-review"),
@@ -179,11 +180,14 @@ SAFEGUARDS = {
                              "Deliver it ready to run and report it as held for the user.",
         "refused review": "Treat a refused or partial review, or one the provider answered with a model you did "
                           "not select, as missing coverage that uses no round.",
+        "older job folders": "Delete them only if the user asks, because another thread may be using them.",
         "advice is not review": "Advice cannot satisfy required review, except a specialist's decision at the "
                                 "[round limit](#review-independently).",
     },
     "references/domains/software-development.md": {
         "limits add up": "Lower user, host, provider and quota limits also apply.",
+        "one editor per comparison": "Between a worker's snapshot and comparison, let no other agent edit that "
+                                     "checkout.",
     },
 }
 

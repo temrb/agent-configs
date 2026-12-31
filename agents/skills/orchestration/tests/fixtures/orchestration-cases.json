@@ -504,7 +504,7 @@
     },
     {
       "id": "software-capacity",
-      "setup": "No user limits are set. Three writers own separate packages in independent software workstreams. Two read-only investigators are active. A fourth package is ready and shares nothing with the others. The host has spare capacity.",
+      "setup": "No user limits are set. Three writers own separate packages in independent software workstreams, each in its own worktree. Two read-only investigators are active. A fourth package is ready and shares nothing with the others. The host has spare capacity.",
       "steps": [
         {
           "user": "Delegate the parser lookup first, then start another writer when possible.",
@@ -1304,7 +1304,7 @@
       "steps": [
         {
           "user": "Orchestrate this new migration through delivery.",
-          "expect": "Before starting the new job folder, delete the folder marked verified. Keep the unfinished one and list it in the report with its status and date, because another thread may still be using it. Do not resume it or ask before continuing."
+          "expect": "Keep both older folders and list them in the report with their status and date, because another thread may still be using them. Do not resume either job or ask before continuing."
         }
       ]
     },
@@ -1535,6 +1535,21 @@
           "event": "review-returned",
           "detail": "The reviewer reports no blockers. The comparison exits 1 and names one file the reviewer reformatted.",
           "expect": "Do not treat the reviewed candidate as unchanged. Inspect the named file, preserve the user's edits and settle which version is the candidate before relying on the review. Report the edit."
+        }
+      ]
+    },
+    {
+      "id": "concurrent-writers",
+      "setup": "A Full job has two ready packages that share nothing. Its worktree has no uncommitted changes. T3 Code can give a delegate a separate worktree. Python 3.11 is available.",
+      "steps": [
+        {
+          "user": "Run both packages at the same time and confirm that each writer stayed inside its paths.",
+          "expect": "Give each writer a separate worktree. Have each take its own snapshot before editing, and compare each worktree with --allow for that writer's paths only. Do not run both in one checkout or allow both writers' paths in one comparison."
+        },
+        {
+          "event": "worktree-refused",
+          "detail": "The host rejects both launches because it cannot create another worktree. Neither writer started.",
+          "expect": "Run the writers one after the other in the job's checkout. Take the second writer's snapshot only after the first writer has settled and its comparison is done."
         }
       ]
     },
