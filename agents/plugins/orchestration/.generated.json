@@ -4,6 +4,7 @@
     ".codex-plugin/plugin.json",
     "skills/orchestration/LICENSE",
     "skills/orchestration/SKILL.md",
-    "skills/orchestration/references"
+    "skills/orchestration/references",
+    "skills/orchestration/scripts/jobcheck.py"
   ]
 }

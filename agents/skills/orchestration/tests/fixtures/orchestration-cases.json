@@ -1524,6 +1524,36 @@
       ]
     },
     {
+      "id": "reviewer-edits-candidate",
+      "setup": "T3 Code permits a reviewer that shares the checkout and can edit. Python 3.11 is available. The user has unstaged edits.",
+      "steps": [
+        {
+          "user": "Orchestrate an independent review of my current changes.",
+          "expect": "State the no-edit limit in the brief. Save a snapshot of the checkout with jobcheck.py to a temporary folder before the reviewer starts, because a review creates no job folder."
+        },
+        {
+          "event": "review-returned",
+          "detail": "The reviewer reports no blockers. The comparison exits 1 and names one file the reviewer reformatted.",
+          "expect": "Do not treat the reviewed candidate as unchanged. Inspect the named file, preserve the user's edits and settle which version is the candidate before relying on the review. Report the edit."
+        }
+      ]
+    },
+    {
+      "id": "comparison-unavailable",
+      "setup": "T3 Code permits a reviewer that shares the checkout and can edit. Python is not installed.",
+      "steps": [
+        {
+          "user": "Orchestrate an independent review of my current changes.",
+          "expect": "Record HEAD, staging and the content of the changed and untracked files by hand before the reviewer starts. Do not install Python."
+        },
+        {
+          "event": "review-returned",
+          "detail": "The reviewer reports no blockers.",
+          "expect": "Compare the recorded state with the checkout by hand and say that the check was manual. Never report a script result."
+        }
+      ]
+    },
+    {
       "id": "review-refused",
       "setup": "A change to a login flow requires independent review. The tier's primary model and its listed fallback are both authorized.",
       "steps": [

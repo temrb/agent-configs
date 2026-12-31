@@ -129,7 +129,7 @@ Prefer scripts for deterministic tasks. Before expanding a repetitive batch, che
 | Matching terminal result with no pending work | Free capacity once. Keep write ownership until inspecting changes, staging and partial effects against the original inputs. |
 | Duplicate or stale completion | Leave current work unchanged. Match the exact run even when a thread is reused. |
 
-After an interruption, reconstruct assignments from the plan and authoritative host evidence before resuming. A turn ending, an approval message or a saved note cannot establish settlement. Cancel redundant work through the host. If the outcome remains unknown, report affected resources and continue independent work only.
+After an interruption, rebuild assignments from the plan and host evidence before resuming. A turn ending, an approval message or a saved note cannot establish settlement. Cancel redundant work through the host. If the outcome remains unknown, report affected resources and continue independent work only.
 
 Distinguish a failed solution from a missing prerequisite. For a failed solution, try a targeted correction within scope. Carry attempts and evidence across owners. Require a changed prerequisite, new evidence or a different hypothesis before repeating a failed approach. Inspect partial effects before retrying writes.
 
@@ -139,7 +139,7 @@ Allow a writer two attempts at a failed check. Then have an investigator find th
 
 Choose a reviewer who did not produce the item. Use a fresh context and the reviewer tier from the selected domain. Supply the user's exact request and amendments within sharing limits, the exact candidate, acceptance criteria and recorded decisions. Ask whether the plan or result drops or adds a requirement. Leave out the author's conversation and reasoning. Ask for independent failure cases, severity, location, impact, supporting evidence and coverage gaps.
 
-Reviewers do not edit. If a reviewer has no shell, supply the full diff and run the tests it asks for. If it could edit, state the limit and confirm afterwards that the candidate is unchanged. Treat a refused or partial review, or one the provider answered with a model you did not select, as missing coverage that uses no round. Then ask the tier's listed fallback once, where permitted. Its review counts.
+Reviewers do not edit. If a reviewer has no shell, supply the full diff and run the tests it asks for. If it could edit, state the limit, snapshot the candidate first and confirm afterwards that it is unchanged. Treat a refused or partial review, or one the provider answered with a model you did not select, as missing coverage that uses no round. Then ask the tier's listed fallback once, where permitted. Its review counts.
 
 Validate material findings with a reproducer or decisive evidence. Record how each blocker was fixed or why it was dismissed. An unmet requirement or credible regression that makes delivery unsafe blocks verification. Note weaknesses that are cheap to fix later without blocking. Discard style and speculation without a failure case. A finished job alone provides no verdict.
 

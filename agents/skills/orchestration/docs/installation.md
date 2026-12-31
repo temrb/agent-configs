@@ -1,6 +1,6 @@
 # Install Orchestration
 
-Choose one copy per session. Install the [bundled skill](../../../plugins/orchestration/skills/orchestration/) with its instructions, references and MIT notice from the same reviewed revision.
+Choose one copy per session. Install the [bundled skill](../../../plugins/orchestration/skills/orchestration/) with its instructions, references, script and MIT notice from the same reviewed revision.
 
 | Client and scope | Destination | Invocation |
 | --- | --- | --- |
@@ -26,6 +26,8 @@ test -d "$project" &&
 ```
 
 The copy stops if the destination already exists. Keep the relative paths intact. No hooks, database or provider configuration changes are required.
+
+Python 3.11 or later is optional. With it, the lead can run `scripts/jobcheck.py` to confirm which files changed during delegated work. Without it, the lead checks by hand and says so. Your client may ask you to approve the command.
 
 [Prefine](../../prefine/docs/installation.md) is optional. Install it where both the lead and its workers can read it to have each new request refined before planning. Without it, Orchestration skips that step.
 
