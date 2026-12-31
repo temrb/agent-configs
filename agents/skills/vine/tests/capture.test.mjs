@@ -22,6 +22,29 @@ test("fresh success, changed final inputs and edits during execution", async (t)
   assert.deepEqual(verify(root, "routine").missing, ["unit"]);
 });
 
+test("capture records actual versions and enforces project minimums", async (t) => {
+  const root = fixture(t);
+  assert.equal(await invoke(root), 0);
+  const { dir, a } = attempt(root),
+    file = path.join(dir, "attempt.json");
+  assert.equal(a.environment.node, process.versions.node);
+  const missing = (environment) => {
+    atomic(file, { ...a, environment: { ...a.environment, ...environment } });
+    return verify(root, "routine").missing;
+  };
+  assert.deepEqual(missing({}), []);
+  assert.deepEqual(missing({ node: "99.0.0", bun: "99.0.0" }), []);
+  assert.deepEqual(missing({ node: "24.18.0" }), ["unit"]);
+  assert.deepEqual(missing({ bun: "1.4.1" }), ["unit"]);
+
+  const policyFile = path.join(root, ".vine/project.json"),
+    p = readJSON(policyFile);
+  for (const name of ["node", "bun"]) {
+    atomic(policyFile, { ...p, runtime: { ...p.runtime, [name]: "99.0.0" } });
+    await assert.rejects(() => invoke(root), new RegExp(`requires ${name} 99\\.0\\.0 or later`));
+  }
+});
+
 test("filters, missing reports and malformed reports never satisfy full obligations", async (t) => {
   const root = fixture(t, [{ path: "proof.json", adapter: "json-status" }]);
   await invoke(root);

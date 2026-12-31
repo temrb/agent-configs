@@ -27,7 +27,7 @@ Root `docs/` holds shared repository documentation. See the
 
 ## Maintain
 
-Python 3.11+, Node 24.19.0, and Bun 1.4.2 are required for the complete check.
+Python 3.11+, Node 24.19.0+, and Bun 1.4.2+ are required for the complete check.
 From the repository root:
 
 ```bash
@@ -42,7 +42,7 @@ node --test agents/skills/vine/tests/*.test.mjs
 
 `scripts/check.py` runs all validation and tests without installing dependencies or regenerating content. It resolves the repository from its script location, so an absolute script path works from any directory. Python suites in `agents/skills/*/tests/test_*.py` run through the root test suite once; JavaScript files in `agents/skills/*/tests/*.test.mjs` run together per skill in sorted order.
 
-Edit canonical sources first. `sync` rebuilds declared generated outputs; `sync --check` detects drift without writing; `validate` checks supported asset contracts. The Python suite exercises rendering, ownership, validation, and skill-owned Python tests. VINE's lifecycle suite additionally requires Node 24.19.0 and Bun 1.4.2; these runtimes are not needed for shared tooling. Generated contents and their `.generated.json` inventories are committed together.
+Edit canonical sources first. `sync` rebuilds declared generated outputs; `sync --check` detects drift without writing; `validate` checks supported asset contracts. The Python suite exercises rendering, ownership, validation, and skill-owned Python tests. VINE's lifecycle suite additionally requires Node 24.19.0+ and Bun 1.4.2+; these runtimes are not needed for shared tooling. Generated contents and their `.generated.json` inventories are committed together.
 
 See [Build and maintenance](docs/build-system.md) for recipes, ownership, recovery, adoption, and retirement; see [Standards and compatibility](docs/standards.md) for terminology, external specifications, and repository-specific policy.
 

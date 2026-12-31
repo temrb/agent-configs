@@ -2,7 +2,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { policy, manifest, atomic, readJSON, schema, safe, validate } from "../scripts/common.mjs";
+import {
+  MINIMUM,
+  atLeast,
+  policy,
+  manifest,
+  atomic,
+  readJSON,
+  requireVersion,
+  schema,
+  safe,
+  validate,
+} from "../scripts/common.mjs";
 import { parseReport } from "../scripts/reports.mjs";
 import { fixture, invoke } from "./fixtures.mjs";
 
@@ -17,6 +28,36 @@ test("schema, helper version and prohibited selections fail closed", async (t) =
   p.unknown = true;
   atomic(path.join(root, ".vine/project.json"), p);
   assert.throws(() => policy(root), /unknown/);
+});
+
+test("runtime versions are minimums compared numerically", (t) => {
+  for (const [actual, minimum, expected] of [
+    ["24.19.0", "24.19.0", true],
+    ["24.19.1", "24.19.0", true],
+    ["24.24.0", "24.19.0", true],
+    ["26.0.0", "24.19.0", true],
+    ["1.10.0", "1.4.2", true],
+    ["24.18.9", "24.19.0", false],
+    ["22.99.99", "24.19.0", false],
+    ["1.4.1", "1.4.2", false],
+    ["unknown", "1.4.2", false],
+    [undefined, "1.4.2", false],
+  ])
+    assert.equal(atLeast(actual, minimum), expected, `${actual} against ${minimum}`);
+  assert.throws(() => requireVersion("node", "24.18.0"), /requires node 24\.19\.0 or later/);
+
+  const root = fixture(t),
+    file = path.join(root, ".vine/project.json"),
+    original = readJSON(file);
+  const save = (runtime) => atomic(file, { ...original, runtime: { ...original.runtime, ...runtime } });
+  save({ node: "24.20.0", bun: "1.5.0" });
+  assert.equal(policy(root).runtime.bun, "1.5.0");
+  for (const [name, version] of Object.entries({ node: "24.18.0", bun: "1.4.1" })) {
+    save({ [name]: version });
+    assert.throws(() => policy(root), new RegExp(`runtime\\.${name} must be ${MINIMUM[name]}`));
+  }
+  save({ node: ">=24" });
+  assert.throws(() => policy(root), /invalid format/);
 });
 
 test("safe destinations reject dangling symlinks before file creation", (t) => {

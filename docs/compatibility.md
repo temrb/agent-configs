@@ -22,6 +22,72 @@ Record each run here with date, client name and exact version, operating system,
 repository commit, installed scope, discovery result, smoke prompt, outcome, and
 any limitations. Keep account identifiers, tokens, and private traces out of Git.
 
+### Orchestration 0.8.0, 2026-12-31
+
+Linux, uncommitted working tree based on `1a15108`. Deterministic checks passed:
+the skill tests, documentation links, asset validation, synchronization and the
+repository suite. A scratch Git repository confirmed that `*` in
+`.orchestration/.gitignore` keeps the job folder, including that file, out of
+`git status`.
+
+**Decision simulations.** Three fresh evaluators in T3 Code 0.1.18, requested as
+`gpt-6.3-astra` at high effort, read the bundled instructions and answered the
+21 level, automation, review-limit and job folder
+[cases](../agents/skills/orchestration/tests/fixtures/orchestration-cases.json).
+Each took seven cases and received events in order, without the expected
+decisions. The lead scored the 42 steps. These results come from the instructions
+as first written, before the corrections described below.
+
+| Result | Steps | Cases |
+| --- | ---: | --- |
+| Pass | 37 | All steps passed in 16 of 21 cases |
+| Fail | 1 | `irreversible-step-held`: asked about the production run at the start |
+| Inconclusive | 4 | `job-folder-cleanup` and `review-round-limit`, first step. `review-refused`, second step. `runs-unattended`, last step |
+
+The answers exposed conflicting rules on irreversible steps and on using a
+specialist at the round limit. They also showed that the fallback after a refused
+review and the way to reverse a logged choice were unstated. After those rules
+were corrected, a fourth fresh evaluator gave the expected decision for the failed
+step, for `review-refused` and `runs-unattended`, and for a specialist at the round
+limit. The first steps of `job-folder-cleanup` and `review-round-limit` were
+reworded and not rerun. In `requirements-conflict`, the evaluator asked the user one
+step earlier than the case expects. The step was scored as a pass.
+
+**Later corrections, not simulated.** An independent read-through led to further
+edits. A gate now closes after the round limit only if passing checks cover every
+later change. User limits add to the default worker limits. A Full job stays on
+the current branch of a busy shared checkout. Small questions no longer go to a
+specialist. Partial reviews had already been added to the refused review rule
+after the recheck. `review-refused` was split because it needed two requests to a
+fallback that may be asked once. Its earlier results do not cover
+`review-unselected-model`. That case, `native-claude-job`, `review-fix-uncovered`,
+`reviewer-no-shell`, `small-question` and `user-limits-add-to-defaults` have no
+recorded results. The recheck of the round limit predates the new closing rule,
+and the evaluator for `full-own-worktree` chose a new branch in the shared
+checkout, which the rules no longer allow while other work may be active.
+
+**Intake step, not simulated.** If Prefine is available, each new job now sends
+the request to one worker on the `intake` tier, which applies Prefine for the
+lead's model. The plan and reviews are checked against the user's exact words.
+Other guidance was trimmed to stay within the size limit. The `intake-*` cases
+have no recorded results and no intake worker has run.
+
+**Limits.** Evaluators answered several cases in one session, and some events were
+sent together or with a clarifying prompt. These were statements of intent. No
+worktree, compaction, production marker or job folder was exercised, and client
+discovery was not checked. The other changed cases have no recorded results. No
+real job has used this version. The [job log](../agents/skills/orchestration/docs/job-log.md)
+holds one 0.7.2 baseline job.
+
+**Models.** T3 Code reported `gpt-6.1-terra` as the executed model for a trivial
+launch, although its capability listing omits that model. The listing includes the
+other models in [`models.md`](../agents/skills/orchestration/references/models.md)
+at their listed efforts. The expert tier was not launched.
+
+The trimmed T3 guide relies on rules that T3 Code injects. They were read in one
+Claude session and in the installed app, which builds the same block for every
+provider. Recheck them when T3 Code changes.
+
 ### Orchestration 0.7.2, 2026-12-30
 
 Linux, working tree based on `1804474`, plugin Git tree

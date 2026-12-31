@@ -21,7 +21,8 @@ works from another directory. Check mode never writes and reports missing,
 changed, extra, and obsolete content. Invalid configuration or drift fails the
 check. The [validation workflow](../.github/workflows/validate.yml) runs
 `python3 -B scripts/check.py` in one `check` job on Python 3.11, Node 24.19.0,
-and Bun 1.4.2. The same command works locally with Python 3.11+. It checks
+and Bun 1.4.2, the minimum supported versions. The same command works locally
+with those versions or later. It checks
 links, root Python tests (including skill-owned Python suites), assets, generated
 drift, and automatically discovered `agents/skills/*/tests/*.test.mjs` suites.
 Each skill's JavaScript files run together in sorted order in a separate Node

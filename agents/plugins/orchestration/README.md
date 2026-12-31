@@ -8,11 +8,15 @@ The package contains [portable metadata](plugin.json), a [Codex compatibility ma
 
 The lead [selects skills](skills/orchestration/references/skill-selection.md) by outcome and role, then includes applicable guidance and checks in worker briefs. Project rules govern optional advice. No additional skills are required to use Orchestration.
 
-The plugin targets Codex clients with local plugin support. [Shared coordination](skills/orchestration/references/coordination.md) applies across tasks. The [software development guide](skills/orchestration/references/domains/software-development.md) defines worker models, effort, concurrency and review requirements for software work. Other outcomes keep their own settings and share overall capacity and budgets.
+The plugin targets Codex clients with local plugin support. [Shared coordination](skills/orchestration/references/coordination.md) applies across tasks. It refines each new request once if the Prefine skill is also installed, runs Full jobs through a Planning and an Implementation phase, settles questions without waiting for you where it can, and limits every loop. The [software development guide](skills/orchestration/references/domains/software-development.md) defines worker roles, concurrency, account and speed safeguards, and review requirements for software work. Other outcomes keep their own settings and share overall capacity and budgets.
+
+Each software role names a tier, and [one model file](skills/orchestration/references/models.md) maps tiers to models, efforts and fallbacks. Your own instructions take precedence, so a model table there overrides that file.
+
+A Full job keeps its plan and decision log in an ignored `.orchestration/` folder in the checkout. The lead deletes the job's folder after a verified result.
 
 [T3 Code](skills/orchestration/references/hosts/t3-code.md) controls dispatch in its sessions. Standalone Codex can use [native workers](skills/orchestration/references/hosts/native.md) and their configured defaults when preferred settings are unavailable. The lead discloses substitutions and missing coverage. Installing the plugin cannot enable providers, change billing or enforce limits across threads. Client discovery and live dispatch require separate verification.
 
-This package contains instructions and references only. The lead tracks ownership and verification in the current plan and uses host task records. No Python installation, database or provider hooks are required. If the user requires technical enforcement, use an authorized host that provides it.
+This package contains instructions and references only. The lead tracks ownership and verification in the plan and uses host task records. No Python installation, database or provider hooks are required. If the user requires technical enforcement, use an authorized host that provides it.
 
 ## Install from a local marketplace
 

@@ -4,61 +4,56 @@ Inspect the repository instructions, relevant code, tests and working tree. Iden
 
 ## Choose software workers
 
-For each delegated software assignment, assess the work and difficulty before applying overrides. These preferences refine the [shared responsibilities](../coordination.md#assign-work). Use the lowest sufficient listed effort. Only the lead and designated execution workers may edit files.
+For each delegated software assignment, assess the work and difficulty before applying overrides. [Models](../models.md) gives each tier's model, effort and fallback. Only the lead and designated implementers may edit files.
 
-| Assignment | Responsibility | Preferred model | Effort | Pool | Use for |
-| --- | --- | --- | --- | --- | --- |
-| Mechanical | Investigator | Codex `gpt-6-luna` | `low`, `medium`, `high` | Mechanical | Read-only extraction, classification or transformation. Return output for the lead to check and apply |
-| Investigation | Investigator | Codex `gpt-6.2-sol` | `low`, `medium` | General | Direct lookups at low, call paths and dependency tracing at medium |
-| Planning | Planner | Codex `gpt-6.3-astra` | `high`, `xhigh` | Complex or Deep reasoning | Decomposition, sequencing and dependencies |
-| Routine execution | Implementer | Codex `gpt-6.3-astra` | `medium` | General | Well-defined features, tests, bulk edits and known fixes |
-| Complex execution | Implementer | Codex `gpt-6.3-astra` | `high` | Complex | Cross-cutting changes and difficult debugging |
-| Independent review | Reviewer | Codex `gpt-6.3-astra` | `high` | Complex | Challenge a plan, implementation or integrated candidate |
-| Deep reasoning | Specialist | Codex `gpt-6.3-astra` | `xhigh` | Deep reasoning | Difficult design decisions, competing constraints or persistent unexplained failures |
-| Expert consultation | Specialist | Claude `claude-opus-5-6` | `high`, `xhigh` | Expert | An independent opinion on one consequential decision |
+| Assignment | Responsibility | Tier | Use for |
+| --- | --- | --- | --- |
+| Intake | Investigator | `intake` | [Refining the request](../coordination.md#refine-the-request) |
+| Mechanical | Investigator | `batch` | Read-only extraction, classification or transformation. Return output for the lead to check and apply |
+| Investigation | Investigator | `scout` | Direct lookups, call paths and dependency tracing |
+| Planning | Planner | `senior` | An optional plan, or one alternative worth comparing |
+| Routine implementation | Implementer | `builder` | Well-defined features, tests, bulk edits and known fixes |
+| Complex implementation | Implementer | `senior` | Cross-cutting changes and difficult debugging |
+| Independent review | Reviewer | `senior` | Challenge a plan, implementation or integrated candidate |
+| Expert consultation | Specialist | `expert` | One consequential decision, competing constraint or persistent unexplained failure |
 
 By default, confirm subscription backing, standard speed and premium modes off before dispatch. Use the host guide for account and setting checks. On standalone clients, the active session's settings or user confirmation can establish these conditions. If they remain uncertain, skip the route and report the gap.
 
-If a preferred model is unavailable, the same provider's default model on the same subscription at the selected effort is an eligible fallback when the host permits substitution and the budget allows it. Standalone clients may also use the native defaults described in their host guide. Honor user-specified models and efforts, including standing choices, unless the user authorized an alternative. Never switch models to bypass a full pool or a missing account or speed check.
+If a tier's model is unavailable, use its listed fallback when the host permits substitution and the budget allows it. Standalone clients may also use the native defaults described in their host guide. Disclose either change. Honor user-specified models and efforts, including standing choices, unless the user authorized an alternative. Never switch models to bypass a worker limit or a missing account or speed check.
 
 ## Plan and escalate
 
 - For consequential designs, compare the simplest approach that meets current requirements and safeguards with any proposed abstraction, dependency or operational step. Identify the need it serves and weigh maintenance, failure handling and removal costs. Defer speculative extensions.
-- Keep planning local when the lead can resolve it. For delegated planning, assign one planner per approach or workstream. Use `high` in Complex for routine sequencing. If an unresolved constraint could reverse the plan, give that planner `xhigh` in Deep reasoning. This uses one planner slot and one Deep reasoning slot without a separate specialist. Add a second planner only for an independent complex workstream or a materially different approach.
-- For uncertain dependencies or shared contracts, first establish the affected paths, prerequisites, ordered steps, edge cases, tests, reviews and rollback. A difficult fix with a sound checklist can go directly to a Complex execution writer. Reassess scope and ownership if investigation uncovers a defect.
-- Escalate unresolved technical disagreements to Deep reasoning or Expert consultation. Give Opus one read-only question with evidence, constraints and the relevant diff. Use `high` by default and `xhigh` for a difficult tradeoff or critical assumption. Ask for a recommendation, rationale, uncertainty and a counterexample or decisive test. End the consultation there. Keep execution, monitoring and repeated reviews with Codex by default.
+- Add a second planner only for an independent complex workstream or a materially different approach.
+- For uncertain dependencies or shared contracts, first establish the affected paths, order, edge cases and rollback. A difficult fix with a sound checklist can go directly to a Complex implementation writer.
+- Before the [round limit](../coordination.md#review-independently), escalate a disagreement to a specialist only when the answer could change the design and no test can settle it cheaply. Give one read-only question with evidence, constraints and the relevant diff. Ask for a recommendation, rationale, uncertainty and a counterexample or decisive test. End the consultation there.
 
 ## Schedule software work
 
-Start with the smallest useful team. Share these default ceilings across all software workstreams, counting native and host-managed workers together and excluding the lead. Respect tighter host, provider and user limits.
+Count native and host-managed workers together and exclude the lead. Concurrent jobs share the maximums. Lower user, host, provider and quota limits also apply. Only the user can raise a limit.
 
-| Scope | Maximum concurrent workers |
-| --- | ---: |
-| All software workers | 20 |
-| Astra across all efforts | 8 |
-| Mechanical pool | 15 |
-| General pool | 10 |
-| Complex pool | 5 |
-| Deep reasoning pool | 2 |
-| Expert pool | 2 |
-| Planners across both pools | 2 |
-| Reviewers | 3 |
+| Limit | Lite | Full, start | Maximum |
+| --- | --- | --- | --- |
+| Writers | 0 or 1 | 1 | 3 |
+| Reviewers | 0 or 1 | 1 | 2 |
+| Planners and specialists combined | 0 or 1 | 0 or 1 | 2 |
+| All active workers, including investigators | 0 to 3 | 1 to 4 | 6 |
 
-Check the total, assessed pool, role and actual model before every launch. If a native default hides the model, reserve against every model ceiling it could use. Queue the assignment if any applicable ceiling is full. Overrides and fallbacks preserve the original pool and role. For example, a routine planner requested at `medium` still needs a Complex slot and a planner slot. Follow [assignment tracking](../coordination.md#track-work) through cancellation, recovery and inspection.
+Check every applicable limit before each launch and queue the assignment if one is full. Add a writer only when ready packages share nothing and integration keeps up. A validated mechanical batch may use all six slots if no review is waiting.
 
-Overlap only independent work. When a required review is ready or its last prerequisite is running, protect one reviewer slot under every applicable limit from optional work. Let prerequisites and blocking fixes proceed within the ceilings. Release the hold on dispatch, deferral, cancellation or loss of eligibility.
+When a required review is ready or its last prerequisite is running, protect one reviewer slot under every applicable limit from optional work. Release the hold on dispatch, deferral, cancellation or loss of eligibility.
 
 ## Select review coverage
 
-Include every stage the user requests. Assess these requirements separately.
+Include every stage the user requests.
 
 | Stage | When independent review is required | Review target |
 | --- | --- | --- |
-| Plan | A wrong design assumption would be costly to reverse | Requirements, justification for added complexity, dependencies, failure handling and rollback |
-| Implementation | Changes are substantial or consequential, including public contracts | The actual change, edge cases, regressions and tests |
-| Integration | Changes interact materially, even with a single writer | Shared contracts and end-to-end behavior on the combined candidate |
+| Plan | The job is Full | Requirements, justification for added complexity, dependencies, failure handling and rollback |
+| Implementation | The job is Full, or a Lite change is substantial | The actual change, edge cases, regressions and tests |
+| Integration | The job is Full, or changes interact materially, even with a single writer | Shared contracts and end-to-end behavior on the combined candidate |
 
-A required plan review must clear before the lead or any worker begins dependent implementation. If unavailable, report the gap and continue only planning, investigation or unrelated work. An unverified label cannot waive this prerequisite.
+A required plan review must clear before the lead or any worker begins dependent implementation. If unavailable, report the gap and continue only planning, investigation or unrelated work. Only the user can waive this.
 
 A design review covers the plan alone. One [independent review](../coordination.md#review-independently) can cover implementation and integration when it explicitly examines both. Give extra reviewers distinct risks unless the user specifies a count.
 
@@ -68,10 +63,10 @@ A design review covers the plan alone. One [independent review](../coordination.
 2. **Capture inputs.** Record the base commit, staging and exact working files, including unstaged changes, deletions and relevant untracked files. A diff against `HEAD` omits untracked files. Give an isolated writer a reachable commit or complete scoped patch and missing files. Have them confirm the reconstructed inputs before editing.
 3. **Request the writer's delta.** Require changes relative to the supplied snapshot, including new files. A patch against the original commit could replay the user's edits. Check returned paths and obtain missing outputs before integration.
 4. **Integrate safely.** Compare current files and staging with the captured inputs. Reconcile intervening edits before applying the delta. Pause conflicting paths if intent is unclear. Check applicability and preserve unrelated work, untracked files and staging.
-5. **Supply the review candidate.** Confirm the reviewer's base. Send the full relevant change against that base, including user edits, integrated changes and untracked fixtures. Refresh the diff for re-review. Skip a route if required inputs cannot be shared safely.
+5. **Supply the review candidate.** Confirm the reviewer's base. Send the full relevant change against that base, including user edits, integrated changes and untracked fixtures. Skip a route if required inputs cannot be shared safely.
 
 ## Verify the integrated result
 
-Inspect the combined diff and run acceptance checks on the final files. If a change to code, contracts, configuration, tests or assumptions could alter a verdict, update every affected candidate, including the combined result. Repeat affected checks and required reviews. Retain unaffected evidence. Report remaining blockers and missing coverage.
+Inspect the combined diff and run acceptance checks on the final files. After any change that could alter a verdict, repeat the affected checks and required reviews.
 
 Only the lead manages PR watches, when the user requests monitoring or the host requires it for pending work. A PR reference or one-time review alone never starts a watch.

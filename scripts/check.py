@@ -16,7 +16,7 @@ def main():
         missing = [runtime for runtime in ("node", "bun") if not shutil.which(runtime)]
         if missing:
             print("Missing runtime prerequisites: " + ", ".join(missing)
-                  + ". JavaScript suites require Node 24.19.0 and Bun 1.4.2.",
+                  + ". JavaScript suites require Node 24.19.0 and Bun 1.4.2 or later.",
                   file=sys.stderr, flush=True)
             return 1
 

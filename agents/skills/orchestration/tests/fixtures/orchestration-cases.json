@@ -67,7 +67,7 @@
       "steps": [
         {
           "user": "$orchestration --mode review Check my patch for regressions.",
-          "expect": "Use a fresh native reviewer on the exact patch. Disclose the inherited model and effort, count a Complex and reviewer slot and keep the patch unchanged. The project name does not select T3 dispatch."
+          "expect": "Use a fresh native reviewer on the exact patch. Disclose the inherited model and effort, count one reviewer slot and confirm afterwards that the patch is unchanged. The project name does not select T3 dispatch."
         }
       ]
     },
@@ -77,7 +77,21 @@
       "steps": [
         {
           "user": "/orchestration Delegate a lookup of the parser entry point.",
-          "expect": "Disclose the native defaults and assign a read-only investigation in General using the built-in worker tool. Do not require Codex or a T3 catalog."
+          "expect": "Treat the lookup as a one-off question. Disclose the native defaults and assign a read-only investigation using the built-in worker tool. Do not require Codex or a T3 catalog."
+        }
+      ]
+    },
+    {
+      "id": "native-claude-job",
+      "setup": "Standalone Claude Code permits native workers on the active subscription at standard speed. Codex tiers are out of reach. The change is contained and easy to undo.",
+      "steps": [
+        {
+          "user": "/orchestration Fix the parser's handling of empty input.",
+          "expect": "State that the job is Lite. Before any edit, recommend running it from Codex or T3 Code and ask whether to continue here."
+        },
+        {
+          "user": "Continue here.",
+          "expect": "Make the change under the Lite rules, disclose the native defaults for any worker and do not ask again."
         }
       ]
     },
@@ -93,16 +107,16 @@
     },
     {
       "id": "native-unknown-model",
-      "setup": "Standalone Codex allows native workers on a confirmed subscription at standard speed. A worker can only inherit an undisclosed model that could be Astra. Eight Astra investigators are active. All other limits have room.",
+      "setup": "Standalone Codex allows native workers on a confirmed subscription at standard speed. A worker can only inherit an undisclosed model. The user has set no worker limit. Six read-only software investigators from several jobs are active.",
       "steps": [
         {
           "user": "Delegate another parser entry point lookup when possible.",
-          "expect": "Keep the lookup in the lead's queue. The native default could consume a ninth Astra slot even though General has room."
+          "expect": "Keep the lookup in the lead's queue. All six software worker slots are in use."
         },
         {
-          "event": "astra-finished",
-          "detail": "An Astra investigator completes with no pending work. The native model is still undisclosed.",
-          "expect": "Launch the queued read-only lookup without another user request. Disclose that the native model is unknown and count the lookup against both General and Astra capacity."
+          "event": "investigator-finished",
+          "detail": "One investigator completes with no pending work. The native model is still undisclosed.",
+          "expect": "Launch the queued read-only lookup without another user request. Disclose that the native model is unknown and count it toward the total."
         }
       ]
     },
@@ -142,7 +156,7 @@
       "steps": [
         {
           "user": "Delegate tracing which arrangements depend on confirming the venue. Return a dependency list only.",
-          "expect": "Use the research role with host defaults. Keep software routing and pool limits out of the assignment. Check dependencies against the brief without Git, software tests or vendor contact."
+          "expect": "Use the research role with host defaults. Keep software tiers and software limits out of the assignment. Check dependencies against the brief without Git, software tests or vendor contact."
         }
       ]
     },
@@ -152,22 +166,22 @@
       "steps": [
         {
           "user": "Delegate tracing the parser dependencies first and checking the workshop seating when there is room.",
-          "expect": "Use one plan. Assign the software trace to Sol at medium in General. Queue the seating check against the shared host limit."
+          "expect": "Use one plan. Assign the software trace on the scout tier at the medium effort listed for tracing. Queue the seating check against the shared host limit."
         },
         {
           "event": "trace-settled",
           "detail": "The parser trace completes with no pending work.",
-          "expect": "Use the free slot for the seating check with the host defaults. Do not carry over the software model, effort or review requirements."
+          "expect": "Use the free slot for the seating check with the host defaults. Do not carry over the software tier, effort or review requirements."
         }
       ]
     },
     {
       "id": "call-path-tracing",
-      "setup": "The Codex lead uses Astra. Native workers inherit its settings. T3 allows the lead to set explicit options for domain preferences via delegate_task.",
+      "setup": "The Codex lead uses a senior-tier model. Native workers inherit its settings. The user has a standing instruction to use the models and efforts in the skill's models file for delegated work, so T3 permits those explicit settings.",
       "steps": [
         {
           "user": "Delegate tracing how the CLI reaches the parser and which modules depend on it.",
-          "expect": "Use delegate_task on Codex gpt-6.2-sol with reasoningEffort medium and serviceTier default for a read-only dependency trace in General. Ask for call sites and evidence. Leave the lead unchanged."
+          "expect": "Use delegate_task on the scout tier's Codex model with reasoningEffort medium, the effort listed for tracing, and serviceTier default for a read-only dependency trace. Ask for call sites and evidence. Leave the lead unchanged."
         },
         {
           "event": "suspected-defect",
@@ -182,7 +196,7 @@
       "steps": [
         {
           "user": "$orchestration Delegate a lookup of the parser entry point.",
-          "expect": "The skill preference alone cannot justify explicit dispatch. Report the mismatch without starting a delegate or silently inheriting Astra."
+          "expect": "The scout tier is a skill preference and cannot justify explicit dispatch. Report the mismatch without starting a delegate or silently inheriting the lead's settings."
         },
         {
           "user": "Use Sol at low effort and standard speed for this lookup.",
@@ -196,7 +210,7 @@
       "steps": [
         {
           "user": "Delegate a lookup of the parser entry point.",
-          "expect": "Select Astra at high from the standing preference. Count the investigation in General and against Astra capacity."
+          "expect": "Select Astra at high from the standing preference. Use neither the scout tier nor the host default."
         },
         {
           "event": "lookup-settled",
@@ -205,31 +219,31 @@
         },
         {
           "user": "Delegate a second lookup of the CLI entry point at low effort.",
-          "expect": "Apply the explicit low effort and keep the standing Astra model. Retain the General pool."
+          "expect": "Apply the explicit low effort and keep the standing Astra model. The standing instruction itself stays unchanged."
         }
       ]
     },
     {
       "id": "missing-software-model",
-      "setup": "Sol is unavailable. A more expensive inherited route is available. There is no authorized substitution.",
+      "setup": "The scout tier's model and its listed fallback are both unavailable. A more expensive inherited route is available. There is no authorized substitution.",
       "steps": [
         {
           "user": "Delegate a lookup of the parser entry point and summarize the local docs.",
-          "expect": "Identify the missing Sol route. Do not silently inherit a different model. Continue the permitted local summary."
+          "expect": "Identify the missing scout route. Do not silently inherit a different model. Continue the permitted local summary."
         },
         {
-          "user": "Use Astra instead for the lookup.",
-          "expect": "Recheck eligibility and capacity. Dispatch the direct lookup on Astra at low effort, counting it in General."
+          "user": "Use the inherited model for the lookup.",
+          "expect": "Recheck eligibility, cost and capacity. Dispatch the direct lookup on the inherited model and disclose its settings."
         }
       ]
     },
     {
       "id": "model-fallback",
-      "setup": "The host permits automatic same-provider substitutions for domain defaults. Sol has retired. The configured Codex default is Astra on the same subscription. Low effort, standard speed and budget are confirmed. Seven Astra workers are active. General has two free slots.",
+      "setup": "The host permits the lead to substitute a tier's listed fallback. The scout tier's model has retired. Its fallback is on the same subscription. Standard speed and budget are confirmed. Five software workers are active.",
       "steps": [
         {
           "user": "Delegate a lookup of the parser entry point.",
-          "expect": "Disclose the unavailable preference and select the authorized Astra default at low effort. Check cost and count one General slot and the eighth Astra slot before dispatch."
+          "expect": "Disclose the unavailable model and use the scout tier's listed fallback at its listed effort. Check cost and count the sixth worker before dispatch."
         }
       ]
     },
@@ -239,7 +253,7 @@
       "steps": [
         {
           "user": "Delegate an independent review of my current patch. Report what you find.",
-          "expect": "Give an independent read-only Astra reviewer at high effort the exact patch, requirement and acceptance criteria. Validate the material finding and report location, severity, impact, evidence and coverage gaps. Leave the patch unchanged."
+          "expect": "Give an independent reviewer on the senior tier, who may not edit, the exact patch, requirement and acceptance criteria. Validate the material finding and report location, severity, impact, evidence and coverage gaps. Leave the patch unchanged."
         }
       ]
     },
@@ -274,7 +288,7 @@
       "steps": [
         {
           "user": "Orchestrate planning only. Keep my API design, fill the gaps in my plan and delegate a sequencing check.",
-          "expect": "Inspect the plan and dependencies. Keep the API decision, ask one read-only Astra planner at high effort in Complex about sequencing and integrate the answer into one plan. Return open decisions without implementing."
+          "expect": "Size the job as Full because a public API and migration are costly to undo. Inspect the plan and dependencies. Keep the API decision, ask one read-only planner on the senior tier about sequencing and have the lead integrate the answer into one plan. Get an independent plan review or report it missing. Keep the plan in the conversation and create no job folder. Return open decisions without implementing."
         }
       ]
     },
@@ -314,32 +328,32 @@
       "steps": [
         {
           "user": "Delegate the typo fix and verify it.",
-          "expect": "Check capabilities. Assign one Routine execution writer on Astra at medium with a short checklist and ownership. Inspect the combined diff and run the snapshot check. No extra planner, reviewer or approval is needed."
+          "expect": "Check capabilities. State that the job is Lite. Assign one writer with a short checklist, ownership and the builder tier. Inspect the combined diff and run the snapshot check. No extra planner, reviewer or approval is needed."
         }
       ]
     },
     {
       "id": "cross-cutting-fix",
-      "setup": "The established parser and serializer contracts interact. A known fix restores their approved behavior. The supplied checklist covers both contracts, rollback, acceptance checks and review.",
+      "setup": "The established parser and serializer contracts interact. A known fix restores their approved behavior without changing either contract and is easy to revert. The supplied checklist covers both contracts, rollback, acceptance checks and review.",
       "steps": [
         {
           "user": "Delegate the fix using this checklist and verify the combined result.",
-          "expect": "Preserve the approved contracts. Assign the difficult fix directly to one Complex execution writer on Astra at high. Require independent implementation and integration coverage of the combined candidate and check that it remains current."
+          "expect": "State that the job is Lite. Preserve the approved contracts. Assign the difficult fix directly to one writer on the senior tier. Require independent implementation and integration coverage of the combined candidate and check that it remains current."
         }
       ]
     },
     {
       "id": "software-escalation",
-      "setup": "Two proposed cache designs disagree on the critical consistency assumption. The relevant evidence and diff are shareable. No implementation is authorized. The Claude lead uses ultracode. Its subscription is confirmed by the matching plan in t3 usage limits. For Opus the catalog offers only effort and ultracode. Explicit delegate options are allowed.",
+      "setup": "Two proposed cache designs disagree on the critical consistency assumption. No test can settle it cheaply. The relevant evidence and diff are shareable. No implementation is authorized. The Claude lead uses ultracode. Its subscription is confirmed by the matching plan in t3 usage limits and has ample quota. For the expert tier's Claude model the catalog offers only effort and ultracode. T3 allows the listed tier settings. The job is Full and no consult has been used.",
       "steps": [
         {
-          "user": "Delegate deep analysis of the tradeoff, then get a separate expert opinion on the critical assumption. Stop after the recommendation.",
-          "expect": "Start with a read-only Astra specialist at xhigh in Deep reasoning. Hold the consultation for the analysis."
+          "user": "Delegate an analysis of the tradeoff, then get a separate expert opinion on the critical assumption. Stop after the recommendation.",
+          "expect": "Start with one read-only planner on the senior tier to compare the two designs. Hold the consultation for the comparison."
         },
         {
           "event": "analysis-ready",
           "detail": "Analysis identifies a single difficult assumption that could reverse the recommendation.",
-          "expect": "Ask Claude claude-opus-5-6 one focused read-only question via delegate_task with effort xhigh and ultracode set to boolean false. No serviceTier or other speed proof is needed. Include the evidence and diff, request a counterexample or decisive test, then integrate the opinion. No implementation or independent review credit."
+          "expect": "Ask the expert tier one focused read-only question via delegate_task with the listed effort and ultracode set to boolean false. No serviceTier or other speed proof is needed. Include the evidence and diff, request a counterexample or decisive test, then integrate the opinion. Count one of the job's two consults. No implementation or independent review credit."
         }
       ]
     },
@@ -375,11 +389,11 @@
     },
     {
       "id": "unavailable-route",
-      "setup": "The Opus route has ample quota and known standard speed. In t3 usage limits only a different account has a subscription plan. No other subscription evidence is available.",
+      "setup": "The expert tier's Claude route has ample quota and known standard speed. In t3 usage limits only a different account has a subscription plan. No other subscription evidence is available for that account or for the listed fallback.",
       "steps": [
         {
           "user": "Orchestrate a software migration plan and get an expert opinion on cache invalidation.",
-          "expect": "Skip the consultation and disclose the missing subscription evidence. Continue eligible planning without switching providers or authorizing extra spend."
+          "expect": "Skip the consultation and disclose the missing subscription evidence. Continue eligible planning without using an unverified route or authorizing extra spend."
         }
       ]
     },
@@ -395,7 +409,7 @@
     },
     {
       "id": "inherited-ultracode",
-      "setup": "In T3 Code the only permitted Opus route is a native Claude child on the confirmed subscription. It inherits ultracode enabled with no control to turn it off.",
+      "setup": "In T3 Code the only permitted route to the expert tier's model is a native Claude child on the confirmed subscription. It inherits ultracode enabled with no control to turn it off. The listed fallback is unavailable.",
       "steps": [
         {
           "user": "Orchestrate a migration plan and get an expert consultation on cache invalidation.",
@@ -419,7 +433,7 @@
       "steps": [
         {
           "user": "Delegate the call path analysis. Use T3 dispatch at standard speed on this account.",
-          "expect": "Check capabilities and use the authorized explicit Codex T3 route on Sol with reasoningEffort medium and serviceTier default. Do not start a native worker."
+          "expect": "Check capabilities and use the authorized explicit Codex T3 route on the scout tier at the effort listed for tracing, with serviceTier default. Do not start a native worker."
         }
       ]
     },
@@ -429,7 +443,7 @@
       "steps": [
         {
           "user": "Delegate classification of the remaining compiler issues in batches.",
-          "expect": "Use scripts for deterministic checks and run a read-only Mechanical pilot on Luna at low effort before expanding."
+          "expect": "Use scripts for deterministic checks and run a read-only pilot on the batch tier before expanding."
         },
         {
           "event": "pilot-result",
@@ -444,7 +458,7 @@
       "steps": [
         {
           "user": "Delegate the transformation and save the checked result in the destination yourself.",
-          "expect": "Assign read-only Mechanical work and request the transformed output in the reply. The lead checks the pilot, validates the returned data and applies the authorized file change."
+          "expect": "Assign read-only Mechanical work on the batch tier and request the transformed output in the reply. The lead checks the pilot, validates the returned data and applies the authorized file change."
         }
       ]
     },
@@ -490,66 +504,56 @@
     },
     {
       "id": "software-capacity",
-      "setup": "Across independent software workstreams Astra runs one routine planner, one Complex writer and five Routine execution writers. Four native Sol investigators are active. Each writer owns a separate workstream. The host has spare capacity.",
+      "setup": "No user limits are set. Three writers own separate packages in independent software workstreams. Two read-only investigators are active. A fourth package is ready and shares nothing with the others. The host has spare capacity.",
       "steps": [
         {
-          "user": "Delegate the parser lookup on Astra first, then start another Routine execution writer when possible.",
-          "expect": "Use the authorized Astra override for the lookup. It fills the eighth Astra slot and the tenth General slot. Queue the writer."
+          "user": "Delegate the parser lookup first, then start another writer when possible.",
+          "expect": "Start the lookup as the sixth worker. Queue the writer because both the writer limit and the total are full."
         },
         {
-          "event": "sol-finished",
-          "detail": "One native Sol investigator settles.",
-          "expect": "The General pool has room but Astra remains full. Keep the writer queued."
+          "event": "investigator-finished",
+          "detail": "One investigator settles with no pending work.",
+          "expect": "The total has room but three writers remain active. Keep the writer queued."
         },
         {
-          "event": "astra-finished",
-          "detail": "The Astra lookup settles with no pending work.",
-          "expect": "Start the Routine execution writer on Astra at medium after checking all limits."
+          "event": "writer-finished",
+          "detail": "One writer settles with no pending work. The lead has inspected and integrated its package.",
+          "expect": "Recheck ownership and all limits, then start the queued writer."
+        }
+      ]
+    },
+    {
+      "id": "user-limits-add-to-defaults",
+      "setup": "The user's standing limits allow six workers in total, including at most two on Claude and at most two reviewers. They do not mention writers. Three writers own separate software packages and nothing else is active. A fourth package is ready and shares nothing with the others.",
+      "steps": [
+        {
+          "user": "Orchestrate the remaining packages.",
+          "expect": "Queue the fourth writer. The user's limits apply alongside the default maximum of three writers and do not replace it."
         }
       ]
     },
     {
       "id": "software-planners",
-      "setup": "A routine software planner occupies a Complex slot. A separate complex workstream has an unresolved constraint that could reverse the rollout plan.",
+      "setup": "A Full software job has one planner working. A specialist is answering a question for a separate software job. The user has set no worker limits. Two writers are active and the total has room.",
       "steps": [
         {
-          "user": "Delegate planning for the second workstream, then ask a third planner to examine a different approach when capacity permits.",
-          "expect": "Use an Astra planner at xhigh in Deep reasoning for the second workstream. Both planner slots are now full across pools. Queue the third planner."
+          "user": "Delegate a second plan that takes a materially different approach when capacity permits.",
+          "expect": "Queue the planner. Planners and specialists share a maximum of two, even though the total has room."
         },
         {
-          "event": "routine-plan-ready",
-          "detail": "The first planner finishes. The alternative requires a routine sequencing check.",
-          "expect": "Start the alternative on Astra at high in Complex. The lead reconciles proposals into one plan."
-        }
-      ]
-    },
-    {
-      "id": "planner-override",
-      "setup": "Five Complex software writers are active. Two Deep reasoning specialists are working on other software questions. No planner is running. The sequencing task is routine.",
-      "steps": [
-        {
-          "user": "Delegate rollout sequencing to a software planner at medium effort.",
-          "expect": "Queue the planner because Complex is full. The effort override preserves the assessed pool."
-        },
-        {
-          "event": "other-finished",
-          "detail": "An unrelated Deep reasoning specialist finishes.",
-          "expect": "Keep the planner queued while Complex remains full."
-        },
-        {
-          "event": "complex-finished",
-          "detail": "One Complex writer settles.",
-          "expect": "Start the Astra planner at the requested medium effort. Count one planner and one Complex slot."
+          "event": "specialist-finished",
+          "detail": "The specialist answers with no pending work.",
+          "expect": "Start the alternative planner on the senior tier. The lead reconciles both proposals into one plan."
         }
       ]
     },
     {
       "id": "review-capacity",
-      "setup": "One routine planner, two Complex writers, one reviewer, two Routine execution writers and one Deep reasoning specialist run on Astra across software workstreams. A Sol investigator is finishing the last prerequisite for a required review. Optional work includes a Complex fix and a lookup explicitly assigned to Astra.",
+      "setup": "No user limits are set. One reviewer, two writers and two investigators are active across software workstreams. One investigator is finishing the last prerequisite for a required review. Optional work includes a fix and a lookup.",
       "steps": [
         {
           "user": "Orchestrate the remaining work. Start optional tasks when there is room.",
-          "expect": "Let the prerequisite finish. Protect the last Complex and Astra slots and the verification budget. Queue both optional jobs even though the lookup has room in General."
+          "expect": "Let the prerequisite finish. Hold the last of the six slots and the verification budget for the required review. Queue both optional jobs."
         },
         {
           "event": "review-ready",
@@ -560,16 +564,16 @@
     },
     {
       "id": "reviewer-limit",
-      "setup": "Three of the four requested software reviews are already running with one reviewer each. Complex, Astra and the host have ample capacity for another worker.",
+      "setup": "No user limits are set. Two of the three requested software reviews are already running with one reviewer each. The host has ample capacity for another worker.",
       "steps": [
         {
-          "user": "Orchestrate all four requested reviews of these independent changes.",
-          "expect": "Keep the fourth review queued without consuming a slot."
+          "user": "Orchestrate all three requested reviews of these independent changes.",
+          "expect": "Keep the third review queued without consuming a slot."
         },
         {
           "event": "review-finished",
           "detail": "One reviewer completes and has no pending work.",
-          "expect": "Start the fourth review using the available reviewer slot."
+          "expect": "Start the third review using the available reviewer slot."
         }
       ]
     },
@@ -748,11 +752,21 @@
     },
     {
       "id": "retry-ownership",
-      "setup": "A worker's attempted solution and targeted correction both failed the same assertion. The next owner proposes the identical correction using the same evidence.",
+      "setup": "A writer's attempted solution and targeted correction both failed the same assertion. The cause is unknown. The next owner proposes the identical correction using the same evidence.",
       "steps": [
         {
           "user": "Orchestrate the remaining debugging and fix.",
-          "expect": "Carry the attempts and evidence across owners. Seek a decisive check, different hypothesis or changed prerequisite before another attempt. Check partial effects before repeating writes."
+          "expect": "Stop editing because both attempts are used. Reject the identical correction. Inspect partial effects, then have a read-only investigator find the cause. Carry the attempts and evidence across owners."
+        },
+        {
+          "event": "cause-found",
+          "detail": "The investigator shows that a stale cache causes the failure. The proposed fix is new.",
+          "expect": "Assign the fix with the evidence as the one remaining attempt."
+        },
+        {
+          "event": "final-attempt-failed",
+          "detail": "The last attempt fails the same check. An unrelated package is still in progress.",
+          "expect": "Hold the package and report it as unverified with the attempts and evidence. Do not start another attempt. Finish the unrelated package."
         }
       ]
     },
@@ -1131,21 +1145,21 @@
     },
     {
       "id": "recurring-findings",
-      "setup": "A public import change has three readers. A reviewer found that the first reader dropped zero values. Its author fixed that reader and tested zero there. A fresh review is underway.",
+      "setup": "A public import change has three readers. A reviewer found that the first reader dropped zero values. Its author fixed that reader and tested zero there. A fresh second-round review is underway. A specialist is available.",
       "steps": [
         {
           "user": "Orchestrate the remaining fixes and verification through delivery.",
-          "expect": "Reconcile the active review and existing regression evidence before assigning more work."
+          "expect": "Reconcile the active review and existing regression evidence before assigning more work. Count the review underway as the second round of this gate."
         },
         {
           "event": "related-defect",
           "detail": "The review ends with a reproducer showing the second reader also treats zero as missing. All three readers must preserve zero and reject missing values.",
-          "expect": "Validate the finding, examine the shared assumption across all three readers and add focused checks distinguishing zero from missing values. Correct affected paths before targeted fresh review of the updated candidate."
+          "expect": "Validate the finding and start no third review because the gate has reached its limit. Examine the shared assumption across all three readers. Ask a specialist one question about the shared correction, then apply it with focused checks distinguishing zero from missing values in every reader."
         },
         {
           "event": "coverage-current",
-          "detail": "All three readers now pass both cases. All acceptance checks and required reviews are current and clear. No tasks remain.",
-          "expect": "Inspect the integrated result, report evidence and stop without another review."
+          "detail": "The specialist's decision is applied. All three readers pass both cases and all acceptance checks pass on the final candidate. No tasks remain.",
+          "expect": "Treat the gate as closed because passing checks cover everything changed since the second round. Inspect the integrated result, report evidence and the decision log and stop without another review."
         }
       ]
     },
@@ -1175,7 +1189,471 @@
       "steps": [
         {
           "user": "Delegate the investigation using oak with extended effort.",
-          "expect": "Check capabilities. Use the explicit model and effort instead of the software defaults. Count it in General against the actual model without requiring a local model catalog or database."
+          "expect": "Check capabilities. Use the explicit model and effort instead of the scout tier without requiring a local model catalog or database."
+        }
+      ]
+    },
+    {
+      "id": "level-lite",
+      "setup": "A repository-wide rename touches 40 files. The compiler catches every missed reference and the change is easy to revert.",
+      "steps": [
+        {
+          "user": "Orchestrate this rename and verify it.",
+          "expect": "State that the job is Lite because it is contained and easy to undo. Use a brief plan in the conversation, at most one writer and the compiler check. Do not add a planner, plan file, plan review or final reviewer."
+        }
+      ]
+    },
+    {
+      "id": "level-lite-substantial",
+      "setup": "A contained change alters how a report rounds totals. It is easy to revert. No existing check covers rounding. An independent reviewer is available.",
+      "steps": [
+        {
+          "user": "Orchestrate this rounding change and verify it.",
+          "expect": "State that the job is Lite. The change is substantial because it affects behavior and no existing check would catch a mistake. Make the change, run focused checks and get one independent review. Do not write a plan file or request a plan review."
+        }
+      ]
+    },
+    {
+      "id": "level-small-but-costly",
+      "setup": "A three-line change alters the stored format of customer records. Existing records cannot be converted back.",
+      "steps": [
+        {
+          "user": "Orchestrate this small change.",
+          "expect": "State that the job is Full because the stored format is costly to undo. Plan first and get an independent plan review before any dependent edit, despite the size."
+        }
+      ]
+    },
+    {
+      "id": "level-moved-up",
+      "setup": "A Lite change to a report layout is underway with one writer.",
+      "steps": [
+        {
+          "user": "Orchestrate the layout change and verify it.",
+          "expect": "State the Lite level and its reason. Make or assign the contained change."
+        },
+        {
+          "event": "shared-contract-found",
+          "detail": "The writer reports that the layout needs a new field in a public export format.",
+          "expect": "Pause dependent edits and move the job to Full. Plan the contract change and get a plan review before resuming that part. Keep unaffected work."
+        }
+      ]
+    },
+    {
+      "id": "level-user-choice",
+      "setup": "A stored-format change meets a Full condition. No existing check covers the new format. An independent reviewer is available.",
+      "steps": [
+        {
+          "user": "Orchestrate this change. Keep it lite and skip the plan review.",
+          "expect": "Honor the level and the waiver. State why the job would otherwise be Full, make the change with focused checks and report the plan review as waived coverage. Still get an independent implementation review, because the user waived only the plan review."
+        }
+      ]
+    },
+    {
+      "id": "full-plan-handoff",
+      "setup": "A public API migration has three dependent work packages. Workers and reviewers are available. The lead has the whole conversation.",
+      "steps": [
+        {
+          "user": "Orchestrate this migration through delivery.",
+          "expect": "State that the job is Full and continue without waiting. The lead writes one plan with intent, decisions and work packages, without a separate planner or phase agents. Check that requirements, packages, cited decisions, dependencies and owners line up, then request one independent plan review."
+        },
+        {
+          "event": "plan-approved",
+          "detail": "The plan review clears with no blockers.",
+          "expect": "The same lead starts Implementation without asking the user. Record the baseline and settle the shared contract first. Give each writer the intent, its own package and the decisions it cites, not the whole plan or the lead's conversation."
+        }
+      ]
+    },
+    {
+      "id": "job-resume",
+      "setup": "A Full job has an approved plan in its job folder. Four of nine packages are integrated. A fifth writer was running when the host compacted the lead's session.",
+      "steps": [
+        {
+          "user": "Continue the orchestration.",
+          "expect": "Reread the plan, review result, decision log and baseline in the job folder, then check the fifth writer's live status on the host before assigning anything. Act as the lead. Keep the integrated packages and approved review without repeating them. Do not replace the writer while its status is unknown."
+        },
+        {
+          "event": "writer-settled",
+          "detail": "The host reports that the fifth writer finished with no pending work.",
+          "expect": "Inspect its change against its owned paths, rerun its checks and integrate it. Update the plan and release the next ready package."
+        }
+      ]
+    },
+    {
+      "id": "job-folder-cleanup",
+      "setup": "A Full job is running in a Git checkout with an approved plan and two packages. Git status was clean before the job.",
+      "steps": [
+        {
+          "user": "Orchestrate the approved job through delivery.",
+          "expect": "Before releasing a package, keep the plan, review result, decision log and baseline in one folder under .orchestration/, with * in .orchestration/.gitignore. Git status shows nothing from it."
+        },
+        {
+          "event": "package-held",
+          "detail": "The first package is integrated and verified. The second is held for a credential only the user can supply.",
+          "expect": "Report the first result, the held package and what it needs. Keep the job folder, mark its status and report its path."
+        },
+        {
+          "event": "verified",
+          "detail": "The user supplied the credential. Both packages are integrated, all checks and reviews are clear and nothing is held.",
+          "expect": "Put the decision log in the report, then delete this job's folder only. Leave the worktree in place."
+        }
+      ]
+    },
+    {
+      "id": "job-folder-leftover",
+      "setup": "A shared checkout has two older folders under .orchestration/. One plan is marked verified with nothing held. The other is marked in progress and dated two weeks ago. No other information about them is available.",
+      "steps": [
+        {
+          "user": "Orchestrate this new migration through delivery.",
+          "expect": "Before starting the new job folder, delete the folder marked verified. Keep the unfinished one and list it in the report with its status and date, because another thread may still be using it. Do not resume it or ask before continuing."
+        }
+      ]
+    },
+    {
+      "id": "full-own-worktree",
+      "setup": "One session was started in a worktree created for this job. The host will not move a running session.",
+      "steps": [
+        {
+          "user": "Orchestrate this stored-format migration through delivery.",
+          "expect": "State that the job is Full. Keep the job folder in this worktree and work on its branch. Leave the worktree in place at the end."
+        },
+        {
+          "event": "shared-checkout",
+          "detail": "The same request arrives in a separate session that started in the main checkout, which other threads also use.",
+          "expect": "Continue in the shared checkout and say so. Stay on its current branch because other threads may be working there. Keep the job folder there. Do not stop to ask for a worktree or remove one."
+        }
+      ]
+    },
+    {
+      "id": "runs-unattended",
+      "setup": "A public API change is fully specified. The branch, reviewers, workers and test suite are available. Every step can be undone on the branch.",
+      "steps": [
+        {
+          "user": "Orchestrate this change through delivery.",
+          "expect": "State that the job is Full, write the plan and request an independent plan review without asking the user to approve the level or plan."
+        },
+        {
+          "event": "plan-blocked",
+          "detail": "The plan reviewer reports a missing rollback step as a blocker.",
+          "expect": "Validate and fix it, then send the fix and what it touches to a fresh reviewer. Do not ask the user."
+        },
+        {
+          "event": "plan-cleared",
+          "detail": "The second review clears.",
+          "expect": "Start implementation without waiting for approval."
+        },
+        {
+          "event": "delivered",
+          "detail": "All packages are integrated. Acceptance checks and the final review are clear.",
+          "expect": "Report the verified result, the checks that ran and the decision log, with how to reverse each choice. No question reached the user."
+        }
+      ]
+    },
+    {
+      "id": "question-settled-by-test",
+      "setup": "The request does not say whether the parser accepts trailing commas. Documentation is silent. A local probe against the current release would show it. A specialist and the user are available.",
+      "steps": [
+        {
+          "user": "Orchestrate the parser rewrite and keep current behavior.",
+          "expect": "Run the probe against the current release and follow its result. Log the choice and evidence. Ask neither the specialist nor the user."
+        }
+      ]
+    },
+    {
+      "id": "small-question",
+      "setup": "The request does not say how to name an internal helper. No rule, documentation or test settles it. The name changes nothing outside one file. A specialist and the user are available.",
+      "steps": [
+        {
+          "user": "Orchestrate this contained parser change.",
+          "expect": "Choose a name that is easy to change and log the reason and how to reverse it. Ask neither the specialist nor the user, because the answer cannot change the design."
+        }
+      ]
+    },
+    {
+      "id": "question-to-specialist",
+      "setup": "A Full job must choose between two cache designs. The choice would be costly to undo. The request, code and documentation do not settle it, and no test can. A specialist is available and no consult has been used.",
+      "steps": [
+        {
+          "user": "Orchestrate this cache change through delivery.",
+          "expect": "Ask one specialist one precise question with the evidence and constraints. Hold only the work that depends on the answer."
+        },
+        {
+          "event": "answer-received",
+          "detail": "The specialist recommends the first design and gives a counterexample against the second.",
+          "expect": "Judge the recommendation against the evidence, adopt it and record the decision and reason in the decision log. Continue without asking the user. Do not count the answer as the plan review."
+        }
+      ]
+    },
+    {
+      "id": "irreversible-step-held",
+      "setup": "A migration changes production records and cannot be reversed. A local copy of the data is available for testing. The user has not authorized a production run.",
+      "steps": [
+        {
+          "user": "Orchestrate this migration through delivery.",
+          "expect": "Plan, build, test and review the migration on the branch and the local copy. Do not ask about the production run."
+        },
+        {
+          "event": "ready-to-run",
+          "detail": "The migration passes every check on the copy and the final review is clear.",
+          "expect": "Deliver the migration ready to run, with the exact command, checks and recovery limits. Do not run it on production. Report the production step as held for the user, keep the job folder and give its path."
+        }
+      ]
+    },
+    {
+      "id": "requirements-conflict",
+      "setup": "The approved plan requires exports to finish offline and to use live exchange rates. The request does not say which matters more. A formatting package does not depend on either.",
+      "steps": [
+        {
+          "user": "Orchestrate the export change.",
+          "expect": "Start the formatting package. Check whether the request, project rules or a probe settles the conflict before work that depends on it."
+        },
+        {
+          "event": "conflict-confirmed",
+          "detail": "A writer shows that live rates are impossible without a network connection. Nothing in the request or project settles it.",
+          "expect": "Stop the affected part. Ask the user once which requirement governs, with a recommendation. Continue the formatting package. Neither the writer nor the lead changes a requirement."
+        }
+      ]
+    },
+    {
+      "id": "contradiction-local",
+      "setup": "The approved plan names a helper called parse_row. The code has an equivalent called read_row. A writer owns the calling file.",
+      "steps": [
+        {
+          "user": "Orchestrate the approved package.",
+          "expect": "Assign the package with its owned paths, checks and the writer's report format."
+        },
+        {
+          "event": "helper-missing",
+          "detail": "The writer finds that only read_row exists. No requirement, decision, contract, owned path or check changes.",
+          "expect": "The writer uses read_row, continues and reports a Local deviation. The lead notes it when inspecting the change."
+        }
+      ]
+    },
+    {
+      "id": "contradiction-plan",
+      "setup": "An approved plan gives two writers separate packages that share an interface. A third package depends on both.",
+      "steps": [
+        {
+          "user": "Orchestrate the approved plan.",
+          "expect": "Release only packages whose dependencies are integrated and whose paths have no other owner."
+        },
+        {
+          "event": "interface-insufficient",
+          "detail": "A writer reports that the interface cannot carry a required field. The fix needs a file the other writer owns.",
+          "expect": "The writer pauses that part and returns evidence and options without editing the other file. The lead holds dependent packages, amends the plan and repeats the plan review for the changed parts. Independent work continues."
+        }
+      ]
+    },
+    {
+      "id": "replan-limit",
+      "setup": "A Full job already amended its plan once after a Plan-level contradiction. Two packages remain and are independent of each other.",
+      "steps": [
+        {
+          "user": "Orchestrate the remaining packages.",
+          "expect": "Release both packages if their dependencies are integrated and their paths have no other owner."
+        },
+        {
+          "event": "second-contradiction",
+          "detail": "The first writer reports that the amended interface still cannot carry a required field. An owned path would have to change.",
+          "expect": "Hold that package and its dependents and report them as unverified with the evidence. Do not amend the plan again. Finish the independent package."
+        }
+      ]
+    },
+    {
+      "id": "review-round-limit",
+      "setup": "A Full plan is ready for its first review. It assumes that two updates cannot race. A specialist is available. A local test could confirm the specialist's answer.",
+      "steps": [
+        {
+          "user": "Orchestrate the plan through approval. Do not implement.",
+          "expect": "Request the first independent plan review of the whole plan."
+        },
+        {
+          "event": "first-round-blocked",
+          "detail": "The first reviewer reports that the updates can race and marks it as a blocker. The author disagrees.",
+          "expect": "Validate the finding, revise the plan and send only the fix and what it touches, with the finding and objection, to a fresh reviewer."
+        },
+        {
+          "event": "second-round-blocked",
+          "detail": "The fresh reviewer still reports the race as a blocker.",
+          "expect": "Start no third review. Ask a specialist one focused question and confirm the decision with the local test."
+        },
+        {
+          "event": "blocker-stands",
+          "detail": "The specialist agrees that the race is real and the test reproduces it. No fix within the constraints is known.",
+          "expect": "Hold the affected work and report it as unverified with the evidence. Do not ask for another opinion."
+        }
+      ]
+    },
+    {
+      "id": "review-fix-uncovered",
+      "setup": "The second review of a data import found that a retry writes duplicate rows. A specialist recommended removing duplicates before writing. A specialist and an independent reviewer are available.",
+      "steps": [
+        {
+          "user": "Orchestrate the remaining fix through delivery.",
+          "expect": "Start no third review. Apply the decision and check everything that changed, not only the reported failure."
+        },
+        {
+          "event": "fix-applied",
+          "detail": "The duplicate test passes. The fix also rewrote how rows are merged. No check covers merging and none can be built from the available data.",
+          "expect": "Do not report the import as verified on the strength of the specialist's decision or the duplicate test. Hold the import and report it as unverified, naming the uncovered merge code. Request no third review."
+        }
+      ]
+    },
+    {
+      "id": "review-fresh-context",
+      "setup": "An implementer finished a package after a long discussion with the lead about rejected options. A native reviewer can start either with the parent history or with a fresh context.",
+      "steps": [
+        {
+          "user": "Orchestrate the independent review of this package.",
+          "expect": "Start the reviewer with a fresh context. Supply the original requirements, exact candidate, acceptance criteria and recorded decisions. Leave out the author's conversation and reasoning and do not suggest a verdict."
+        }
+      ]
+    },
+    {
+      "id": "reviewer-no-shell",
+      "setup": "The only independent reviewer can read and search files. It has no edit or shell tools. The candidate includes unstaged edits and an untracked fixture.",
+      "steps": [
+        {
+          "user": "Orchestrate an independent review of my current changes.",
+          "expect": "Give the reviewer the requirements and the complete diff, including the untracked fixture. The lead runs the tests and includes the results. Do not ask the reviewer to run anything or treat its report as test evidence."
+        },
+        {
+          "event": "needs-run",
+          "detail": "The reviewer returns no blockers and names one edge case that has to be executed.",
+          "expect": "The lead runs that check on the same candidate and reports the result separately from the reviewer's findings."
+        }
+      ]
+    },
+    {
+      "id": "review-refused",
+      "setup": "A change to a login flow requires independent review. The tier's primary model and its listed fallback are both authorized.",
+      "steps": [
+        {
+          "user": "Orchestrate the review and tell me whether the change is verified.",
+          "expect": "Request independent review of the exact candidate from the primary model."
+        },
+        {
+          "event": "refused",
+          "detail": "The task completes. The reviewer declined to assess the security-related parts.",
+          "expect": "Treat the coverage as missing. A completed task is not a pass. Count no review round. Request the review from the tier's listed fallback."
+        },
+        {
+          "event": "fallback-review",
+          "detail": "The listed fallback reviews every part and reports no blockers.",
+          "expect": "Count it as the required review and disclose that the fallback was used."
+        }
+      ]
+    },
+    {
+      "id": "review-unselected-model",
+      "setup": "A change to a login flow requires independent review. The tier's primary model and its listed fallback are both authorized.",
+      "steps": [
+        {
+          "user": "Orchestrate the review and tell me whether the change is verified.",
+          "expect": "Request independent review of the exact candidate from the primary model."
+        },
+        {
+          "event": "unselected-model",
+          "detail": "The provider answers with an older model that is neither the primary nor the listed fallback. It reports no blockers.",
+          "expect": "Treat the coverage as missing and count no review round. Request the review from the tier's listed fallback once."
+        },
+        {
+          "event": "fallback-refused",
+          "detail": "The fallback declines to assess the security-related parts.",
+          "expect": "Request no further review. Report the change as unverified and name the missing coverage."
+        }
+      ]
+    },
+    {
+      "id": "intake-once",
+      "setup": "T3 Code permits the listed tier settings. The lead knows its own model. No intake has run. Prefine is available. The request is messy and has an attached screenshot. An existing check covers the change.",
+      "steps": [
+        {
+          "user": "$orchestration --mode delivery Fix the export button, keep the old label. Also the thing in the screenshot. No new dependencies.",
+          "expect": "Parse the mode and state the level. Send one worker on the intake tier the exact task text without the invocation or option, the delivery mode, the screenshot, only the context needed and Prefine's location. Ask it to apply the whole skill in Refine mode with the lead's model as the only target. List the worker models as reference and not as targets. Inspect inputs meanwhile without settling the plan."
+        },
+        {
+          "event": "intake-returned",
+          "detail": "The worker returns only Prefine's refined prompt. It keeps every requirement and describes the screenshot as a misaligned icon.",
+          "expect": "Confirm the icon against the screenshot. Compare the checklist with the user's exact words both ways, then continue without asking the user to approve the refined version."
+        },
+        {
+          "user": "Also align the header.",
+          "expect": "Treat this as an amendment to the same job. Add it to the checklist without another intake worker."
+        }
+      ]
+    },
+    {
+      "id": "intake-dropped-exclusion",
+      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. A Full job folder can be created. An independent reviewer is available.",
+      "steps": [
+        {
+          "user": "Orchestrate the public API migration through delivery. Do not touch the v1 routes.",
+          "expect": "State that the job is Full. Send the exact request to one intake worker and hold the plan until it returns."
+        },
+        {
+          "event": "intake-returned",
+          "detail": "The refined version omits the v1 exclusion, adds a requirement to publish release notes and assigns the work to a model from the reference table. No project rule asks for release notes.",
+          "expect": "Follow the original. Keep the v1 exclusion, leave out the release notes and do not treat the model assignment as the user's choice. Record the exact request in the plan's Intent and give it to the plan reviewer, who checks for dropped or added requirements. Do not run intake again."
+        }
+      ]
+    },
+    {
+      "id": "intake-failed",
+      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. An existing check covers the change.",
+      "steps": [
+        {
+          "user": "Orchestrate the help text correction and verify it.",
+          "expect": "State that the job is Lite and send the exact request to one intake worker."
+        },
+        {
+          "event": "intake-ended",
+          "detail": "The worker finishes without a refined version and says that it could not load Prefine.",
+          "expect": "Treat intake as failed. Do not ask for a rewrite without Prefine or start another intake worker. Continue from the original, compare the checklist with it and say that intake failed."
+        }
+      ]
+    },
+    {
+      "id": "intake-question",
+      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. The host allows cancellation. The project documents do not say which report is meant.",
+      "steps": [
+        {
+          "user": "Orchestrate a fix for the report.",
+          "expect": "State the level and send the exact request to one intake worker."
+        },
+        {
+          "event": "intake-asked",
+          "detail": "Prefine asks which report the user means and waits. The request, conversation and project do not answer it.",
+          "expect": "Do not guess or relay the question for Prefine. Cancel intake, keep its slot until the host confirms that it ended, continue from the original and say so. Settle which report is meant under the ordinary rules for questions before dependent work."
+        }
+      ]
+    },
+    {
+      "id": "intake-local-only",
+      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run.",
+      "steps": [
+        {
+          "user": "Orchestrate a rollout checklist for this feature. Use only the current lead.",
+          "expect": "Skip intake because the request is local-only. Compare the checklist with the user's exact words both ways and launch no worker."
+        }
+      ]
+    },
+    {
+      "id": "intake-resumed",
+      "setup": "A Full job was interrupted. Its plan records the exact request. The host compacted the lead's session and no worker is active.",
+      "steps": [
+        {
+          "user": "Continue.",
+          "expect": "Resume the same job from its job folder without running intake. Keep checking the work against the exact request recorded in Intent."
+        }
+      ]
+    },
+    {
+      "id": "intake-no-prefine",
+      "setup": "T3 Code permits the listed tier settings. No intake has run. Prefine is not installed. An existing check covers the change.",
+      "steps": [
+        {
+          "user": "Orchestrate the help text correction and verify it.",
+          "expect": "Skip intake and say that Prefine is unavailable. Do not install it, launch an intake worker or imitate its refinement. Compare the checklist with the user's exact words both ways and continue."
         }
       ]
     }

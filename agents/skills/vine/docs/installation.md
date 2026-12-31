@@ -69,7 +69,7 @@ The [runtime inventory](../scripts/common.mjs) defines the installed skill,
 references, example policy, schemas and ESM helpers. Development docs, tests
 and evaluation data stay in source. The installer checks the inventory's
 bytes and executable bits against the source Git commit. Use a reviewed,
-pinned checkout and Node 24.19.0.
+pinned checkout and Node 24.19.0 or later.
 
 ```sh
 node /source/agents/skills/vine/scripts/install.mjs --root /consumer

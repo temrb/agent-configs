@@ -2,7 +2,7 @@
 
 ## Local mechanics
 
-Run from the repository root with the [pinned runtime](compatibility.md).
+Run from the repository root with a [supported runtime](compatibility.md#v2-contracts).
 The first suite is part of repository checks. It uses public fixtures and
 requires no runner packages.
 

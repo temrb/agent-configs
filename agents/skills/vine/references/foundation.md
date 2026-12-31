@@ -2,7 +2,8 @@
 
 ## Try a complete case locally
 
-Use an **empty disposable directory** with Git, Node 24.19.0 and Bun 1.4.2.
+Use an **empty disposable directory** with Git, Node 24.19.0 or later
+and Bun 1.4.2 or later. The `runtime` values in a policy are minimums.
 Set `VINE` to the absolute path of the managed skill or verified Foundation
 source directory. This example uses a Node fixture
 that emits the workerd report shape. It does not launch a Worker. The

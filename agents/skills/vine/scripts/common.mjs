@@ -4,8 +4,10 @@ import { fileURLToPath } from "node:url";
 import { createHash, randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
 // Older Node versions lack the entrypoint flag and would skip every CLI.
-if (typeof import.meta.main !== "boolean") throw Error("VINE requires Node 24.19.0");
+if (typeof import.meta.main !== "boolean") throw Error("VINE requires Node 24.19.0 or later");
 
+// Oldest tested versions. Later ones are accepted and recorded with each attempt.
+export const MINIMUM = { node: "24.19.0", bun: "1.4.2" };
 export const VERSION = "2.0.0";
 export const RUNTIME = [
   "SKILL.md",
@@ -35,6 +37,18 @@ export const RUNTIME = [
 export const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const sha = (data) => createHash("sha256").update(data).digest("hex");
 export const readJSON = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+export function atLeast(actual, minimum) {
+  const parse = (version) => /^(\d+)\.(\d+)\.(\d+)/.exec(version)?.slice(1).map(Number);
+  const found = parse(actual),
+    wanted = parse(minimum);
+  if (!found || !wanted) return false;
+  const i = found.findIndex((part, index) => part !== wanted[index]);
+  return i === -1 || found[i] > wanted[i];
+}
+export function requireVersion(name, actual, minimum = MINIMUM[name]) {
+  if (!atLeast(actual, minimum))
+    throw Error(`VINE requires ${name} ${minimum} or later; found ${actual}`);
+}
 export function atomic(p, value) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
   const temp = `${p}.${randomUUID()}.tmp`;
@@ -163,8 +177,11 @@ export function controls(p) {
   return ["package.json", ".vine/project.json", ...p.authority];
 }
 export function readPolicy(root, trustedFile = null) {
-  if (process.versions.node !== "24.19.0") throw Error("VINE requires tested Node 24.19.0");
+  requireVersion("node", process.versions.node);
   const p = schema("project", readJSON(trustedFile ?? safe(root, ".vine/project.json")));
+  for (const [name, minimum] of Object.entries(MINIMUM))
+    if (!atLeast(p.runtime[name], minimum))
+      throw Error(`Project runtime.${name} must be ${minimum} or later`);
   for (const pattern of p.inputs.sensitive ?? []) canonical(pattern);
   for (const doc of controls(p)) {
     if (secret(canonical(doc), p.inputs.sensitive))

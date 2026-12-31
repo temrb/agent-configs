@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isDeepStrictEqual as equal } from "node:util";
-import { atomic, helperIdentity, readJSON, safe, schema, sha } from "./common.mjs";
+import { atLeast, atomic, helperIdentity, readJSON, safe, schema, sha } from "./common.mjs";
 import { artifact, command } from "./foundation.mjs";
 import { parseReport } from "./reports.mjs";
 
@@ -104,13 +104,13 @@ export function inspect(ctx, dir, a, role = "full") {
   if (
     a.policyDigest !== ctx.policyDigest ||
     a.helperDigest !== ctx.helper ||
-    a.environment.node !== p.runtime.node ||
-    a.environment.bun !== p.runtime.bun
+    !atLeast(a.environment.node, p.runtime.node) ||
+    !atLeast(a.environment.bun, p.runtime.bun)
   )
     problems.push(
       red
         ? "Red historical policy/helper/toolchain identity mismatch"
-        : "Policy, helper or runtime changed",
+        : "Policy or helper changed, or runtime below project minimum",
     );
   if (role === "full" && targeted(a, suite))
     problems.push("Filtered selection cannot satisfy full obligation");

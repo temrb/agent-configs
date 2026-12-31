@@ -71,7 +71,7 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertFalse(calls)
         self.assertIn("node, bun", output)
-        self.assertIn("Node 24.19.0 and Bun 1.4.2", output)
+        self.assertIn("Node 24.19.0 and Bun 1.4.2 or later", output)
 
     def test_launch_error(self):
         with patch.object(check.subprocess, "run", side_effect=OSError("unavailable")), \

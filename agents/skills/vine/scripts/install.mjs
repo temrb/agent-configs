@@ -8,6 +8,7 @@ import {
   sha,
   readJSON,
   atomic,
+  requireVersion,
   safe,
   git,
   VERSION,
@@ -80,7 +81,7 @@ function unchanged(dest, record) {
   }
 }
 export function install(root, source = sourceDefault, development = false, remove = false) {
-  if (process.versions.node !== "24.19.0") throw Error("VINE installer requires Node 24.19.0");
+  requireVersion("node", process.versions.node);
   root = fs.realpathSync(root);
   source = fs.realpathSync(source);
   const dest = safe(root, ".agents/skills/vine"),
@@ -159,7 +160,7 @@ export function install(root, source = sourceDefault, development = false, remov
       record = {
         schemaVersion: 1,
         helperVersion: VERSION,
-        node: "24.19.0",
+        node: process.versions.node,
         sourceCommit: commit,
         provisional: development,
         files: inventory,
