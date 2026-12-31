@@ -4,7 +4,58 @@
 
 Start with the user's plan. Check assumptions, dependencies, acceptance criteria and recovery against the available evidence. Keep sound decisions and fill gaps. Explain material departures. Investigate discoverable facts before asking for decisions. Pause only work that depends on an unresolved choice, missing authorization or prerequisite.
 
-Keep one plan with the lead. For each independent outcome record its inputs, dependencies, owner, permitted resources, checks and required reviews. Separate work with different domain policies where practical. For inseparable work, choose the assignment by its primary deliverable and preserve every applicable safeguard. Update affected outcomes when a shared assumption changes. Use the conversation or existing plan. Write a durable handoff only when authorized and useful for resuming work. Omit secrets and unnecessary private content.
+Keep one plan with the lead. For each independent outcome record its inputs, dependencies, owner, permitted resources, checks and required reviews. Separate work with different domain policies where practical. For inseparable work, choose the assignment by its primary deliverable and preserve every applicable safeguard. Update affected outcomes when a shared assumption changes. Use the conversation or existing plan. Apart from a Full job's [job folder](#keep-a-job-folder), write a durable handoff only when authorized and useful for resuming work. Omit secrets and unnecessary private content.
+
+## Run a Full job
+
+The lead runs both phases on a branch, preferably in a worktree used only for this job. If the session started in a shared checkout, continue there and say so. Stay on its current branch while other work there may be active.
+
+**Planning.** Resolve facts, then [write the plan](#write-the-plan). Use a planner only when context is crowded or an alternative is worth comparing. Get an independent plan review before any dependent edit.
+
+**Implementation.** Record a baseline. Settle shared contracts first. Release packages whose dependencies are integrated and whose paths have no other owner. Rerun each package's checks, integrate one at a time, then get an independent review of the combined result.
+
+After compaction or an interruption, reread the job folder and check live task status before continuing. Whoever resumes the job is the lead, not an assigned worker.
+
+## Write the plan
+
+Write one plan in three parts. Keep it in one file in the [job folder](#keep-a-job-folder).
+
+1. **Intent** — Goal, non-goals, constraints and numbered requirements, each with an acceptance check.
+2. **Decisions** — Numbered choices with reasons, interface contracts, pitfalls, edge cases, rollback and open questions. Add signatures, schemas, state transitions or a short example where they remove ambiguity, never full implementations.
+3. **Work packages** — Requirements covered, decisions needed, owned paths, dependencies, checks and status.
+
+Only the lead changes the plan. Give each writer the intent, its package and the decisions it cites. Before review, confirm that every requirement has a package and a check, every cited item exists, dependencies form an order and each shared resource has one owner.
+
+## Keep a job folder
+
+For a Full job that edits files, create `.orchestration/<job>/` in the checkout, with `*` in `.orchestration/.gitignore`. Keep the plan, review result, decision log and baseline there. Only the lead writes to it. If it cannot be created, keep the plan in the conversation and say so. When the job stops at a plan or review, create nothing.
+
+Resume in the same checkout, because other worktrees lack the folder. If quota runs low, stop at a clean point with the plan current. After a verified result with nothing held, put the decision log in the report, then delete this job's folder only. Otherwise keep it and report its path. Never remove the worktree itself.
+
+Start the plan file with the job's status and the date it last changed, and keep both current. When starting a Full job, check `.orchestration/` for older folders. Delete any marked verified with nothing held. List the others in the report with their status and date, and delete them only when the user asks, because another thread may still be using them.
+
+## Handle contradictions
+
+Writers report evidence that contradicts the plan. They never work around it silently.
+
+- **Local** — No requirement, decision, contract, owned path or acceptance check changes. Adapt, continue and report it.
+- **Plan** — A decision, contract, owned path or check must change. Pause that part, hold dependent work, amend the plan and repeat affected reviews. Do this once per job. After that, hold the part and report it.
+- **Intent** — A requirement is infeasible or conflicts with another. Stop that part and [settle the question](#settle-questions). Never change a requirement silently.
+
+## Settle questions
+
+Stop at the first step that answers the question.
+
+1. Check the request, project rules, code and documentation.
+2. Run a test or probe that would show which answer is right.
+3. If the answer could change the design, ask a specialist one precise question with the evidence, unless the user limited the work to the lead.
+4. Take the option that is easiest to undo. Log the reason and how to reverse it.
+
+Ask the user only when requirements conflict or cannot be met and the request does not settle it, when the next step needs permission, access or spending that was not given, or when the host guide says to. Ask once, with a recommendation. Hold only dependent work and finish the rest.
+
+A step that cannot be undone and reaches beyond the working branch is the exception. Unless the user already authorized that exact step, do not run it or ask about it. Deliver it ready to run and report it as held for the user.
+
+Report the decision log with the result.
 
 ## Assign work
 
@@ -18,7 +69,7 @@ Choose a responsibility by the result needed.
 | Reviewer | An independent assessment of a specific candidate |
 | Specialist | Advice on a difficult assumption or tradeoff |
 
-Keep planning local unless a separate proposal would help. The lead integrates proposals and owns decisions. Advice cannot satisfy required review.
+Keep planning local unless a separate proposal would help. The lead integrates proposals and owns decisions. Advice cannot satisfy required review, except a specialist's decision at the [round limit](#review-independently).
 
 Check inherited history, attachments, workspace access and other data visible to the worker. Use a fresh context and a restricted workspace as needed. A read-only brief does not restrict access. Skip routes that expose unauthorized data. If a required input is missing, obtain a shareable copy before dispatch.
 
@@ -30,7 +81,16 @@ Include these instructions in the brief even when the worker has no other contex
 
 > Follow relevant references read-only within the assignment. If a discovery requires more scope, permission or another assignment, pause that part and tell the lead before proceeding. Report which guidance you applied, skipped or could not access and how that affected your checks.
 
-The lead reconciles gaps against the acceptance criteria.
+The lead reconciles gaps against the acceptance criteria. Treat a report as a claim and inspect the change. Ask each writer to return this format.
+
+```text
+Status:      done | blocked | deviation
+Package:     P3, against <base commit> + supplied patch
+Changed:     files, including new and deleted
+Checks:      command, result, what it covers
+Deviations:  level, evidence, what I did or need
+Uncertain:   assumptions I could not confirm
+```
 
 ## Use shared resources
 
@@ -51,7 +111,7 @@ Prefer scripts for deterministic tasks. Before expanding a repetitive batch, che
 | Host observation | Lead action |
 | --- | --- |
 | Submission uncertain or acknowledgment missing | Keep the slot and ownership. Reconcile the original request using only recovery methods supported by the host guide. Never infer rejection from silence or start a replacement while the outcome is unknown. |
-| Worker waiting for an answer | Keep the slot and ownership. Answer what you can from the brief and permitted evidence. If a required decision or permission remains, ask the user for it and hold dependent work. Relay the answer to the same worker through the host. |
+| Worker waiting for an answer | Keep the slot and ownership. Answer what you can from the brief and permitted evidence. [Settle the rest](#settle-questions) and hold dependent work. Relay the answer to the same worker through the host. |
 | Queued, waiting for approval, timed out, cancellation requested or child work pending | Keep the assignment active. Follow host instructions for waiting and cancellation. |
 | Definitive rejection before launch | Release the reservation. Recheck eligibility before any new attempt. |
 | Matching terminal result with no pending work | Free capacity once. Keep write ownership until inspecting changes, staging and partial effects against the original inputs. |
@@ -61,12 +121,20 @@ After an interruption, reconstruct assignments from the plan and authoritative h
 
 Distinguish a failed solution from a missing prerequisite. For a failed solution, try a targeted correction within scope. Carry attempts and evidence across owners. Require a changed prerequisite, new evidence or a different hypothesis before repeating a failed approach. Inspect partial effects before retrying writes.
 
+Allow a writer two attempts at a failed check. Then have an investigator find the cause and allow one more. If that also fails, hold the package and report it as unverified.
+
 ## Review independently
 
-Choose a reviewer who did not produce the item. Use a fresh context where supported. Supply the original requirements, exact candidate, acceptance criteria and relevant decisions. Ask for independent failure cases, severity, location, impact, supporting evidence and coverage gaps.
+Choose a reviewer who did not produce the item. Use a fresh context and the reviewer tier from the selected domain. Supply the original requirements, exact candidate, acceptance criteria and recorded decisions. Leave out the author's conversation and reasoning. Ask for independent failure cases, severity, location, impact, supporting evidence and coverage gaps.
 
-Validate material findings with a reproducer or decisive evidence. Record how each blocker was fixed or why it was dismissed. An unmet requirement or credible regression that makes delivery unsafe blocks verification. A finished job alone provides no verdict.
+Reviewers do not edit. If a reviewer has no shell, supply the full diff and run the tests it asks for. If it could edit, state the limit and confirm afterwards that the candidate is unchanged. Treat a refused or partial review, or one the provider answered with a model you did not select, as missing coverage that uses no round. Then ask the tier's listed fallback once, where permitted. Its review counts.
+
+Validate material findings with a reproducer or decisive evidence. Record how each blocker was fixed or why it was dismissed. An unmet requirement or credible regression that makes delivery unsafe blocks verification. Note weaknesses that are cheap to fix later without blocking. Discard style and speculation without a failure case. A finished job alone provides no verdict.
 
 When related findings recur, revisit the shared assumption, design or verification method. Inspect comparable cases and, where authorized, add focused regression coverage before requesting another review.
 
-After consequential fixes, obtain targeted re-review from a fresh reviewer. Supply the updated candidate, prior findings, objections and original brief within current sharing limits. Mark superseded instructions as history and state which requirements, permitted inputs and acceptance checks now govern. A requested clarification from the same reviewer adds context without providing fresh coverage. Stop once required coverage is current and material findings are resolved, unless the user requests more.
+After consequential fixes, obtain targeted re-review from a fresh reviewer. Supply the updated candidate, prior findings, objections and original brief within current sharing limits. Mark superseded instructions as history and state which requirements, permitted inputs and acceptance checks now govern. A requested clarification from the same reviewer adds context without providing fresh coverage.
+
+Allow two rounds per gate. The first reviews everything. The second checks only the fixes and what they touch. If a blocker remains, a specialist decides once and a test confirms the decision where one can exist. Applying the decision to a plan closes its gate. For any other candidate, the gate closes only if passing checks cover everything changed since the second round. Otherwise, or if the blocker still stands, hold the affected work and report it as unverified. A repeat because requirements or other inputs changed starts a new gate. A fix never does, even where another rule says to repeat reviews.
+
+Stop once required coverage is current and material findings are resolved, or at the round limit, unless the user requests more.

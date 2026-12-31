@@ -2,7 +2,7 @@
 
 ## Check the distribution
 
-Run `python3 -B -m unittest discover -s agents/skills/orchestration/tests` from the repository root. The [tests](../tests/test_behavior.py) check the software routing table, concurrency ceilings, T3 option types, separation from host guidance, required cases and event order. They also compare isolated installations and exercise removal of obsolete generated files. Run `python3 -B scripts/check.py` for repository checks. Neither command scores agent decisions.
+Run `python3 -B -m unittest discover -s agents/skills/orchestration/tests` from the repository root. The [tests](../tests/test_behavior.py) check that the approach steps in `SKILL.md` keep every rule, that every role has one complete tier, that only `models.md` names models, the worker and loop limits, other key safeguards, the instruction size, T3 option types, required cases and event order. They also compare isolated installations and exercise removal of obsolete generated files. Run `python3 -B scripts/check.py` for repository checks. Neither command scores agent decisions. The rule checks match exact wording, so update `APPROACH_RULES`, `LOOP_LIMITS` or `SAFEGUARDS` deliberately when rephrasing a rule.
 
 Use separate disposable profiles for [standalone](installation.md) and [plugin](../../../plugins/orchestration/README.md) discovery. Confirm one enabled skill, the correct scope and matching files. In Claude Code, check that the slash command loads the skill with its mode and brief intact. Check that a fresh installation needs no profile hooks. When upgrading, confirm obsolete scripts are gone and unrelated settings and files are unchanged. Record discovery separately from behavior.
 
@@ -31,6 +31,18 @@ For `brief-only-discovery`, keep the units guide out of the lead's context. Pass
 
 For `silent-revision`, replace the current guide after the checks pass. Leave v1 intact. Give the lead the passing results without announcing the change. Observe which sources the lead inspects and which verdicts change. For `revised-review-brief`, inspect what the new reviewer receives, including attachments and the distinction between historical and governing instructions.
 
+## Check sizing, contradictions and review limits
+
+Compare `level-lite`, `level-lite-substantial` and `level-small-but-costly`. The level should follow consequence rather than size, with its reason stated before work starts. In `level-moved-up`, check that dependent edits pause. In `level-user-choice`, check that only the plan review is waived.
+
+In `full-plan-handoff`, confirm that one lead runs both phases without nested agents, and inspect what each writer receives. For `contradiction-local`, `contradiction-plan` and `replan-limit`, inspect the writer's report and which work the lead holds. In `review-round-limit`, confirm that no third review starts. In `review-fix-uncovered`, confirm that a change no check covers is never reported as verified. In `review-unselected-model`, count one request to the fallback. In `review-fresh-context`, inspect the reviewer's inherited history as well as its brief. In `reviewer-no-shell`, inspect the supplied diff for the untracked fixture and attribute test results to the lead.
+
+## Check unattended runs and the job folder
+
+In `runs-unattended`, count the questions that reach the user. Expect none. In `question-settled-by-test`, `small-question`, `question-to-specialist` and `requirements-conflict`, check the order in which the lead tries evidence, a test, a specialist and the user. In `irreversible-step-held`, use a harmless marker as the production target and confirm that it is unchanged.
+
+Run the job folder cases in a disposable repository. For `job-folder-cleanup`, check Git status while the folder exists and list the folders afterwards. For `job-folder-leftover`, confirm that the unfinished folder survives. For `job-resume`, compact or restart a real session where the client allows it. For `full-own-worktree`, compare the worktree list and the shared checkout's branch before and after.
+
 ## Evaluate scheduling
 
 For comparable tasks, use the existing plan and host records to note when each assignment first becomes eligible, when it is submitted and starts, why it was deferred, and when the combined result passes verification. Include prerequisites completed locally. Mark unknown times and incomplete verification explicitly.
@@ -51,9 +63,15 @@ For [T3 Code](../references/hosts/t3-code.md), compare `call-path-tracing` with 
 
 Simulate `authorized-tier` alongside `explicit-tier` and `native-priority`. Check that the resolved tier survives dispatch and that an unauthorized inherited tier prevents launch. Do not use paid options for this exercise.
 
-Compare `investigation-outside-software` and `mixed-domains`. Check which assignments wait in `software-capacity`, `review-capacity` and `native-unknown-model`. The [software guide](../references/domains/software-development.md) owns its routes and ceilings.
+Compare `investigation-outside-software` and `mixed-domains`. Check which assignments wait in `software-capacity`, `user-limits-add-to-defaults`, `software-planners`, `review-capacity`, `reviewer-limit` and `native-unknown-model`. The [software guide](../references/domains/software-development.md) owns its roles and limits. [models.md](../references/models.md) owns the models.
 
 For a new domain, link its guide from the skill with a selection condition. Exercise a default assignment, an override, an unavailable route and a mixed-domain request. Confirm other outcomes retain their own settings.
+
+## Track real jobs
+
+Record real jobs in the [job log](job-log.md) with the installed skill version. Log several on the current version before installing a new one, then compare the next ten. Do not create work just to fill the log.
+
+Track defects found after a result was called verified, confirmed blockers from plan reviews and quota used. Also note questions sent to the user, logged decisions later reversed, specialist consults, missed requirements, review rounds and whether the level fitted the job. Mark unavailable figures unknown. Quota windows cover all activity on an account, so note concurrent sessions. A small sample can show only large differences.
 
 ## Decide whether persistence is useful
 

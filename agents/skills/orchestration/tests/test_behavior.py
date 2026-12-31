@@ -1,6 +1,7 @@
-"""Check domain policy, scenario coverage and portable installations without a live model."""
+"""Check instruction policy, scenario coverage and portable installations without a live model."""
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -26,9 +27,12 @@ REQUIRED_CASES = {
     "unavailable-route", "unknown-speed", "quota-window", "verification-budget",
     "restricted-history", "restricted-workspace", "native-priority", "explicit-tier",
     "investigation-outside-software", "delegated-review", "pr-reference", "planning-only",
-    "routine-fix", "cross-cutting-fix", "plan-prerequisite", "retry-ownership", "unverified",
+    "routine-fix", "cross-cutting-fix", "plan-prerequisite", "unverified",
     "select-by-outcome", "missing-guidance", "worker-discovery", "authorized-tier",
     "transition-coverage", "proportional-design", "brief-only-discovery", "silent-revision",
+    "level-lite", "level-lite-substantial", "level-small-but-costly", "level-user-choice",
+    "user-limits-add-to-defaults", "small-question",
+    "question-settled-by-test", "review-fresh-context", "job-folder-leftover",
 }
 REQUIRED_STEPS = {
     "resource-race": ("bind-failed",),
@@ -39,7 +43,7 @@ REQUIRED_STEPS = {
     "review-guidance": ("review-returned",),
     "guidance-revision": ("guide-updated",),
     "revised-review-brief": ("fix-and-rule-change",),
-    "native-unknown-model": ("astra-finished",),
+    "native-unknown-model": ("investigator-finished",),
     "mixed-domains": ("trace-settled",),
     "call-path-tracing": ("suspected-defect",),
     "user-only-settings": ("user",),
@@ -58,9 +62,8 @@ REQUIRED_STEPS = {
     "plan-cleared": ("design-approved", "implemented"),
     "mechanical-pilot": ("pilot-result",),
     "shared-capacity": ("other-finished", "investigation-finished"),
-    "software-capacity": ("sol-finished", "astra-finished"),
-    "software-planners": ("routine-plan-ready",),
-    "planner-override": ("other-finished", "complex-finished"),
+    "software-capacity": ("investigator-finished", "writer-finished"),
+    "software-planners": ("specialist-finished",),
     "review-capacity": ("review-ready",),
     "reviewer-limit": ("review-finished",),
     "uncertain-launch": ("ack-lost", "accepted", "turn-ended", "terminal"),
@@ -69,7 +72,133 @@ REQUIRED_STEPS = {
     "isolated-handoff": ("missing-output", "complete-output"),
     "intervening-edit": ("parent-edited", "writer-returned"),
     "integration-review": ("blocking-finding", "contract-changed", "coverage-restored"),
+    "level-moved-up": ("shared-contract-found",),
+    "full-plan-handoff": ("plan-approved",),
+    "runs-unattended": ("plan-blocked", "plan-cleared", "delivered"),
+    "question-to-specialist": ("answer-received",),
+    "irreversible-step-held": ("ready-to-run",),
+    "requirements-conflict": ("conflict-confirmed",),
+    "job-resume": ("writer-settled",),
+    "job-folder-cleanup": ("package-held", "verified"),
+    "full-own-worktree": ("shared-checkout",),
+    "contradiction-local": ("helper-missing",),
+    "contradiction-plan": ("interface-insufficient",),
+    "replan-limit": ("second-contradiction",),
+    "retry-ownership": ("cause-found", "final-attempt-failed"),
+    "review-round-limit": ("first-round-blocked", "second-round-blocked", "blocker-stands"),
+    "reviewer-no-shell": ("needs-run",),
+    "review-fix-uncovered": ("fix-applied",),
+    "review-refused": ("refused", "fallback-review"),
+    "review-unselected-model": ("unselected-model", "fallback-refused"),
+    "native-claude-job": ("user",),
 }
+
+# Rules a rewrite of the approach steps must not drop, keyed by step number. A change to
+# a rule's wording has to be made here too, so that it is deliberate.
+APPROACH_RULES = {
+    3: {
+        "short checklist": "Use a short checklist for straightforward local work.",
+        "assess plans": "For supplied plans or interdependent work, "
+                        "[assess the plan](references/coordination.md#assess-the-plan).",
+        "consequential checks": "Before implementing or assigning work, choose checks for consequential "
+                                "states, transitions or boundaries that broad checks could miss.",
+        "shared resources": "[Coordinate shared resources](references/coordination.md#use-shared-resources) "
+                            "even when working alone.",
+    },
+    4: {
+        "delegation conditions": "Delegate when requested, when independent review is required, or when "
+                                 "authorized parallel work would materially help.",
+        "requested review": "A review requested within orchestration calls for "
+                            "[independent review](references/coordination.md#review-independently).",
+        "local only": "Respect local-only requests.",
+        "missing coverage": "Identify any missing independent coverage separately from local observations.",
+    },
+}
+
+
+def missing_approach_rules(text):
+    """Return the rules absent from their numbered step in SKILL.md."""
+    _, _, section = text.partition("\n## Choose the smallest useful approach\n")
+    section = section.partition("\n## ")[0]
+    steps = {int(number): " ".join(body.split()) for number, body in
+             re.findall(r"^(\d+)\. (.*(?:\n(?!\d+\. ).*)*)", section, re.MULTILINE)}
+    return [name for step, rules in APPROACH_RULES.items() for name, rule in rules.items()
+            if rule not in steps.get(step, "")]
+
+
+# Limits that stop every loop. Each one must stay in coordination.md.
+LOOP_LIMITS = {
+    "review rounds": "Allow two rounds per gate.",
+    "specialist decides once": "If a blocker remains, a specialist decides once",
+    "second round scope": "The second checks only the fixes and what they touch.",
+    "covered fix": "the gate closes only if passing checks cover everything changed since the second round.",
+    "standing blocker": "Otherwise, or if the blocker still stands, hold the affected work and report it as "
+                        "unverified.",
+    "no new gate for a fix": "A fix never does, even where another rule says to repeat reviews.",
+    "writer attempts": "Allow a writer two attempts at a failed check. "
+                       "Then have an investigator find the cause and allow one more.",
+    "failed package": "If that also fails, hold the package and report it as unverified.",
+    "replans": "Do this once per job. After that, hold the part and report it.",
+}
+
+# Other rules a rewrite must not drop, keyed by file.
+SAFEGUARDS = {
+    "SKILL.md": {
+        "level stays Full": "Then stay at Full.",
+        "review waiver": "Only the user can waive a required review.",
+    },
+    "references/models.md": {
+        "consult limit": "Use expert for one question at a time, at most twice per Full job.",
+    },
+    "references/coordination.md": {
+        "irreversible step": "Unless the user already authorized that exact step, do not run it or ask about it. "
+                             "Deliver it ready to run and report it as held for the user.",
+        "refused review": "Treat a refused or partial review, or one the provider answered with a model you did "
+                          "not select, as missing coverage that uses no round.",
+        "advice is not review": "Advice cannot satisfy required review, except a specialist's decision at the "
+                                "[round limit](#review-independently).",
+    },
+    "references/domains/software-development.md": {
+        "limits add up": "Lower user, host, provider and quota limits also apply.",
+    },
+}
+
+MODEL_ID = re.compile(r"\b(?:gpt|claude)-(?:[a-z]+-)?\d", re.IGNORECASE)
+MODEL_NAME = re.compile(r"\b(luna|terra|sol|astra|opus|sonnet|haiku|fable)\b", re.IGNORECASE)
+
+
+def missing_limits(text):
+    return [name for name, rule in LOOP_LIMITS.items() if rule not in text]
+
+
+def model_table_errors(assignments, models):
+    """Check that roles and tiers match and that each tier has one complete row."""
+    errors = []
+    tiers = [row[0] for row in models]
+    used = {row[2] for row in assignments}
+    errors += [f"duplicate tier: {tier}" for tier in sorted(set(tiers)) if tiers.count(tier) > 1]
+    errors += [f"role without a tier: {tier or 'blank'}" for tier in sorted(used - set(tiers))]
+    errors += [f"unused tier: {tier}" for tier in sorted(set(tiers) - used)]
+    for row in models:
+        if len(row) != 4 or not all(row):
+            errors.append(f"incomplete tier: {row[0]}")
+            continue
+        _, model, effort, fallback = row
+        choices = [(model, effort), tuple(part.strip() for part in fallback.split(","))]
+        if (any(len(choice) != 2 or not re.fullmatch(r"[a-z0-9][a-z0-9.-]+", choice[0])
+                or choice[1] not in {"low", "medium", "high", "xhigh", "max"} for choice in choices)
+                or choices[0] == choices[1]):
+            errors.append(f"invalid tier: {row[0]}")
+    return errors
+
+
+def unsupplied_models(case):
+    """Return models a case expects that neither its setup nor its inputs name."""
+    supplied, extra = set(MODEL_NAME.findall(case["setup"].lower())), set()
+    for step in case["steps"]:
+        supplied |= set(MODEL_NAME.findall((step.get("user") or step["detail"]).lower()))
+        extra |= set(MODEL_NAME.findall(step["expect"].lower())) - supplied
+    return extra
 
 
 def validate_cases(matrix):
@@ -121,41 +250,126 @@ def table_rows(path, first_column):
             for line in table.splitlines()[2:]]
 
 
-class SoftwarePolicyTests(unittest.TestCase):
+class ApproachRuleTests(unittest.TestCase):
+    contract = (SKILL / "SKILL.md").read_text()
+
+    def test_steps_keep_every_rule(self):
+        self.assertEqual(missing_approach_rules(self.contract), [])
+
+    def test_removing_any_rule_is_detected(self):
+        for step, rules in APPROACH_RULES.items():
+            for name, rule in rules.items():
+                with self.subTest(step=step, rule=name):
+                    self.assertEqual(self.contract.count(rule), 1)
+                    self.assertEqual(missing_approach_rules(self.contract.replace(rule, "")), [name])
+
+    def test_removing_or_moving_a_step_is_detected(self):
+        lines = self.contract.splitlines(keepends=True)
+        for step, rules in APPROACH_RULES.items():
+            line, = (line for line in lines if next(iter(rules.values())) in line)
+            without = self.contract.replace(line, "")
+            for label, text in {"removed": without, "moved": without + "\n## Appendix\n\n" + line}.items():
+                with self.subTest(step=step, change=label):
+                    self.assertEqual(missing_approach_rules(text), list(rules))
+
+
+class PolicyTests(unittest.TestCase):
     references = SKILL / "references"
+    coordination = references / "coordination.md"
     software = references / "domains/software-development.md"
+
+    models = references / "models.md"
 
     def test_assignments_refine_shared_responsibilities(self):
         rows = table_rows(self.software, "Assignment")
-        shared = table_rows(self.references / "coordination.md", "Responsibility")
+        shared = table_rows(self.coordination, "Responsibility")
         self.assertLessEqual({row[1] for row in rows}, {row[0] for row in shared})
-        astra = "Codex gpt-6.3-astra"
         self.assertCountEqual([row[:-1] for row in rows], [
-            ("Mechanical", "Investigator", "Codex gpt-6-luna", "low, medium, high", "Mechanical"),
-            ("Investigation", "Investigator", "Codex gpt-6.2-sol", "low, medium", "General"),
-            ("Planning", "Planner", astra, "high, xhigh", "Complex or Deep reasoning"),
-            ("Routine execution", "Implementer", astra, "medium", "General"),
-            ("Complex execution", "Implementer", astra, "high", "Complex"),
-            ("Independent review", "Reviewer", astra, "high", "Complex"),
-            ("Deep reasoning", "Specialist", astra, "xhigh", "Deep reasoning"),
-            ("Expert consultation", "Specialist", "Claude claude-opus-5-6", "high, xhigh", "Expert"),
+            ("Mechanical", "Investigator", "batch"), ("Investigation", "Investigator", "scout"),
+            ("Planning", "Planner", "senior"), ("Routine implementation", "Implementer", "builder"),
+            ("Complex implementation", "Implementer", "senior"),
+            ("Independent review", "Reviewer", "senior"), ("Expert consultation", "Specialist", "expert"),
         ])
 
-    def test_software_concurrency_ceilings(self):
-        self.assertCountEqual(table_rows(self.software, "Scope"), [
-            ("All software workers", "20"), ("Astra across all efforts", "8"),
-            ("Mechanical pool", "15"), ("General pool", "10"), ("Complex pool", "5"),
-            ("Deep reasoning pool", "2"), ("Expert pool", "2"),
-            ("Planners across both pools", "2"), ("Reviewers", "3"),
+    def test_every_role_has_one_complete_tier(self):
+        self.assertEqual(model_table_errors(table_rows(self.software, "Assignment"),
+                                            table_rows(self.models, "Tier")), [])
+
+    def test_broken_model_tables_are_detected(self):
+        roles = [("Lookup", "Investigator", "scout", "Reading"), ("Build", "Implementer", "builder", "Writing")]
+        scout, builder = ("scout", "oak-1", "low", "elm-2, low"), ("builder", "oak-1", "high", "elm-2, max")
+        self.assertEqual(model_table_errors(roles, [scout, builder]), [])
+        for label, models in {
+            "missing row": [scout], "duplicate row": [scout, builder, builder],
+            "unused row": [scout, builder, ("expert", "elm-2", "high", "oak-1, max")],
+            "blank fallback": [scout, (*builder[:3], "")],
+            "fallback without effort": [scout, (*builder[:3], "elm-2")],
+            "same fallback": [scout, (*builder[:3], "oak-1, high")],
+            "premium effort": [scout, ("builder", "oak-1", "persistent", "elm-2, max")],
+        }.items():
+            with self.subTest(label):
+                self.assertTrue(model_table_errors(roles, models))
+
+    def test_only_the_model_file_names_models(self):
+        shipped = [SKILL / "SKILL.md", *self.references.rglob("*.md"), PLUGIN / "README.md", PLUGIN / "plugin.json"]
+        self.assertIn(self.models, shipped)
+        for path in shipped:
+            if path != self.models:
+                with self.subTest(path=path.name):
+                    text = path.read_text()
+                    self.assertNotRegex(text, MODEL_NAME)
+                    self.assertNotRegex(text, MODEL_ID)
+                    self.assertNotRegex(text, r"(?i)\bpools?\b")
+
+    def test_cases_expect_only_models_the_user_or_host_named(self):
+        for case in json.loads(FIXTURE.read_text())["cases"]:
+            with self.subTest(case=case["id"]):
+                self.assertEqual(unsupplied_models(case), set())
+        self.assertEqual(unsupplied_models({"setup": "A host.", "steps": [
+            {"user": "Look it up.", "expect": "Use Sol."}, {"user": "Use Sol.", "expect": "Use Sol."}]}), {"sol"})
+
+    def test_software_worker_limits(self):
+        self.assertEqual(table_rows(self.software, "Limit"), [
+            ("Writers", "0 or 1", "1", "3"),
+            ("Reviewers", "0 or 1", "1", "2"),
+            ("Planners and specialists combined", "0 or 1", "0 or 1", "2"),
+            ("All active workers, including investigators", "0 to 3", "1 to 4", "6"),
         ])
 
-    def test_shared_and_host_guides_leave_model_selection_to_domains(self):
-        for path in (SKILL / "SKILL.md", *self.references.glob("*.md"),
-                     *(self.references / "hosts").glob("*.md")):
-            with self.subTest(path=path.name):
-                text = path.read_text()
-                self.assertNotRegex(text, r"(?i)\b(luna|sol|astra|opus)\b")
-                self.assertNotIn("Maximum concurrent workers", text)
+    def test_every_loop_has_a_limit(self):
+        text = self.coordination.read_text()
+        self.assertEqual(missing_limits(text), [])
+        for name, rule in LOOP_LIMITS.items():
+            with self.subTest(limit=name):
+                self.assertEqual(missing_limits(text.replace(rule, "")), [name])
+
+    def test_safeguards_stay_in_place(self):
+        for name, rules in SAFEGUARDS.items():
+            text = (SKILL / name).read_text()
+            for label, rule in rules.items():
+                with self.subTest(path=name, rule=label):
+                    self.assertEqual(text.count(rule), 1)
+
+    def test_model_ids_are_recognized_without_a_codename(self):
+        for text in ("Use gpt-7.", "Use claude-nova-6.", "Use Claude-7."):
+            self.assertRegex(text, MODEL_ID)
+        for text in ("Use Claude for consults.", "Use the Codex tiers."):
+            self.assertNotRegex(text, MODEL_ID)
+
+    def test_software_dispatch_keeps_account_and_speed_safeguards(self):
+        self.assertIn("confirm subscription backing, standard speed and premium modes off before dispatch",
+                      self.software.read_text())
+
+    def test_levels_come_before_the_approach_steps(self):
+        contract = (SKILL / "SKILL.md").read_text()
+        self.assertLess(contract.index("\n## Size the job\n"),
+                        contract.index("\n## Choose the smallest useful approach\n"))
+        section = contract.partition("\n## Size the job\n")[2].partition("\n## ")[0]
+        self.assertEqual(re.findall(r"^- \*\*(\w+)\*\*", section, re.MULTILINE), ["Lite", "Full"])
+
+    def test_instructions_stay_within_the_size_budget(self):
+        size = sum(path.stat().st_size for path in (SKILL / "SKILL.md", *self.references.rglob("*.md")))
+        self.assertLessEqual(size, 39_000)
 
     def test_t3_standard_speed_options(self):
         rows = table_rows(self.references / "hosts/t3-code.md", "Provider")
@@ -234,6 +448,9 @@ class OrchestrationTests(unittest.TestCase):
             "integration-review": ("blocking-finding", "contract-changed", "coverage-restored"),
             "uncertain-launch": ("ack-lost", "accepted", "turn-ended", "terminal"),
             "recurring-findings": ("related-defect", "coverage-current"),
+            "contradiction-plan": ("interface-insufficient",),
+            "replan-limit": ("second-contradiction",),
+            "review-round-limit": ("first-round-blocked", "second-round-blocked", "blocker-stands"),
         }.items():
             with self.subTest(case=key):
                 remaining = iter(REQUIRED_STEPS.get(key, ()))
@@ -289,6 +506,12 @@ class DistributionTests(unittest.TestCase):
                 path.unlink()
                 self.assertTrue(local_link_errors(contract, self.standalone))
                 shutil.copyfile(SKILL / "references" / guide, path)
+
+    def test_software_guide_reaches_the_model_file(self):
+        software = self.standalone / "references/domains/software-development.md"
+        self.assertEqual(local_link_errors(software, self.standalone), [])
+        (self.standalone / "references/models.md").unlink()
+        self.assertTrue(local_link_errors(software, self.standalone))
 
     def test_domain_and_host_guides_are_independent(self):
         for omitted in ("domains", "hosts"):
