@@ -61,10 +61,10 @@ specialist. Partial reviews had already been added to the refused review rule
 after the recheck. `review-refused` was split because it needed two requests to a
 fallback that may be asked once. Its earlier results do not cover
 `review-unselected-model`. That case, `native-claude-job`, `review-fix-uncovered`,
-`small-question` and `user-limits-add-to-defaults` have no recorded results. The
-recheck of the round limit predates the new closing rule, and the evaluator for
-`full-own-worktree` chose a new branch in the shared checkout, which the rules no
-longer allow while other work may be active.
+`reviewer-no-shell`, `small-question` and `user-limits-add-to-defaults` have no
+recorded results. The recheck of the round limit predates the new closing rule,
+and the evaluator for `full-own-worktree` chose a new branch in the shared
+checkout, which the rules no longer allow while other work may be active.
 
 **Limits.** Evaluators answered several cases in one session, and some events were
 sent together or with a clarifying prompt. These were statements of intent. No
