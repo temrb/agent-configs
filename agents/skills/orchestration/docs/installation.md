@@ -29,11 +29,25 @@ The copy stops if the destination already exists. Keep the relative paths intact
 
 Python 3.11 or later is optional. With it, the lead can run `scripts/jobcheck.py` to confirm which files changed during delegated work. Without it, the lead checks by hand and says so. Your client may ask you to approve the command.
 
-[Prefine](../../prefine/docs/installation.md) is optional. Install it where both the lead and its workers can read it to have each new request refined before planning. Without it, Orchestration skips that step.
+[Prefine](../../prefine/docs/installation.md) is optional. Install it where both the lead and its workers can read it to have unclear requests and Full jobs refined before planning. Without it, Orchestration skips that step.
+
+## Allow the model tiers in T3 Code
+
+T3 Code lets a lead set the model and effort of a worker on its own provider only when the user asks for those settings. The skill cannot ask on your behalf. Without your request, a Codex lead may be unable to use the listed tiers or get required reviews, and jobs then end as unverified.
+
+To request them for every job, add an instruction like this to your personal or project instructions. Use the path of your installed copy.
+
+```text
+For delegated work, use the models and efforts in
+/absolute/path/to/skills/orchestration/references/models.md.
+I am asking for them by name. This does not authorize delegation or extra spending.
+```
+
+Remove any other model table from those instructions, because it would override the file.
 
 ## Check discovery
 
-Start a fresh session in the target project. In Claude Code, check `/skills` and try `/orchestration --mode plan Outline a local workshop.` In Codex, use the corresponding invocation above. Expect a plan without edits. In Codex, one intake worker may run first if Prefine is installed. Check delegation separately using the [evaluation procedure](evaluation.md).
+Start a fresh session in the target project. In Claude Code, check `/skills` and try `/orchestration --mode plan Outline a local workshop.` In Codex, use the corresponding invocation above. Expect a plan without edits. No intake worker should run, because the request is clear. Check delegation separately using the [evaluation procedure](evaluation.md).
 
 ## Update or remove
 

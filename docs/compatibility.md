@@ -22,6 +22,42 @@ Record each run here with date, client name and exact version, operating system,
 repository commit, installed scope, discovery result, smoke prompt, outcome, and
 any limitations. Keep account identifiers, tokens, and private traces out of Git.
 
+### Orchestration 0.10.0, 2026-12-31
+
+Linux, uncommitted working tree based on `57e21db`. On a Full software job, a planner
+on the `senior` tier now drafts the plan unless the lead already runs that tier's
+model at that effort or higher. The lead still checks and owns the plan, and writes it
+if no such planner is available. The software guide lists Full plans, extra planning,
+plan reviews and change reviews separately.
+
+An audit of the instructions led to further changes in this version.
+
+- **Rules.** An amended plan starts a new review gate. The number of steps no longer
+  makes a job Full. Jobs that change nothing have no level. Intake runs only for
+  unclear requests and Full jobs. The lead takes a new snapshot after each
+  integration. A check blocked by a missing prerequisite uses no attempt. Nobody
+  commits unless the user or project rules call for it.
+- **Reporting.** Results are verified, unverified or held for the user, and one list
+  in `SKILL.md` says what to report. The decision log is part of the plan.
+- **Structure.** Full jobs and independent review have their own guides. Account and
+  speed checks now cover workers in every domain. A size limit for each kind of job
+  replaces the limit on all files together.
+
+A Lite software job in T3 Code without a review now reads 33,304 bytes, down from
+37,416. A Full job reads 40,140, up from 37,416.
+
+This version also removes the note that T3 Code does not list `gpt-6.1-terra`. The
+user has since enabled that model, and T3 Code's capability listing now includes every
+model in [`models.md`](../agents/skills/orchestration/references/models.md) at its
+listed efforts. Tiers and fallbacks are unchanged. All repository checks passed.
+
+**Limits.** `full-plan-delegated`, `full-plan-no-planner` and the cases added or changed
+by the audit have no recorded results. The added cases are `level-reversible-steps`,
+`review-without-level`, `full-plan-stronger-lead`, `amended-plan-review`,
+`missing-prerequisite`, `sequential-integrations`, `integrated-without-commits` and
+`intake-clear-request`. Only the listing was checked. No model was launched, and no
+client session, installed copy or real job has used this version.
+
 ### Orchestration 0.9.1, 2026-12-31
 
 Linux, Python 3.14.4 and Git 2.53.0, uncommitted working tree based on `d0e2c74`.
@@ -109,7 +145,7 @@ real job has used this version. The [job log](../agents/skills/orchestration/doc
 holds one 0.7.2 baseline job.
 
 **Models.** T3 Code reported `gpt-6.1-terra` as the executed model for a trivial
-launch, although its capability listing omits that model. The listing includes the
+launch, although its capability listing omitted that model. The listing included the
 other models in [`models.md`](../agents/skills/orchestration/references/models.md)
 at their listed efforts. The expert tier was not launched.
 

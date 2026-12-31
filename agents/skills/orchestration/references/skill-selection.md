@@ -2,7 +2,7 @@
 
 Start with the user's requests, applicable project rules and the skills available in this session. Use project recommendations where they apply. A catalog entry or a mention in an example does not establish availability or require invocation.
 
-If a requested skill is missing, check for a moved or renamed copy and disclose the gap. Hold only work that requires unavailable guidance. Continue without optional material when the remaining checks suffice. Selection alone never authorizes installation.
+If a requested skill is missing, check for a moved or renamed copy and disclose the gap. Hold only work that requires unavailable guidance. Continue without optional material when the remaining checks suffice. Install nothing without permission.
 
 ## Choose the smallest useful set
 

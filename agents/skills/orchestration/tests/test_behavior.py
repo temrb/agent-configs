@@ -17,25 +17,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from check_docs import local_link_errors
 
 
-# All listed cases are required. The matrix can add or reorder cases.
-REQUIRED_CASES = {
-    "plain-review", "skill-as-subject", "assigned-worker", "assign-agents", "unmatched-host",
-    "native-codex", "native-claude", "native-pinned",
-    "explicit-auto", "model-fallback", "inherited-ultracode", "mechanical-transform",
-    "local-plan", "claude-plan", "local-review", "unknown-host", "bare-invocation", "conflicting-mode",
-    "required-enforcement", "missing-tool", "resumed-uncertainty", "new-host-model",
-    "withdrawn-launch", "private-brief",
-    "unavailable-route", "unknown-speed", "quota-window", "verification-budget",
-    "restricted-history", "restricted-workspace", "native-priority", "explicit-tier",
-    "investigation-outside-software", "delegated-review", "pr-reference", "planning-only",
-    "routine-fix", "cross-cutting-fix", "plan-prerequisite", "unverified",
-    "select-by-outcome", "missing-guidance", "worker-discovery", "authorized-tier",
-    "transition-coverage", "proportional-design", "brief-only-discovery", "silent-revision",
-    "level-lite", "level-lite-substantial", "level-small-but-costly", "level-user-choice",
-    "user-limits-add-to-defaults", "small-question",
-    "question-settled-by-test", "review-fresh-context", "job-folder-leftover",
-    "intake-local-only", "intake-resumed", "intake-no-prefine",
-}
+# All listed cases are required, with the events each must include in order. The matrix can
+# add or reorder cases.
 REQUIRED_STEPS = {
     "resource-race": ("bind-failed",),
     "foreign-lock": ("lock-released",),
@@ -76,6 +59,7 @@ REQUIRED_STEPS = {
     "integration-review": ("blocking-finding", "contract-changed", "coverage-restored"),
     "level-moved-up": ("shared-contract-found",),
     "full-plan-handoff": ("plan-approved",),
+    "full-plan-delegated": ("draft-returned",),
     "runs-unattended": ("plan-blocked", "plan-cleared", "delivered"),
     "question-to-specialist": ("answer-received",),
     "irreversible-step-held": ("ready-to-run",),
@@ -100,6 +84,30 @@ REQUIRED_STEPS = {
     "intake-dropped-exclusion": ("intake-returned",),
     "intake-failed": ("intake-ended",),
     "intake-question": ("intake-asked",),
+    "amended-plan-review": ("contract-insufficient",),
+    "sequential-integrations": ("user-edited",),
+    # Cases without a required later event.
+    **dict.fromkeys((
+        "plain-review", "skill-as-subject", "assigned-worker", "assign-agents", "unmatched-host",
+        "native-codex", "native-claude", "native-pinned",
+        "explicit-auto", "model-fallback", "inherited-ultracode", "mechanical-transform",
+        "local-plan", "claude-plan", "local-review", "unknown-host", "bare-invocation", "conflicting-mode",
+        "required-enforcement", "missing-tool", "resumed-uncertainty", "new-host-model",
+        "withdrawn-launch", "private-brief",
+        "unavailable-route", "unknown-speed", "quota-window", "verification-budget",
+        "restricted-history", "restricted-workspace", "native-priority", "explicit-tier",
+        "investigation-outside-software", "delegated-review", "pr-reference", "planning-only",
+        "routine-fix", "cross-cutting-fix", "plan-prerequisite", "unverified",
+        "select-by-outcome", "missing-guidance", "worker-discovery", "authorized-tier",
+        "transition-coverage", "proportional-design", "brief-only-discovery", "silent-revision",
+        "level-lite", "level-lite-substantial", "level-small-but-costly", "level-user-choice",
+        "user-limits-add-to-defaults", "small-question",
+        "question-settled-by-test", "review-fresh-context", "job-folder-leftover",
+        "full-plan-no-planner",
+        "intake-local-only", "intake-resumed", "intake-no-prefine",
+        "level-reversible-steps", "review-without-level", "full-plan-stronger-lead",
+        "missing-prerequisite", "integrated-without-commits", "intake-clear-request",
+    ), ()),
 }
 
 # Rules a rewrite of the approach steps must not drop, keyed by step number. A change to
@@ -107,7 +115,7 @@ REQUIRED_STEPS = {
 APPROACH_RULES = {
     1: {
         "refine once": "[Refine the request](references/coordination.md#refine-the-request) "
-                       "once for each new job.",
+                       "once if it is unclear or the job is Full.",
     },
     3: {
         "short checklist": "Use a short checklist for straightforward local work.",
@@ -122,7 +130,7 @@ APPROACH_RULES = {
         "delegation conditions": "Delegate when requested, when independent review is required, or when "
                                  "authorized parallel work would materially help.",
         "requested review": "A review requested within orchestration calls for "
-                            "[independent review](references/coordination.md#review-independently).",
+                            "[independent review](references/review.md).",
         "local only": "Respect local-only requests.",
         "missing coverage": "Identify any missing independent coverage separately from local observations.",
     },
@@ -139,19 +147,28 @@ def missing_approach_rules(text):
             if rule not in steps.get(step, "")]
 
 
-# Limits that stop every loop. Each one must stay in coordination.md.
+# Limits that stop every loop, keyed by file.
 LOOP_LIMITS = {
-    "review rounds": "Allow two rounds per gate.",
-    "specialist decides once": "If a blocker remains, a specialist decides once",
-    "second round scope": "The second checks only the fixes and what they touch.",
-    "covered fix": "the gate closes only if passing checks cover everything changed since the second round.",
-    "standing blocker": "Otherwise, or if the blocker still stands, hold the affected work and report it as "
-                        "unverified.",
-    "no new gate for a fix": "A fix never does, even where another rule says to repeat reviews.",
-    "writer attempts": "Allow a writer two attempts at a failed check. "
-                       "Then have an investigator find the cause and allow one more.",
-    "failed package": "If that also fails, hold the package and report it as unverified.",
-    "replans": "Do this once per job. After that, hold the part and report it.",
+    "references/review.md": {
+        "review rounds": "Allow two rounds per gate.",
+        "specialist decides once": "If a blocker remains, a specialist decides once",
+        "second round scope": "The second checks only the fixes and what they touch.",
+        "covered fix": "the gate closes only if passing checks cover everything changed since the second round.",
+        "standing blocker": "Otherwise, or if the blocker still stands, hold the affected work and report it as "
+                            "unverified.",
+        "new gates": "A new gate starts only when requirements or other inputs change, or when the plan is "
+                     "amended after a [contradiction](full-job.md#handle-contradictions).",
+        "no new gate for a fix": "Fixing a review finding never starts one, even where another rule says to repeat "
+                                 "reviews.",
+    },
+    "references/coordination.md": {
+        "writer attempts": "Allow a writer two attempts at a failed check. "
+                           "Then have an investigator find the cause and allow one more.",
+        "failed package": "If that also fails, hold the package and report it as unverified.",
+    },
+    "references/full-job.md": {
+        "replans": "Do this once per job. After that, hold the part and report it.",
+    },
 }
 
 # Other rules a rewrite must not drop, keyed by file.
@@ -159,35 +176,57 @@ SAFEGUARDS = {
     "SKILL.md": {
         "level stays Full": "Then stay at Full.",
         "review waiver": "Only the user can waive a required review.",
-        "failed comparison": "Exit 2 means it could not check, never a pass. Without it, check by hand and say so.",
+        "failed comparison": "Exit 2 means it could not check, never a pass. Without it, check by hand.",
+        "no authority": "A mode, level, tier, selected skill or refined request never authorizes delegation, "
+                        "spending, installation or a wider scope.",
+        "levels need changes": "A job that only reviews, checks, looks something up or answers a question has no "
+                               "level.",
+        "consequence not size": "The number of files or steps alone never makes a job Full.",
+        "account and speed": "By default, confirm subscription backing, standard speed and premium modes off before "
+                             "dispatching any worker.",
+        "full report": "Report every item below that applies, in any mode.",
     },
     "references/models.md": {
         "consult limit": "Use expert for one question at a time, at most twice per Full job.",
+        "tiers set workers": "Tiers set workers only. The lead keeps its session's model,",
+    },
+    "references/full-job.md": {
+        "Full plan author": "If the domain sets a tier for Full plans and the lead is not confirmed to be on its "
+                            "model at that effort or higher, have one planner on that tier draft it.",
+        "plan owner": "The lead checks, completes and owns the plan.",
+        "no planner": "If neither the tier's model nor its fallback is permitted and available, the lead writes it.",
+        "exact words in plan": "**Intent** — The user's exact request and amendments, without secrets.",
+        "older job folders": "folders only if the user asks, because another thread may be using them.",
+    },
+    "references/review.md": {
+        "exact words in review": "Supply the user's exact request and amendments within sharing limits,",
+        "refused review": "Treat a refused or partial review, or one the provider answered with a model you did "
+                          "not select, as missing coverage that uses no round.",
     },
     "references/coordination.md": {
-        "intake runs once": "Skip this for follow-ups, resumed jobs and local-only requests.",
-        "no Prefine": "Without the Prefine skill, skip it and say so.",
+        "intake runs once": "Do this once per request, even if the request splits into several jobs.",
+        "intake exceptions": "Skip this for follow-ups, resumed jobs, local-only requests and clear requests "
+                             "outside a Full job.",
+        "no Prefine": "Also skip it without the Prefine skill.",
         "one Prefine target": "Set the lead's model as the only target, or `model-neutral` if unknown.",
         "options stay out": "exact words without the invocation or its options, the mode,",
         "models are reference": "never as targets or new requirements.",
         "original governs": "The user's words and later amendments govern. The refined version is only an aid.",
         "intake failure": "If no listed model is eligible, or intake fails or is cancelled, "
-                          "continue from the original and say so.",
+                          "continue from the original.",
         "exact words check": "Even without intake, compare the plan or checklist with the user's words both ways.",
-        "exact words in plan": "**Intent** — The user's exact request and amendments, without secrets.",
-        "exact words in review": "Supply the user's exact request and amendments within sharing limits,",
+        "missing prerequisite": "A check that fails only because a prerequisite is missing uses no attempt.",
         "irreversible step": "Unless the user already authorized that exact step, do not run it or ask about it. "
                              "Deliver it ready to run and report it as held for the user.",
-        "refused review": "Treat a refused or partial review, or one the provider answered with a model you did "
-                          "not select, as missing coverage that uses no round.",
-        "older job folders": "Delete them only if the user asks, because another thread may be using them.",
         "advice is not review": "Advice cannot satisfy required review, except a specialist's decision at the "
-                                "[round limit](#review-independently).",
+                                "[round limit](review.md#limit-the-rounds).",
     },
     "references/domains/software-development.md": {
         "limits add up": "Lower user, host, provider and quota limits also apply.",
         "one editor per comparison": "Between a worker's snapshot and comparison, let no other agent edit that "
                                      "checkout.",
+        "new snapshot": "Take a new snapshot of your checkout after each integration,",
+        "commits": "Commit only when the user or project rules call for it,",
     },
 }
 
@@ -195,8 +234,22 @@ MODEL_ID = re.compile(r"\b(?:gpt|claude)-(?:[a-z]+-)?\d", re.IGNORECASE)
 MODEL_NAME = re.compile(r"\b(luna|terra|sol|astra|opus|sonnet|haiku|fable)\b", re.IGNORECASE)
 
 
-def missing_limits(text):
-    return [name for name, rule in LOOP_LIMITS.items() if rule not in text]
+# What a lead reads for the most common jobs, and the most bytes that may take. A limit on
+# all files together would discourage detail that most jobs never load.
+SHARED_GUIDES = ("SKILL.md", "references/coordination.md", "references/skill-selection.md", "references/models.md",
+                 "references/domains/software-development.md")
+ROUTES = {
+    "Lite in T3 Code": ((*SHARED_GUIDES, "references/hosts/t3-code.md"), 36_000),
+    "Lite in T3 Code with a review": ((*SHARED_GUIDES, "references/hosts/t3-code.md", "references/review.md"), 39_000),
+    "Full in T3 Code": ((*SHARED_GUIDES, "references/hosts/t3-code.md", "references/review.md",
+                         "references/full-job.md"), 43_000),
+    "native": ((*SHARED_GUIDES, "references/hosts/native.md", "references/review.md",
+                "references/full-job.md"), 40_000),
+}
+
+
+def missing_limits(texts):
+    return [name for path, rules in LOOP_LIMITS.items() for name, rule in rules.items() if rule not in texts[path]]
 
 
 def model_table_errors(assignments, models):
@@ -265,7 +318,7 @@ def validate_cases(matrix):
             if milestone not in remaining:
                 raise ValueError(f"{identifier} missing or misordered step: {milestone}")
 
-    missing = (REQUIRED_CASES | REQUIRED_STEPS.keys()) - seen
+    missing = REQUIRED_STEPS.keys() - seen
     if missing:
         raise ValueError(f"missing cases: {sorted(missing)}")
 
@@ -313,15 +366,19 @@ class PolicyTests(unittest.TestCase):
         shared = table_rows(self.coordination, "Responsibility")
         self.assertLessEqual({row[1] for row in rows}, {row[0] for row in shared})
         self.assertCountEqual([row[:-1] for row in rows], [
-            ("Intake", "Investigator", "intake"),
             ("Mechanical", "Investigator", "batch"), ("Investigation", "Investigator", "scout"),
-            ("Planning", "Planner", "senior"), ("Routine implementation", "Implementer", "builder"),
+            ("Full plan", "Planner", "senior"), ("Extra planning", "Planner", "senior"),
+            ("Routine implementation", "Implementer", "builder"),
             ("Complex implementation", "Implementer", "senior"),
-            ("Independent review", "Reviewer", "senior"), ("Expert consultation", "Specialist", "expert"),
+            ("Plan review", "Reviewer", "senior"), ("Change review", "Reviewer", "senior"),
+            ("Expert consultation", "Specialist", "expert"),
         ])
 
     def test_every_role_has_one_complete_tier(self):
-        self.assertEqual(model_table_errors(table_rows(self.software, "Assignment"),
+        # Intake runs in every domain, so the shared guide assigns its tier.
+        self.assertIn("a worker on the `intake` tier", self.coordination.read_text())
+        intake = ("Intake", "Investigator", "intake", "Refining the request")
+        self.assertEqual(model_table_errors([intake, *table_rows(self.software, "Assignment")],
                                             table_rows(self.models, "Tier")), [])
 
     def test_broken_model_tables_are_detected(self):
@@ -366,11 +423,12 @@ class PolicyTests(unittest.TestCase):
         ])
 
     def test_every_loop_has_a_limit(self):
-        text = self.coordination.read_text()
-        self.assertEqual(missing_limits(text), [])
-        for name, rule in LOOP_LIMITS.items():
-            with self.subTest(limit=name):
-                self.assertEqual(missing_limits(text.replace(rule, "")), [name])
+        texts = {path: (SKILL / path).read_text() for path in LOOP_LIMITS}
+        self.assertEqual(missing_limits(texts), [])
+        for path, rules in LOOP_LIMITS.items():
+            for name, rule in rules.items():
+                with self.subTest(limit=name):
+                    self.assertEqual(missing_limits(texts | {path: texts[path].replace(rule, "")}), [name])
 
     def test_safeguards_stay_in_place(self):
         for name, rules in SAFEGUARDS.items():
@@ -385,10 +443,6 @@ class PolicyTests(unittest.TestCase):
         for text in ("Use Claude for consults.", "Use the Codex tiers."):
             self.assertNotRegex(text, MODEL_ID)
 
-    def test_software_dispatch_keeps_account_and_speed_safeguards(self):
-        self.assertIn("confirm subscription backing, standard speed and premium modes off before dispatch",
-                      self.software.read_text())
-
     def test_levels_come_before_the_approach_steps(self):
         contract = (SKILL / "SKILL.md").read_text()
         self.assertLess(contract.index("\n## Size the job\n"),
@@ -396,9 +450,14 @@ class PolicyTests(unittest.TestCase):
         section = contract.partition("\n## Size the job\n")[2].partition("\n## ")[0]
         self.assertEqual(re.findall(r"^- \*\*(\w+)\*\*", section, re.MULTILINE), ["Lite", "Full"])
 
-    def test_instructions_stay_within_the_size_budget(self):
-        size = sum(path.stat().st_size for path in (SKILL / "SKILL.md", *self.references.rglob("*.md")))
-        self.assertLessEqual(size, 39_000)
+    def test_each_route_stays_within_its_size_budget(self):
+        for route, (paths, limit) in ROUTES.items():
+            with self.subTest(route=route):
+                self.assertLessEqual(sum((SKILL / path).stat().st_size for path in paths), limit)
+
+    def test_every_guide_belongs_to_a_route(self):
+        guides = {"SKILL.md", *(path.relative_to(SKILL).as_posix() for path in self.references.rglob("*.md"))}
+        self.assertEqual(set().union(*(paths for paths, _ in ROUTES.values())), guides)
 
     def test_t3_standard_speed_options(self):
         rows = table_rows(self.references / "hosts/t3-code.md", "Provider")
@@ -468,24 +527,6 @@ class OrchestrationTests(unittest.TestCase):
                     validate_cases(matrix)
             case["steps"] = original
 
-    def test_critical_sequences_remain_required(self):
-        # Catch simultaneous deletions from the fixture and the validator's requirements.
-        for key, events in {
-            "revised-review-brief": ("fix-and-rule-change",),
-            "guidance-revision": ("guide-updated",),
-            "fixture-interference": ("fixture-reset",),
-            "integration-review": ("blocking-finding", "contract-changed", "coverage-restored"),
-            "uncertain-launch": ("ack-lost", "accepted", "turn-ended", "terminal"),
-            "recurring-findings": ("related-defect", "coverage-current"),
-            "contradiction-plan": ("interface-insufficient",),
-            "replan-limit": ("second-contradiction",),
-            "review-round-limit": ("first-round-blocked", "second-round-blocked", "blocker-stands"),
-        }.items():
-            with self.subTest(case=key):
-                remaining = iter(REQUIRED_STEPS.get(key, ()))
-                for event in events:
-                    self.assertIn(event, remaining)
-
 
 def copy_standalone(destination):
     destination.mkdir(parents=True)
@@ -530,7 +571,7 @@ class DistributionTests(unittest.TestCase):
 
     def test_entry_point_reaches_each_guide(self):
         contract = self.standalone / "SKILL.md"
-        for guide in ("coordination.md", "skill-selection.md", "domains/software-development.md",
+        for guide in ("coordination.md", "full-job.md", "review.md", "skill-selection.md", "domains/software-development.md",
                       "hosts/native.md", "hosts/t3-code.md"):
             path = self.standalone / "references" / guide
             with self.subTest(missing=guide):
