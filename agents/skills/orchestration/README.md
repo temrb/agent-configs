@@ -17,6 +17,65 @@ $orchestration --mode delivery Fix the parser and verify the integrated change.
 
 All three forms accept the same optional `--mode`. Omit it or use `--mode auto` to infer where to stop. With no task after the invocation, the lead uses the previous task or attached plan. A plain review request or discussion of this skill alone leaves Orchestration inactive.
 
+## How it works
+
+```mermaid
+flowchart TB
+    accTitle: How Orchestration runs a job
+    accDescr: Set up leads to the lead, who runs the job as Full or Lite, delegates to workers and ends with a finish check that reports done or unverified.
+
+    subgraph setup["Set up"]
+        direction LR
+        invoke["Invoke"] --> mode["Mode<br/>auto, plan, review<br/>or delivery"] --> size["Size<br/>Lite or Full"] --> refine["Refine<br/>with Prefine"] --> skills["Select<br/>skills"]
+    end
+
+    subgraph full["Full"]
+        direction TB
+        plan["Plan"] --> planReview{{"Plan review"}} --> implement["Implement"] --> finalReview{{"Final review"}}
+    end
+
+    subgraph lite["Lite"]
+        direction TB
+        checklist["Checklist or<br/>short plan"] --> work["Do the work"] --> liteReview{{"Review,<br/>if substantial"}}
+    end
+
+    subgraph delegation["Delegate"]
+        direction TB
+        host["Host route<br/>T3 Code or native"] --> brief["Worker brief"] --> worker["Worker"]
+    end
+
+    setup --> lead(("<b>Orchestration</b><br/>run by the lead"))
+    lead --> full & lite
+    lead <-->|"brief out, report back"| delegation
+    full & lite --> finish["Finish check"]
+    finish --> done["Done"]
+    finish --> unverified["Unverified"]
+
+    classDef zone fill:transparent,stroke:#8b949e
+    classDef hub fill:#4338b8,stroke:#4338b8,color:#ffffff
+    classDef gate fill:#0f766e,stroke:#0f766e,color:#ffffff
+    class setup,full,lite,delegation zone
+    class lead hub
+    class planReview,finalReview,liteReview gate
+```
+
+Green steps are review gates. Plan and review modes stop early and make no edits. A Lite job moves up to Full if a Full condition appears.
+
+| Loop | Limit | If it is still blocked |
+| --- | --- | --- |
+| [Review gate](references/coordination.md#review-independently) | Two rounds | A specialist decides once |
+| [Failed check](references/coordination.md#track-work) | Three attempts, the last after an investigator finds the cause | The package is held |
+| [Contradicted plan](references/coordination.md#handle-contradictions) | One replan per job | The affected part is held |
+
+Held work is reported as **unverified**.
+
+The rules behind each part:
+
+- **Set up:** [scope and modes](SKILL.md#establish-scope), [sizing](SKILL.md#size-the-job), [Prefine intake](references/coordination.md#refine-the-request) and [skill selection](references/skill-selection.md)
+- **Delegate:** [worker briefs](references/coordination.md#assign-work), [T3 Code](references/hosts/t3-code.md) and [native workers](references/hosts/native.md)
+- **Full:** [planning and implementation](references/coordination.md#run-a-full-job)
+- **Finish check:** [done or unverified](SKILL.md#finish)
+
 ## What to expect
 
 - If the separate Prefine skill is available, each new job starts with one [intake worker](references/coordination.md#refine-the-request) that applies it to your request. Prefine writes for the lead's model and sees the worker models as reference. The lead plans with both versions, but your exact words and later amendments always win. Follow-ups, resumed jobs and local-only requests skip intake. If Prefine is missing or intake fails, the lead says so and continues from your original.
