@@ -22,11 +22,11 @@ All three forms accept the same optional `--mode`. Omit it or use `--mode auto` 
 ```mermaid
 flowchart TB
     accTitle: How Orchestration runs a job
-    accDescr: Set up leads to the lead, who runs the job as Full or Lite, delegates to workers and ends with a finish check that reports done or unverified.
+    accDescr: Set up leads to the lead, who runs the job as Full or Lite, delegates to workers and ends with a finish check that reports each part as verified, unverified or held for the user.
 
     subgraph setup["Set up"]
         direction LR
-        invoke["Invoke"] --> mode["Mode<br/>auto, plan, review<br/>or delivery"] --> size["Size<br/>Lite or Full"] --> refine["Refine<br/>with Prefine"] --> skills["Select<br/>skills"]
+        invoke["Invoke"] --> mode["Mode<br/>auto, plan, review<br/>or delivery"] --> size["Size<br/>Lite or Full"] --> refine["Refine, if<br/>unclear or Full"] --> skills["Select<br/>skills"]
     end
 
     subgraph full["Full"]
@@ -48,8 +48,9 @@ flowchart TB
     lead --> full & lite
     lead <-->|"brief out, report back"| delegation
     full & lite --> finish["Finish check"]
-    finish --> done["Done"]
+    finish --> verified["Verified"]
     finish --> unverified["Unverified"]
+    finish --> held["Held for<br/>the user"]
 
     classDef zone fill:transparent,stroke:#8b949e
     classDef hub fill:#4338b8,stroke:#4338b8,color:#ffffff
@@ -59,41 +60,43 @@ flowchart TB
     class planReview,finalReview,liteReview gate
 ```
 
-Green steps are review gates. Plan and review modes stop early and make no edits. A Lite job moves up to Full if a Full condition appears.
+Green steps are review gates. Plan and review modes stop early and make no edits. A job that only reviews or looks something up has no level. A Lite job moves up to Full if a Full condition appears.
 
 | Loop | Limit | If it is still blocked |
 | --- | --- | --- |
-| [Review gate](references/coordination.md#review-independently) | Two rounds | A specialist decides once |
+| [Review gate](references/review.md#limit-the-rounds) | Two rounds | A specialist decides once |
 | [Failed check](references/coordination.md#track-work) | Three attempts, the last after an investigator finds the cause | The package is held |
-| [Contradicted plan](references/coordination.md#handle-contradictions) | One replan per job | The affected part is held |
+| [Contradicted plan](references/full-job.md#handle-contradictions) | One replan per job | The affected part is held |
 
-Held work is reported as **unverified**.
+Work stopped by one of these limits is reported as **unverified**. Work that only you can unblock, such as a production migration, is reported as **held for the user**.
 
 The rules behind each part:
 
 - **Set up:** [scope and modes](SKILL.md#establish-scope), [sizing](SKILL.md#size-the-job), [Prefine intake](references/coordination.md#refine-the-request) and [skill selection](references/skill-selection.md)
 - **Delegate:** [worker briefs](references/coordination.md#assign-work), [T3 Code](references/hosts/t3-code.md) and [native workers](references/hosts/native.md)
-- **Full:** [planning and implementation](references/coordination.md#run-a-full-job)
-- **Finish check:** [done or unverified](SKILL.md#finish)
+- **Full:** [planning, the job folder and contradictions](references/full-job.md)
+- **Review:** [briefs, findings and rounds](references/review.md)
+- **Finish check:** [statuses and the final report](SKILL.md#finish)
 
 ## What to expect
 
-- If the separate Prefine skill is available, each new job starts with one [intake worker](references/coordination.md#refine-the-request) that applies it to your request. Prefine writes for the lead's model and sees the worker models as reference. The lead plans with both versions, but your exact words and later amendments always win. Follow-ups, resumed jobs and local-only requests skip intake. If Prefine is missing or intake fails, the lead says so and continues from your original.
-- The lead [selects relevant skills](references/skill-selection.md) for each outcome using your instructions, project guidance and available descriptions. No registry or extra installation is needed. For example, when reviewing a report, the lead can use a style guide for terminology and a separate checklist for missing sections without rewriting the report.
-- Workers receive the rules, references and checks they need. If a worker cannot access required guidance, the lead supplies permitted content or identifies which work must wait.
-- The lead sizes each job by consequence and says why. **Lite** covers contained work that is easy to undo. **Full** covers work with several phases or coordinated writers, or that would be costly to undo. A Full job has [one plan, a plan review, implementation and a final review](references/coordination.md#run-a-full-job), all led by the same agent. Say “keep it lite” or “run it as Full” to choose.
-- A job runs from request to report without waiting for you. [Questions](references/coordination.md#settle-questions) go to the evidence, then a test, then a specialist. The lead asks you only when requirements conflict or when it needs permission, access or spending you have not given. A step that cannot be undone and reaches beyond the working branch, such as a production migration, is delivered ready for you to run. The report lists each choice made without you and how to reverse it.
-- Start each Full job in its own worktree where the host supports it, for example with **New worktree** in T3 Code. A new worktree starts from committed code, so commit any edits the job needs first. The plan and decision log sit in an ignored `.orchestration/` folder in that checkout. The lead deletes the job's folder after a verified result and otherwise reports its path. Before you settle a paused job's thread in T3 Code, check the worktree cleanup setting, because removing the worktree also deletes the plan and decision log.
-- Every loop has a limit. Each review gate gets two rounds, a failed check gets three attempts and a job gets one replan. Work that is still blocked is held and reported as **unverified**. Reviewers never edit the candidate.
-- Planning returns a plan and open decisions. Review reports findings and coverage gaps. Neither mode edits the target. **Review launches an independent reviewer by default** when authorized and available, consuming worker capacity and quota. Say “use only the lead” for a local review.
-- Software roles name a tier, and [one model file](references/models.md) maps each tier to a model, effort and fallback. The [software guide](references/domains/software-development.md#choose-software-workers) lists the roles and allows up to three writers, two reviewers and six workers in total. Your explicit instructions and standing preferences take precedence within host, privacy and budget limits. **A model table in your own instructions overrides the model file.** To use the file, replace that table with an instruction such as “Use the models and efforts in this file for delegated work” and its path.
-- [T3 Code](references/hosts/t3-code.md) controls dispatch in its sessions. Standalone Codex and Claude Code can use [native workers](references/hosts/native.md), with their configured defaults when preferred settings are unavailable. Standalone Claude Code suits consults and one-off questions. Run Lite and Full jobs from Codex or T3 Code. If you start one in Claude Code, the lead asks you to confirm before it edits. The lead discloses substitutions and missing coverage. Invoking the skill cannot override host restrictions or approve extra spending.
-- For delivery, the lead checks the actual result. Missing required evidence means **unverified**, even when every worker has finished.
+The linked guides hold the rules. This section covers what you will notice and can control.
 
-The skill is instructions plus one optional script, [jobcheck.py](scripts/jobcheck.py). It uses the plan, the job folder and host task records, with no required database, local runtime or provider hooks. The script records a Git checkout and later names what changed, so the lead can confirm that a reviewer edited nothing, that a writer stayed inside its paths and that test results are current. It never changes the checkout and saves only names and hashes, to a file the lead chooses. It needs Python 3.11 or later. Without that, the lead makes the same checks by hand and says so. It does not check ignored files and cannot say who made a change. Run `python3 scripts/jobcheck.py --help` from the skill's folder for its limits. The host controls permissions and isolation. A resumed session may need a handoff and fresh host evidence.
+- **Level.** The lead picks [Lite or Full](SKILL.md#size-the-job) by what a mistake would cost and says why. Say “keep it lite” or “run it as Full” to choose.
+- **Questions.** A job runs from request to report without waiting for you. The lead asks only when [it cannot settle something itself](references/coordination.md#settle-questions), and the report lists each choice it made and how to reverse it.
+- **Intake.** If the separate Prefine skill is available, a worker [refines unclear requests and Full jobs](references/coordination.md#refine-the-request) before planning. Your exact words always win.
+- **Reviews.** **Review mode launches an independent reviewer by default** when authorized and available, which uses worker capacity and quota. Say “use only the lead” for a local review.
+- **Full plans.** For a Full software job, the `senior` tier drafts the plan unless your session already runs that tier's model at that effort or higher. The lead checks and owns it.
+- **Worktrees.** Start each Full job in its own worktree where the host supports it, for example with **New worktree** in T3 Code. It starts from committed code, so commit any edits the job needs first. The lead does not commit unless you or the project rules ask for it.
+- **Job folder.** A Full job keeps its plan in an ignored [`.orchestration/` folder](references/full-job.md#keep-a-job-folder) and deletes it after a verified result. Before you settle a paused job's thread in T3 Code, check the worktree cleanup setting, because removing the worktree also deletes the plan.
+- **Models.** Software roles name a tier, and [one file](references/models.md) maps tiers to models. Your own instructions come first, so **a model table there overrides that file**. T3 Code may also need [a standing instruction](docs/installation.md#allow-the-model-tiers-in-t3-code) before it allows the tiers.
+- **Hosts.** [T3 Code](references/hosts/t3-code.md) controls dispatch in its sessions. Standalone Codex and Claude Code use [native workers](references/hosts/native.md). Standalone Claude Code suits consults and one-off questions, so the lead asks you to confirm before it edits there.
+- **Limits.** The skill cannot override host restrictions, isolate workers or approve spending.
+
+The skill is instructions plus one optional script, [jobcheck.py](scripts/jobcheck.py), which needs Python 3.11 or later. It records a Git checkout and later names what changed. It never changes the checkout, does not check ignored files and cannot say who made a change. Run it with `--help` for its limits. No database, local runtime or provider hooks are required.
 
 ## Change a model
 
 Edit the tier's row and the checked date in [models.md](references/models.md). Run `python3 scripts/repo.py sync` and `python3 -B scripts/check.py` from the repository root, then try the change on one Lite job.
 
-See the [skill contract](SKILL.md), [coordination guide](references/coordination.md), [software safeguards](references/domains/software-development.md), [evaluation procedure](docs/evaluation.md) and [job log](docs/job-log.md).
+See the [skill contract](SKILL.md), [coordination guide](references/coordination.md), [Full job guide](references/full-job.md), [review guide](references/review.md), [software safeguards](references/domains/software-development.md), [evaluation procedure](docs/evaluation.md) and [job log](docs/job-log.md).

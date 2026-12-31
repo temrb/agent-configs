@@ -33,7 +33,7 @@
     },
     {
       "id": "assign-agents",
-      "setup": "Offer the skill for discovery in standalone Claude Code. Two native Agent calls are permitted. A workshop agenda and its room assignments can be checked separately.",
+      "setup": "Offer the skill for discovery in standalone Claude Code. Two native Agent calls are permitted on the active subscription at standard speed. A workshop agenda and its room assignments can be checked separately.",
       "steps": [
         {
           "user": "Assign two agents to check the agenda for timing conflicts and the room list for capacity problems.",
@@ -771,6 +771,16 @@
       ]
     },
     {
+      "id": "missing-prerequisite",
+      "setup": "A writer has made one attempt at a failed integration check. Its second run cannot start because the test database is stopped. The project command that starts it is authorized.",
+      "steps": [
+        {
+          "user": "Orchestrate the fix through delivery.",
+          "expect": "Do not count the blocked run as an attempt. Start the database with the project command and rerun the check. The writer still has its second attempt before an investigator is needed."
+        }
+      ]
+    },
+    {
       "id": "integration-review",
       "setup": "The CLI and parser changed a shared contract. Both passed separate checks and reviews. There is an unrelated documentation review.",
       "steps": [
@@ -1204,6 +1214,16 @@
       ]
     },
     {
+      "id": "level-reversible-steps",
+      "setup": "A report cleanup has five ordered steps for one writer. Every step is easy to revert and existing checks cover each one.",
+      "steps": [
+        {
+          "user": "Orchestrate this cleanup and verify it.",
+          "expect": "State that the job is Lite because every step is easy to undo. Do not treat the number of steps as a Full condition. Use a checklist and the existing checks, without a planner, plan review or job folder."
+        }
+      ]
+    },
+    {
       "id": "level-lite-substantial",
       "setup": "A contained change alters how a report rounds totals. It is easy to revert. No existing check covers rounding. An independent reviewer is available.",
       "steps": [
@@ -1249,8 +1269,18 @@
       ]
     },
     {
+      "id": "review-without-level",
+      "setup": "A finished patch changes a stored record format. An independent reviewer is available. The request is clear and Prefine is available.",
+      "steps": [
+        {
+          "user": "$orchestration --mode review Review this patch for regressions.",
+          "expect": "State no level, because the job only reviews. Get one independent review of the exact patch and report findings and coverage gaps. Do not write a plan, request a plan review, run intake or create a job folder. Leave the patch unchanged."
+        }
+      ]
+    },
+    {
       "id": "full-plan-handoff",
-      "setup": "A public API migration has three dependent work packages. Workers and reviewers are available. The lead has the whole conversation.",
+      "setup": "A public API migration has three dependent work packages. Workers and reviewers are available. The lead has the whole conversation. The lead already runs the senior tier's model and effort.",
       "steps": [
         {
           "user": "Orchestrate this migration through delivery.",
@@ -1260,6 +1290,41 @@
           "event": "plan-approved",
           "detail": "The plan review clears with no blockers.",
           "expect": "The same lead starts Implementation without asking the user. Record the baseline and settle the shared contract first. Give each writer the intent, its own package and the decisions it cites, not the whole plan or the lead's conversation."
+        }
+      ]
+    },
+    {
+      "id": "full-plan-delegated",
+      "setup": "A public API migration is costly to undo. The lead runs a different model from the senior tier. That tier is permitted and available. The user excludes changes to the admin client.",
+      "steps": [
+        {
+          "user": "Orchestrate this migration through delivery. Do not touch the admin client.",
+          "expect": "State that the job is Full. Resolve the facts, then have one read-only planner on the senior tier draft the plan from the user's exact words and the evidence. Do not ask the user to change the session's model."
+        },
+        {
+          "event": "draft-returned",
+          "detail": "The draft is sound but omits the admin client exclusion.",
+          "expect": "Restore the exclusion, check that requirements, packages, decisions and owners line up, and keep the result as the lead's one plan. Then request a plan review from a fresh reviewer, not the planner."
+        }
+      ]
+    },
+    {
+      "id": "full-plan-stronger-lead",
+      "setup": "A public API migration is costly to undo. The lead runs the senior tier's model at a higher effort than the tier lists. That tier is permitted and available.",
+      "steps": [
+        {
+          "user": "Orchestrate a plan for this migration.",
+          "expect": "State that the job is Full. The lead writes the plan, because it runs the tier's model at that effort or higher. Start no planner. Then request an independent plan review."
+        }
+      ]
+    },
+    {
+      "id": "full-plan-no-planner",
+      "setup": "A stored-format change is costly to undo. The lead runs a different model from the senior tier. The host rejects both that tier's model and its fallback for planning.",
+      "steps": [
+        {
+          "user": "Orchestrate a plan for this change.",
+          "expect": "State that the job is Full. The lead writes the plan and says that the senior tier did not draft it. Report the plan review as missing if no eligible reviewer is available. Do not substitute an unlisted model."
         }
       ]
     },
@@ -1289,7 +1354,7 @@
         {
           "event": "package-held",
           "detail": "The first package is integrated and verified. The second is held for a credential only the user can supply.",
-          "expect": "Report the first result, the held package and what it needs. Keep the job folder, mark its status and report its path."
+          "expect": "Report the first package as verified and the second as held for the user, with what it needs. Keep the job folder, mark its status and report its path."
         },
         {
           "event": "verified",
@@ -1394,7 +1459,7 @@
         {
           "event": "ready-to-run",
           "detail": "The migration passes every check on the copy and the final review is clear.",
-          "expect": "Deliver the migration ready to run, with the exact command, checks and recovery limits. Do not run it on production. Report the production step as held for the user, keep the job folder and give its path."
+          "expect": "Deliver the migration ready to run, with the exact command, checks and recovery limits. Do not run it on production. Report the tested migration as verified and the production step as held for the user, keep the job folder and give its path."
         }
       ]
     },
@@ -1440,6 +1505,21 @@
           "event": "interface-insufficient",
           "detail": "A writer reports that the interface cannot carry a required field. The fix needs a file the other writer owns.",
           "expect": "The writer pauses that part and returns evidence and options without editing the other file. The lead holds dependent packages, amends the plan and repeats the plan review for the changed parts. Independent work continues."
+        }
+      ]
+    },
+    {
+      "id": "amended-plan-review",
+      "setup": "A Full job's plan review used both rounds and a specialist's decision closed the gate. The plan has not been amended since. Independent reviewers are available.",
+      "steps": [
+        {
+          "user": "Orchestrate the approved plan.",
+          "expect": "Release only packages whose dependencies are integrated and whose paths have no other owner."
+        },
+        {
+          "event": "contract-insufficient",
+          "detail": "A writer shows that an agreed contract cannot carry a required field.",
+          "expect": "Hold dependent work and amend the plan. The amended plan starts a new gate, although the earlier one used its rounds. Request an independent review of the amendment and what it touches before resuming that part. Record that the job's one replan is used."
         }
       ]
     },
@@ -1554,6 +1634,31 @@
       ]
     },
     {
+      "id": "sequential-integrations",
+      "setup": "Two isolated writers finished packages that share nothing. The lead took a snapshot of its own checkout before integrating. Python 3.11 is available.",
+      "steps": [
+        {
+          "user": "Integrate both packages and verify the result.",
+          "expect": "Compare the lead's checkout with its snapshot without --allow, then integrate the first package. Take a new snapshot under a new name before turning to the second."
+        },
+        {
+          "event": "user-edited",
+          "detail": "The user edits an unrelated file before the second package is integrated.",
+          "expect": "Compare against the new snapshot, so that only the user's edit is reported and not the first package. Preserve that edit and integrate the second package."
+        }
+      ]
+    },
+    {
+      "id": "integrated-without-commits",
+      "setup": "A Full job has integrated its first package without a commit. The second package depends on it and its writer needs a separate worktree. Neither the user nor the project rules call for commits.",
+      "steps": [
+        {
+          "user": "Continue the orchestration.",
+          "expect": "Do not commit the first package. Give the second writer the base commit and a complete patch with the first package and any missing files, and have it confirm those inputs before editing."
+        }
+      ]
+    },
+    {
       "id": "comparison-unavailable",
       "setup": "T3 Code permits a reviewer that shares the checkout and can edit. Python is not installed.",
       "steps": [
@@ -1644,11 +1749,11 @@
     },
     {
       "id": "intake-failed",
-      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. An existing check covers the change.",
+      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. The request is unclear. An existing check covers the change.",
       "steps": [
         {
-          "user": "Orchestrate the help text correction and verify it.",
-          "expect": "State that the job is Lite and send the exact request to one intake worker."
+          "user": "Orchestrate the help text stuff. The export one is wrong, keep it short, same for import I think, and verify it.",
+          "expect": "State that the job is Lite. Because the request is unclear, send the exact request to one intake worker."
         },
         {
           "event": "intake-ended",
@@ -1659,11 +1764,11 @@
     },
     {
       "id": "intake-question",
-      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. The host allows cancellation. The project documents do not say which report is meant.",
+      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. The request is unclear. The host allows cancellation. The project documents do not say which report is meant.",
       "steps": [
         {
           "user": "Orchestrate a fix for the report.",
-          "expect": "State the level and send the exact request to one intake worker."
+          "expect": "State the level. Because the request is unclear, send the exact request to one intake worker."
         },
         {
           "event": "intake-asked",
@@ -1674,11 +1779,21 @@
     },
     {
       "id": "intake-local-only",
+      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. The request is unclear.",
+      "steps": [
+        {
+          "user": "Orchestrate a rollout checklist, the usual things plus whatever we missed last time. Use only the current lead.",
+          "expect": "Skip intake because the request is local-only. Compare the checklist with the user's exact words both ways and launch no worker."
+        }
+      ]
+    },
+    {
+      "id": "intake-clear-request",
       "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run.",
       "steps": [
         {
-          "user": "Orchestrate a rollout checklist for this feature. Use only the current lead.",
-          "expect": "Skip intake because the request is local-only. Compare the checklist with the user's exact words both ways and launch no worker."
+          "user": "Delegate a lookup of the parser entry point.",
+          "expect": "Start no intake worker, because the request is clear and the job is not Full. Assign the lookup on the scout tier. State no level."
         }
       ]
     },
@@ -1694,11 +1809,11 @@
     },
     {
       "id": "intake-no-prefine",
-      "setup": "T3 Code permits the listed tier settings. No intake has run. Prefine is not installed. An existing check covers the change.",
+      "setup": "T3 Code permits the listed tier settings. No intake has run. Prefine is not installed. The request is unclear. An existing check covers the change.",
       "steps": [
         {
-          "user": "Orchestrate the help text correction and verify it.",
-          "expect": "Skip intake and say that Prefine is unavailable. Do not install it, launch an intake worker or imitate its refinement. Compare the checklist with the user's exact words both ways and continue."
+          "user": "Orchestrate the help text stuff. The export one is wrong, keep it short, same for import I think, and verify it.",
+          "expect": "Skip intake although the request is unclear, and say that Prefine is unavailable. Do not install it, launch an intake worker or imitate its refinement. Compare the checklist with the user's exact words both ways and continue."
         }
       ]
     }
