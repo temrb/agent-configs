@@ -13,10 +13,12 @@
       "type": "object",
       "properties": {
         "node": {
-          "const": "24.19.0"
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
         },
         "bun": {
-          "const": "1.4.2"
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
         }
       },
       "required": ["node", "bun"],

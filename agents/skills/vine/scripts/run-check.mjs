@@ -12,6 +12,7 @@ import {
   executable,
   sha,
   atomic,
+  requireVersion,
   safe,
   VERSION,
   main,
@@ -41,7 +42,8 @@ export async function run(a, onStart) {
     throw Error("Selection argument prohibited by project policy");
   const exe = executable("bun");
   const bun = execFileSync(exe, ["--version"], { encoding: "utf8" }).trim();
-  if (bun !== p.runtime.bun) throw Error(`Requires Bun ${p.runtime.bun}; found ${bun}`);
+  requireVersion("node", process.versions.node, p.runtime.node);
+  requireVersion("bun", bun, p.runtime.bun);
   // Git-ignored evidence avoids accidentally staging logs and native reports.
   if (!ignored(root, p.evidenceDir))
     console.warn("VINE: ignore " + p.evidenceDir + "/ in Git before sharing evidence");

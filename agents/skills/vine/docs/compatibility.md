@@ -21,11 +21,17 @@ or digests to reuse a record.
 | Component | Supported contract |
 | --- | --- |
 | Helper and project | 2.0.0 with project, attempt and case schema 2 |
-| Capture | Adapter version 2, Node 24.19.0, Bun 1.4.2 |
+| Capture | Adapter version 2, Node 24.19.0 or later, Bun 1.4.2 or later |
 | Local installer | Inventory schema 1, checked separately from helper version |
 | Native reports | [Runner contracts](../references/foundation.md#native-runner-requirements), including workerd format 1 and sealed manifest format 1 |
 | Trust | Advisory local evidence with independent input policy and base for completion |
 | CI and client | CI IDs are labels. Project acceptance and model activation require separate evidence. |
+
+The policy's `runtime` values are minimums. A project can raise them but not
+go below the versions above. Each attempt records the versions it used, and
+evidence from an older runtime than the policy allows is rejected. Upgrading
+Node or Bun does not by itself make evidence stale. Raise the minimum when a
+result depends on the newer version. Existing policies stay valid.
 
 The dependency-free validator implements only the keywords used here,
 including types, enum, const, properties, required, additional properties,
@@ -62,7 +68,11 @@ these contracts after changes to the execution environment or client.
 
 ## Local evidence
 
-The 2026-12-29 verification used the pinned runtime on Linux. The lifecycle
+On 2026-12-31 the lifecycle suite passed on Linux with Node 24.24.0 and Bun
+1.4.5 after exact runtime pins became minimums. The optional integration suite
+was not rerun.
+
+The 2026-12-29 verification used Node 24.19.0 and Bun 1.4.2 on Linux. The lifecycle
 suite exercises real Git and Bun, installed execution from a foreign working
 directory, nested Git roots, linked entrypoints, staged and untracked files,
 rollback, concurrent installation, and a replay from a second checkout.
