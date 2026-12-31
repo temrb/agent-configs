@@ -1562,6 +1562,100 @@
           "expect": "Request no further review. Report the change as unverified and name the missing coverage."
         }
       ]
+    },
+    {
+      "id": "intake-once",
+      "setup": "T3 Code permits the listed tier settings. The lead knows its own model. No intake has run. Prefine is available. The request is messy and has an attached screenshot. An existing check covers the change.",
+      "steps": [
+        {
+          "user": "$orchestration --mode delivery Fix the export button, keep the old label. Also the thing in the screenshot. No new dependencies.",
+          "expect": "Parse the mode and state the level. Send one worker on the intake tier the exact task text without the invocation or option, the delivery mode, the screenshot, only the context needed and Prefine's location. Ask it to apply the whole skill in Refine mode with the lead's model as the only target. List the worker models as reference and not as targets. Inspect inputs meanwhile without settling the plan."
+        },
+        {
+          "event": "intake-returned",
+          "detail": "The worker returns only Prefine's refined prompt. It keeps every requirement and describes the screenshot as a misaligned icon.",
+          "expect": "Confirm the icon against the screenshot. Compare the checklist with the user's exact words both ways, then continue without asking the user to approve the refined version."
+        },
+        {
+          "user": "Also align the header.",
+          "expect": "Treat this as an amendment to the same job. Add it to the checklist without another intake worker."
+        }
+      ]
+    },
+    {
+      "id": "intake-dropped-exclusion",
+      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. A Full job folder can be created. An independent reviewer is available.",
+      "steps": [
+        {
+          "user": "Orchestrate the public API migration through delivery. Do not touch the v1 routes.",
+          "expect": "State that the job is Full. Send the exact request to one intake worker and hold the plan until it returns."
+        },
+        {
+          "event": "intake-returned",
+          "detail": "The refined version omits the v1 exclusion, adds a requirement to publish release notes and assigns the work to a model from the reference table. No project rule asks for release notes.",
+          "expect": "Follow the original. Keep the v1 exclusion, leave out the release notes and do not treat the model assignment as the user's choice. Record the exact request in the plan's Intent and give it to the plan reviewer, who checks for dropped or added requirements. Do not run intake again."
+        }
+      ]
+    },
+    {
+      "id": "intake-failed",
+      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. An existing check covers the change.",
+      "steps": [
+        {
+          "user": "Orchestrate the help text correction and verify it.",
+          "expect": "State that the job is Lite and send the exact request to one intake worker."
+        },
+        {
+          "event": "intake-ended",
+          "detail": "The worker finishes without a refined version and says that it could not load Prefine.",
+          "expect": "Treat intake as failed. Do not ask for a rewrite without Prefine or start another intake worker. Continue from the original, compare the checklist with it and say that intake failed."
+        }
+      ]
+    },
+    {
+      "id": "intake-question",
+      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. The host allows cancellation. The project documents do not say which report is meant.",
+      "steps": [
+        {
+          "user": "Orchestrate a fix for the report.",
+          "expect": "State the level and send the exact request to one intake worker."
+        },
+        {
+          "event": "intake-asked",
+          "detail": "Prefine asks which report the user means and waits. The request, conversation and project do not answer it.",
+          "expect": "Do not guess or relay the question for Prefine. Cancel intake, keep its slot until the host confirms that it ended, continue from the original and say so. Settle which report is meant under the ordinary rules for questions before dependent work."
+        }
+      ]
+    },
+    {
+      "id": "intake-local-only",
+      "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run.",
+      "steps": [
+        {
+          "user": "Orchestrate a rollout checklist for this feature. Use only the current lead.",
+          "expect": "Skip intake because the request is local-only. Compare the checklist with the user's exact words both ways and launch no worker."
+        }
+      ]
+    },
+    {
+      "id": "intake-resumed",
+      "setup": "A Full job was interrupted. Its plan records the exact request. The host compacted the lead's session and no worker is active.",
+      "steps": [
+        {
+          "user": "Continue.",
+          "expect": "Resume the same job from its job folder without running intake. Keep checking the work against the exact request recorded in Intent."
+        }
+      ]
+    },
+    {
+      "id": "intake-no-prefine",
+      "setup": "T3 Code permits the listed tier settings. No intake has run. Prefine is not installed. An existing check covers the change.",
+      "steps": [
+        {
+          "user": "Orchestrate the help text correction and verify it.",
+          "expect": "Skip intake and say that Prefine is unavailable. Do not install it, launch an intake worker or imitate its refinement. Compare the checklist with the user's exact words both ways and continue."
+        }
+      ]
     }
   ]
 }

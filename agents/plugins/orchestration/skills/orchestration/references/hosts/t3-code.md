@@ -4,7 +4,7 @@ T3 injects its own rules for choosing between native children and `delegate_task
 
 ## Check the route
 
-- T3 reserves explicit settings on a same-provider delegate for user-requested ones. The task or a standing user instruction can request them. This skill cannot. With no eligible route, report the gap.
+- T3 reserves explicit settings on a same-provider delegate for user-requested ones. The task or a standing user instruction can request them. This skill cannot.
 - For a native child, check inherited history, workspace access and effective settings. Use a fresh brief-only context when needed and supported.
 - A T3 delegate receives the brief without parent history and normally shares the checkout. Local `isolation: "worktree"` starts at the parent commit and excludes uncommitted inputs. Supply the exact working inputs separately. A worktree alone cannot guarantee confidentiality.
 - T3 delegates have no read-only mode. Narrower runtime modes pause for the user's approval. For a review, state the no-edit limit in the brief and [check the candidate afterwards](../coordination.md#review-independently).

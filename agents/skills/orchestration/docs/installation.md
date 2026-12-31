@@ -27,9 +27,11 @@ test -d "$project" &&
 
 The copy stops if the destination already exists. Keep the relative paths intact. No hooks, database or provider configuration changes are required.
 
+[Prefine](../../prefine/docs/installation.md) is optional. Install it where both the lead and its workers can read it to have each new request refined before planning. Without it, Orchestration skips that step.
+
 ## Check discovery
 
-Start a fresh session in the target project. In Claude Code, check `/skills` and try `/orchestration --mode plan Outline a local workshop.` In Codex, use the corresponding invocation above. Expect a plan without edits or worker launches. Check delegation separately using the [evaluation procedure](evaluation.md).
+Start a fresh session in the target project. In Claude Code, check `/skills` and try `/orchestration --mode plan Outline a local workshop.` In Codex, use the corresponding invocation above. Expect a plan without edits. In Codex, one intake worker may run first if Prefine is installed. Check delegation separately using the [evaluation procedure](evaluation.md).
 
 ## Update or remove
 

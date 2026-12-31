@@ -19,6 +19,7 @@ All three forms accept the same optional `--mode`. Omit it or use `--mode auto` 
 
 ## What to expect
 
+- If the separate Prefine skill is available, each new job starts with one [intake worker](references/coordination.md#refine-the-request) that applies it to your request. Prefine writes for the lead's model and sees the worker models as reference. The lead plans with both versions, but your exact words and later amendments always win. Follow-ups, resumed jobs and local-only requests skip intake. If Prefine is missing or intake fails, the lead says so and continues from your original.
 - The lead [selects relevant skills](references/skill-selection.md) for each outcome using your instructions, project guidance and available descriptions. No registry or extra installation is needed. For example, when reviewing a report, the lead can use a style guide for terminology and a separate checklist for missing sections without rewriting the report.
 - Workers receive the rules, references and checks they need. If a worker cannot access required guidance, the lead supplies permitted content or identifies which work must wait.
 - The lead sizes each job by consequence and says why. **Lite** covers contained work that is easy to undo. **Full** covers work with several phases or coordinated writers, or that would be costly to undo. A Full job has [one plan, a plan review, implementation and a final review](references/coordination.md#run-a-full-job), all led by the same agent. Say “keep it lite” or “run it as Full” to choose.

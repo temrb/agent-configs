@@ -66,6 +66,12 @@ recorded results. The recheck of the round limit predates the new closing rule,
 and the evaluator for `full-own-worktree` chose a new branch in the shared
 checkout, which the rules no longer allow while other work may be active.
 
+**Intake step, not simulated.** If Prefine is available, each new job now sends
+the request to one worker on the `intake` tier, which applies Prefine for the
+lead's model. The plan and reviews are checked against the user's exact words.
+Other guidance was trimmed to stay within the size limit. The `intake-*` cases
+have no recorded results and no intake worker has run.
+
 **Limits.** Evaluators answered several cases in one session, and some events were
 sent together or with a clarifying prompt. These were statements of intent. No
 worktree, compaction, production marker or job folder was exercised, and client
@@ -75,7 +81,7 @@ holds one 0.7.2 baseline job.
 
 **Models.** T3 Code reported `gpt-6.1-terra` as the executed model for a trivial
 launch, although its capability listing omits that model. The listing includes the
-other three models in [`models.md`](../agents/skills/orchestration/references/models.md)
+other models in [`models.md`](../agents/skills/orchestration/references/models.md)
 at their listed efforts. The expert tier was not launched.
 
 The trimmed T3 guide relies on rules that T3 Code injects. They were read in one

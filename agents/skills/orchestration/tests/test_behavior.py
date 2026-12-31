@@ -33,6 +33,7 @@ REQUIRED_CASES = {
     "level-lite", "level-lite-substantial", "level-small-but-costly", "level-user-choice",
     "user-limits-add-to-defaults", "small-question",
     "question-settled-by-test", "review-fresh-context", "job-folder-leftover",
+    "intake-local-only", "intake-resumed", "intake-no-prefine",
 }
 REQUIRED_STEPS = {
     "resource-race": ("bind-failed",),
@@ -91,11 +92,19 @@ REQUIRED_STEPS = {
     "review-refused": ("refused", "fallback-review"),
     "review-unselected-model": ("unselected-model", "fallback-refused"),
     "native-claude-job": ("user",),
+    "intake-once": ("intake-returned", "user"),
+    "intake-dropped-exclusion": ("intake-returned",),
+    "intake-failed": ("intake-ended",),
+    "intake-question": ("intake-asked",),
 }
 
 # Rules a rewrite of the approach steps must not drop, keyed by step number. A change to
 # a rule's wording has to be made here too, so that it is deliberate.
 APPROACH_RULES = {
+    1: {
+        "refine once": "[Refine the request](references/coordination.md#refine-the-request) "
+                       "once for each new job.",
+    },
     3: {
         "short checklist": "Use a short checklist for straightforward local work.",
         "assess plans": "For supplied plans or interdependent work, "
@@ -151,6 +160,17 @@ SAFEGUARDS = {
         "consult limit": "Use expert for one question at a time, at most twice per Full job.",
     },
     "references/coordination.md": {
+        "intake runs once": "Skip this for follow-ups, resumed jobs and local-only requests.",
+        "no Prefine": "Without the Prefine skill, skip it and say so.",
+        "one Prefine target": "Set the lead's model as the only target, or `model-neutral` if unknown.",
+        "options stay out": "exact words without the invocation or its options, the mode,",
+        "models are reference": "never as targets or new requirements.",
+        "original governs": "The user's words and later amendments govern. The refined version is only an aid.",
+        "intake failure": "If no listed model is eligible, or intake fails or is cancelled, "
+                          "continue from the original and say so.",
+        "exact words check": "Even without intake, compare the plan or checklist with the user's words both ways.",
+        "exact words in plan": "**Intent** — The user's exact request and amendments, without secrets.",
+        "exact words in review": "Supply the user's exact request and amendments within sharing limits,",
         "irreversible step": "Unless the user already authorized that exact step, do not run it or ask about it. "
                              "Deliver it ready to run and report it as held for the user.",
         "refused review": "Treat a refused or partial review, or one the provider answered with a model you did "
@@ -285,6 +305,7 @@ class PolicyTests(unittest.TestCase):
         shared = table_rows(self.coordination, "Responsibility")
         self.assertLessEqual({row[1] for row in rows}, {row[0] for row in shared})
         self.assertCountEqual([row[:-1] for row in rows], [
+            ("Intake", "Investigator", "intake"),
             ("Mechanical", "Investigator", "batch"), ("Investigation", "Investigator", "scout"),
             ("Planning", "Planner", "senior"), ("Routine implementation", "Implementer", "builder"),
             ("Complex implementation", "Implementer", "senior"),

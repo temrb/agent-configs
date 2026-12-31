@@ -4,10 +4,11 @@ Edit this file to change models. No other file in the skill names one.
 
 Codex carries all planning, writing and review. Claude is for consults only.
 
-Checked 2026-12-31 against Artificial Analysis Intelligence Index v5.1.1.
+Checked 2026-12-31 against Artificial Analysis Intelligence Index v5.1.1, except intake, which was chosen for cost.
 
 | Tier | Model | Effort | Fallback |
 | --- | --- | --- | --- |
+| intake | gpt-6-luna | high | gpt-6.2-sol, low |
 | batch | gpt-6.1-terra | low | gpt-6.2-sol, low |
 | scout | gpt-6.2-sol | low | gpt-6.3-astra, low |
 | builder | gpt-6.3-astra | medium | gpt-6.2-sol, high |

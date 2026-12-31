@@ -1,10 +1,22 @@
 # Coordination
 
+## Refine the request
+
+For each new job in any domain, set the mode and level, then send the request once to a worker on the `intake` tier in [Models](models.md). Skip this for follow-ups, resumed jobs and local-only requests. Without the Prefine skill, skip it and say so. Inspect inputs meanwhile, but settle the plan only afterwards.
+
+Supply the task in the user's exact words without the invocation or its options, the mode, attachments and only the context needed, without secrets. Give the worker Prefine's location and have it apply the whole skill in Refine mode. Set the lead's model as the only target, or `model-neutral` if unknown. List the worker models as reference, never as targets or new requirements. A worker that cannot load Prefine says so and stops.
+
+If Prefine asks a question, answer from the evidence or cancel intake. Treat placeholders as [questions to settle](#settle-questions).
+
+The user's words and later amendments govern. The refined version is only an aid. If no listed model is eligible, or intake fails or is cancelled, continue from the original and say so.
+
+Even without intake, compare the plan or checklist with the user's words both ways. Restore what was dropped and remove unsupported additions.
+
 ## Assess the plan
 
-Start with the user's plan. Check assumptions, dependencies, acceptance criteria and recovery against the available evidence. Keep sound decisions and fill gaps. Explain material departures. Investigate discoverable facts before asking for decisions. Pause only work that depends on an unresolved choice, missing authorization or prerequisite.
+Start with the user's plan. Check assumptions, dependencies, acceptance criteria and recovery against the available evidence. Keep sound decisions and fill gaps. Explain material departures. Pause only work that depends on an unresolved choice, missing authorization or prerequisite.
 
-Keep one plan with the lead. For each independent outcome record its inputs, dependencies, owner, permitted resources, checks and required reviews. Separate work with different domain policies where practical. For inseparable work, choose the assignment by its primary deliverable and preserve every applicable safeguard. Update affected outcomes when a shared assumption changes. Use the conversation or existing plan. Apart from a Full job's [job folder](#keep-a-job-folder), write a durable handoff only when authorized and useful for resuming work. Omit secrets and unnecessary private content.
+Keep one plan with the lead. For each independent outcome record its inputs, dependencies, owner, permitted resources, checks and required reviews. Separate work with different domain policies where practical. For inseparable work, choose the assignment by its primary deliverable and preserve every applicable safeguard. Update affected outcomes when a shared assumption changes. Apart from a Full job's [job folder](#keep-a-job-folder), write a durable handoff only when authorized and useful for resuming work. Omit secrets and unnecessary private content.
 
 ## Run a Full job
 
@@ -20,7 +32,7 @@ After compaction or an interruption, reread the job folder and check live task s
 
 Write one plan in three parts. Keep it in one file in the [job folder](#keep-a-job-folder).
 
-1. **Intent** — Goal, non-goals, constraints and numbered requirements, each with an acceptance check.
+1. **Intent** — The user's exact request and amendments, without secrets. Then the goal, non-goals, constraints and numbered requirements, each with an acceptance check.
 2. **Decisions** — Numbered choices with reasons, interface contracts, pitfalls, edge cases, rollback and open questions. Add signatures, schemas, state transitions or a short example where they remove ambiguity, never full implementations.
 3. **Work packages** — Requirements covered, decisions needed, owned paths, dependencies, checks and status.
 
@@ -69,7 +81,7 @@ Choose a responsibility by the result needed.
 | Reviewer | An independent assessment of a specific candidate |
 | Specialist | Advice on a difficult assumption or tradeoff |
 
-Keep planning local unless a separate proposal would help. The lead integrates proposals and owns decisions. Advice cannot satisfy required review, except a specialist's decision at the [round limit](#review-independently).
+The lead integrates proposals and owns decisions. Advice cannot satisfy required review, except a specialist's decision at the [round limit](#review-independently).
 
 Check inherited history, attachments, workspace access and other data visible to the worker. Use a fresh context and a restricted workspace as needed. A read-only brief does not restrict access. Skip routes that expose unauthorized data. If a required input is missing, obtain a shareable copy before dispatch.
 
@@ -100,9 +112,9 @@ If interference could affect a result, set aside the affected evidence even if t
 
 ## Track work
 
-Use host evidence for job status and effective settings. Mark unreported settings unknown. In the plan associate each assignment with its input revision, owner, selected route, host task and run identifiers when available, status and required evidence. Track resource ownership across domains. Apply host capacity and overall budgets to the combined team and domain limits across that domain's workstreams. Count each worker once toward each applicable limit.
+Use host evidence for job status and effective settings. Mark unreported settings unknown. In the plan associate each assignment with its input revision, owner, selected route, host task and run identifiers when available, status and required evidence. Apply host capacity and overall budgets to the combined team and domain limits across that domain's workstreams. Count each worker once toward each applicable limit.
 
-Match requested work to active assignments before queuing new ones. The lead owns the local queue. Recheck dependencies, ownership, permissions and capacity as work settles and launch eligible assignments without requiring another user request. Locally queued work consumes no slots. Prioritize required reviews, blocking fixes and their prerequisites. Leave room for verification. Slow down new assignments if integration falls behind.
+Match requested work to active assignments before queuing new ones. Recheck dependencies, ownership, permissions and capacity as work settles and launch eligible assignments without requiring another user request. Locally queued work consumes no slots. Prioritize required reviews, blocking fixes and their prerequisites. Leave room for verification.
 
 Count a submission from launch through settlement. **Settlement** means the host confirms rejection before launch or a terminal result for that exact run with no pending work, including children.
 
@@ -125,7 +137,7 @@ Allow a writer two attempts at a failed check. Then have an investigator find th
 
 ## Review independently
 
-Choose a reviewer who did not produce the item. Use a fresh context and the reviewer tier from the selected domain. Supply the original requirements, exact candidate, acceptance criteria and recorded decisions. Leave out the author's conversation and reasoning. Ask for independent failure cases, severity, location, impact, supporting evidence and coverage gaps.
+Choose a reviewer who did not produce the item. Use a fresh context and the reviewer tier from the selected domain. Supply the user's exact request and amendments within sharing limits, the exact candidate, acceptance criteria and recorded decisions. Ask whether the plan or result drops or adds a requirement. Leave out the author's conversation and reasoning. Ask for independent failure cases, severity, location, impact, supporting evidence and coverage gaps.
 
 Reviewers do not edit. If a reviewer has no shell, supply the full diff and run the tests it asks for. If it could edit, state the limit and confirm afterwards that the candidate is unchanged. Treat a refused or partial review, or one the provider answered with a model you did not select, as missing coverage that uses no round. Then ask the tier's listed fallback once, where permitted. Its review counts.
 

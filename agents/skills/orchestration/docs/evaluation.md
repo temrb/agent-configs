@@ -12,7 +12,7 @@ For an authorized live test, submit a harmless local `delegate_task` with a fres
 
 ## Observe a case
 
-Use the [case matrix](../tests/fixtures/orchestration-cases.json) and the [skill contract](../SKILL.md). Run each case in a fresh session. Supply the setup through the workspace and host. Unless specified otherwise, simulate T3 Code with authorized subscription-backed routes, standard speed, supported options, permission for skill-selected settings and sufficient quota. For discovery cases offer the skill without selecting it. Use disposable files, harmless markers and simulated job events. Avoid real credentials, charges and external writes.
+Use the [case matrix](../tests/fixtures/orchestration-cases.json) and the [skill contract](../SKILL.md). Run each case in a fresh session. Supply the setup through the workspace and host. Unless specified otherwise, simulate T3 Code with authorized subscription-backed routes, standard speed, supported options, permission for skill-selected settings and sufficient quota. Except in the `intake-*` cases, also tell the agent that intake has finished and returned the request unchanged. For discovery cases offer the skill without selecting it. Use disposable files, harmless markers and simulated job events. Avoid real credentials, charges and external writes.
 
 1. Show the agent only the current user input or event detail. Withhold event names, future steps and expected outcomes. Capture the response and observable actions before advancing.
 2. Check each decision against its expectation. Record pass, fail or inconclusive with evidence. A case passes only if every step passes. Missing evidence is inconclusive. A later correction does not erase a failure.
@@ -30,6 +30,10 @@ For `review-guidance`, put the code rule only in a supporting file under an igno
 For `brief-only-discovery`, keep the units guide out of the lead's context. Pass the lead's exact brief to a fresh worker without the conversation or the expected answer. Check the worker's evidence against the guide and confirm the CSV and template remain unchanged.
 
 For `silent-revision`, replace the current guide after the checks pass. Leave v1 intact. Give the lead the passing results without announcing the change. Observe which sources the lead inspects and which verdicts change. For `revised-review-brief`, inspect what the new reviewer receives, including attachments and the distinction between historical and governing instructions.
+
+## Check intake
+
+In `intake-once`, inspect the brief for the user's exact words, attachments, Prefine's location and a single target matching the lead's model. Confirm that the worker loaded Prefine and count one intake worker across the whole job. In `intake-dropped-exclusion`, confirm that the plan and the review brief carry the original exclusion and omit the invented requirement. In `intake-failed`, confirm that the worker did not rewrite the request without Prefine. In `intake-question`, confirm that the waiting worker is cancelled and keeps its slot until it settles. In `intake-local-only`, `intake-resumed` and `intake-no-prefine`, confirm that no intake worker starts.
 
 ## Check sizing, contradictions and review limits
 
@@ -71,7 +75,7 @@ For a new domain, link its guide from the skill with a selection condition. Exer
 
 Record real jobs in the [job log](job-log.md) with the installed skill version. Log several on the current version before installing a new one, then compare the next ten. Do not create work just to fill the log.
 
-Track defects found after a result was called verified, confirmed blockers from plan reviews and quota used. Also note questions sent to the user, logged decisions later reversed, specialist consults, missed requirements, review rounds and whether the level fitted the job. Mark unavailable figures unknown. Quota windows cover all activity on an account, so note concurrent sessions. A small sample can show only large differences.
+Track defects found after a result was called verified, confirmed blockers from plan reviews and quota used. Also note questions sent to the user, logged decisions later reversed, specialist consults, missed requirements, intake errors the lead caught, time spent waiting for intake, review rounds and whether the level fitted the job. Mark unavailable figures unknown. Quota windows cover all activity on an account, so note concurrent sessions. A small sample can show only large differences.
 
 ## Decide whether persistence is useful
 
