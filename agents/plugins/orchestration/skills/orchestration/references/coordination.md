@@ -44,7 +44,7 @@ For a Full job that edits files, create `.orchestration/<job>/` in the checkout,
 
 Resume in the same checkout, because other worktrees lack the folder. If quota runs low, stop at a clean point with the plan current. After a verified result with nothing held, put the decision log in the report, then delete this job's folder only. Otherwise keep it and report its path. Never remove the worktree itself.
 
-Start the plan file with the job's status and the date it last changed, and keep both current. When starting a Full job, check `.orchestration/` for older folders. Delete any marked verified with nothing held. List the others in the report with their status and date, and delete them only when the user asks, because another thread may still be using them.
+Start the plan file with the job's status and the date it last changed, and keep both current. Report older `.orchestration/` folders with their status and date. Delete them only if the user asks, because another thread may be using them.
 
 ## Handle contradictions
 
