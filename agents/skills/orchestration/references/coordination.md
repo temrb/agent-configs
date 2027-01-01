@@ -2,15 +2,18 @@
 
 ## Refine the request
 
-Intake applies in every domain when the job is Full, or when the request is unclear because it is ambiguous or disorganized. Set the mode and any level, then send the request to a worker on the `intake` tier in [Models](models.md). Do this once per request, even if the request splits into several jobs. Inspect inputs meanwhile, but settle the plan only afterwards.
+Set the mode and any level first. Resolve intake before planning, starting a review or assigning other work. You may inspect inputs meanwhile.
 
-Skip this for follow-ups, resumed jobs, local-only requests and clear requests outside a Full job. Also skip it without the Prefine skill.
+- **Explicit** — Run Prefine once per `$orchestration`, `/orchestration` or `$orchestration:orchestration` invocation, even for a clear review, Lite or Full job, follow-up or resumed job. Skip only if Prefine is not installed. Use a worker on the `intake` tier in [Models](models.md) when authorized and eligible. For local-only work or if no worker can take the brief, apply Prefine locally within existing permissions.
+- **Implicit** — For a new unclear or Full request, use one eligible intake worker if Prefine is installed. Skip local-only requests, follow-ups and resumed jobs.
 
-Supply the task in the user's exact words without the invocation or its options, the mode, attachments and only the context needed, without secrets. Give the worker Prefine's location and have it apply the whole skill in Refine mode. Set the lead's model as the only target, or `model-neutral` if unknown. List the worker models as reference, never as targets or new requirements. A worker that cannot load Prefine says so and stops.
+Splitting a request into jobs or continuing without a fresh invocation never repeats intake.
+
+Use the task in the user's exact words without the invocation or its options, the mode, attachments and only the context needed, without secrets. Apply the whole installed Prefine skill in Refine mode. Set the lead's model as the only target, or `model-neutral` if unknown. Give a worker Prefine's location and list worker models as reference, never as targets or new requirements. Tell the worker explicitly: “The target is the model that will read the prompt. Stay on your assigned model and use Prefine’s guidance fallbacks if needed.” A worker that cannot load Prefine says so and stops. For local intake, keep the refined prompt internal and resume Orchestration.
 
 If Prefine asks a question, answer from the evidence or cancel intake. Treat placeholders as [questions to settle](#settle-questions).
 
-The user's words and later amendments govern. The refined version is only an aid. If no listed model is eligible, or intake fails or is cancelled, continue from the original.
+The user's words and later amendments govern. The refined version is only an aid. Report a missing installation. If installed Prefine cannot load or run, report failed intake. On failure or cancellation, continue from the original without a second attempt.
 
 Even without intake, compare the plan or checklist with the user's words both ways. Restore what was dropped and remove unsupported additions.
 

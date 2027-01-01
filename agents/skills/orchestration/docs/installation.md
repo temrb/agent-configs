@@ -29,7 +29,7 @@ The copy stops if the destination already exists. Keep the relative paths intact
 
 Python 3.11 or later is optional. With it, the lead can run `scripts/jobcheck.py` to confirm which files changed during delegated work. Without it, the lead checks by hand and says so. Your client may ask you to approve the command.
 
-[Prefine](../../prefine/docs/installation.md) is optional. Install it where both the lead and its workers can read it to have unclear requests and Full jobs refined before planning. Without it, Orchestration skips that step.
+[Prefine](../../prefine/docs/installation.md) is optional. Install it where the lead and eligible workers can read it for [intake on every explicit invocation](../references/coordination.md#refine-the-request). The lead can run it locally.
 
 ## Allow the model tiers in T3 Code
 
@@ -47,7 +47,7 @@ Remove any other model table from those instructions, because it would override 
 
 ## Check discovery
 
-Start a fresh session in the target project. In Claude Code, check `/skills` and try `/orchestration --mode plan Outline a local workshop.` In Codex, use the corresponding invocation above. Expect a plan without edits. No intake worker should run, because the request is clear. Check delegation separately using the [evaluation procedure](evaluation.md).
+Start a fresh session in the target project. In Claude Code, check `/skills` and try `/orchestration --mode plan Outline a local workshop.` In Codex, use the corresponding invocation above. Expect a plan without edits. With Prefine installed, check for one refinement before planning, locally if necessary. Otherwise expect a missing-skill report. Check delegation separately using the [evaluation procedure](evaluation.md).
 
 ## Update or remove
 
