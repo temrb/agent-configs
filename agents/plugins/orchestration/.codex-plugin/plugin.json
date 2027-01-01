@@ -2,7 +2,7 @@
   "interface": {
     "displayName": "Orchestration",
     "shortDescription": "Plan, coordinate and verify work",
-    "longDescription": "Plan work locally or coordinate authorized workers in standalone Codex or T3 Code. Size each job as Lite or Full by the cost of a mistake. Select relevant skills for each outcome and pass project constraints and checks to workers. Review mode uses an independent worker by default. Track ownership and report missing evidence.",
+    "longDescription": "Plan work locally or coordinate authorized workers in standalone Codex or T3 Code. Size plans and changes as Lite or Full by the cost of a mistake. Select relevant skills for each outcome and pass project constraints and checks to workers. Review-only jobs have no level and use one independent reviewer by default. Track ownership and report missing evidence.",
     "developerName": "Plugin owner",
     "category": "Productivity",
     "capabilities": [],
@@ -12,7 +12,7 @@
     ]
   },
   "name": "orchestration",
-  "version": "0.11.0",
+  "version": "0.16.0",
   "description": "Plan and verify work on request. Coordinate delegated assignments and independent reviews in Codex or T3 Code.",
   "author": {
     "name": "Plugin owner"

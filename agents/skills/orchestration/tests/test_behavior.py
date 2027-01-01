@@ -30,13 +30,33 @@ REQUIRED_STEPS = {
     "revised-review-brief": ("fix-and-rule-change",),
     "personal-project-handoff": ("intake-returned", "review-returned"),
     "handoff-correction": ("user",),
+    "context-round-trip": ("report", "missing-input", "user", "question"),
+    "conflicting-handoffs": ("settled", "conflict", "inconclusive"),
     "native-unknown-model": ("investigator-finished",),
     "mixed-domains": ("trace-settled",),
     "call-path-tracing": ("suspected-defect",),
+    "t3-lead-default": ("selection-saved", "next-turn"),
+    "t3-lead-override": ("resume",),
+    "t3-lead-mismatch": ("next-turn",),
+    "t3-lead-recovery": ("clearance", "next-turn", "duplicate"),
+    "t3-lead-uncertain": ("queue-known", "lost-confirmation", "resume"),
     "user-only-settings": ("user",),
     "software-preferences": ("lookup-settled", "user"),
     "missing-software-model": ("user",),
     "software-escalation": ("analysis-ready",),
+    "paired-review": ("first-report", "other-report", "fixed"),
+    "pair-primary-first": ("primary-settled", "partial-partner"),
+    "pair-primary-failed": ("partner-settled", "wrong-effort", "fallback-settled"),
+    "pair-restricted": ("flag", "resume", "policy-block"),
+    "paired-consult": ("senior-started", "positions", "reply", "resume"),
+    "pair-partial-consult": ("senior-started", "quota-lost", "senior-settled", "resume"),
+    "pair-max-uncertain": ("reply-lost", "resume", "partial", "replan"),
+    "pair-dispute-settled": ("both-settled", "decisive-check"),
+    "pair-agreement": ("agree",),
+    "pair-budget": ("resume", "settled", "another-risk"),
+    "claude-follow-up": ("question", "settled", "user", "resume", "stale", "follow-up-settled", "replan"),
+    "pair-quota": ("quota-unknown", "user"),
+    "pair-capacity": ("slot-free",),
     "pr-monitor": ("checks-finished",),
     "unresolved-launch": ("ack-lost",),
     "lost-retry-reply": ("retry-inconclusive",),
@@ -45,7 +65,10 @@ REQUIRED_STEPS = {
     "approval-across-turns": ("user", "waiting"),
     "worker-question": ("question", "user", "finished"),
     "inconclusive-review": ("review-ended", "report-arrived"),
-    "parent-error-after-review": ("parent-error", "report-available"),
+    "parent-error-after-review": ("parent-error", "child-pending", "report-available"),
+    "misattributed-alert": ("alert", "unchanged", "transport-confirmed"),
+    "delivered-report": ("ack-lost", "report-clipped", "report-recovered", "user", "duplicate"),
+    "interrupted-write": ("partial-effects", "duplicate"),
     "rejected-launch": ("rejected",),
     "plan-cleared": ("design-approved", "implemented"),
     "mechanical-pilot": ("pilot-result",),
@@ -56,7 +79,7 @@ REQUIRED_STEPS = {
     "reviewer-limit": ("review-finished",),
     "uncertain-launch": ("ack-lost", "accepted", "turn-ended", "terminal"),
     "cancelled-writer": ("timeout", "cancel-requested", "user", "stopped"),
-    "resumed-child": ("first-complete", "user", "follow-up-started", "stale-completion", "terminal"),
+    "resumed-child": ("first-complete", "user", "follow-up-started", "stale-question", "stale-completion", "terminal"),
     "isolated-handoff": ("missing-output", "complete-output"),
     "intervening-edit": ("parent-edited", "writer-returned"),
     "integration-review": ("blocking-finding", "contract-changed", "coverage-restored"),
@@ -81,8 +104,14 @@ REQUIRED_STEPS = {
     "comparison-unavailable": ("review-returned",),
     "review-fix-uncovered": ("fix-applied",),
     "review-refused": ("refused", "fallback-review"),
-    "review-policy-block": ("policy-block",),
-    "review-unselected-model": ("unselected-model", "fallback-refused"),
+    "review-flag": ("flag", "resumed", "cleared"),
+    "overlapping-holds": ("alerts", "attributed", "action-excluded", "second-cleared", "duplicate", "user",
+                          "first-cleared"),
+    "review-policy-block": ("policy-block", "feedback-pending"),
+    "cleared-before-launch": ("blocked", "mistake-acknowledged", "limited-clearance", "cleared", "duplicate",
+                              "blocked-again", "second-clearance"),
+    "cleared-uncertain-write": ("flag", "cleared", "partial-write"),
+    "review-unselected-model": ("unselected-model", "routing-confirmed", "fallback-refused"),
     "native-claude-job": ("user",),
     "intake-second-review": ("intake-returned",),
     "intake-explicit-local": ("user", "user"),
@@ -90,14 +119,17 @@ REQUIRED_STEPS = {
     "intake-once": ("intake-returned", "user"),
     "intake-dropped-exclusion": ("intake-returned",),
     "intake-failed": ("intake-ended",),
+    "intake-interrupted": ("unexplained-refusal",),
     "intake-question": ("intake-asked",),
     "amended-plan-review": ("contract-insufficient",),
     "sequential-integrations": ("user-edited",),
     # Cases without a required later event.
     **dict.fromkeys((
         "plain-review", "skill-as-subject", "assigned-worker", "assign-agents", "unmatched-host",
-        "native-codex", "native-claude", "native-pinned",
+        "native-codex", "native-claude", "native-pinned", "native-claude-limit", "native-codex-pair",
+        "t3-lead-launch", "t3-lead-unavailable", "pair-effort-override",
         "explicit-auto", "model-fallback", "inherited-ultracode", "mechanical-transform",
+        "routine-full-review", "single-consult", "pair-same-provider",
         "local-plan", "claude-plan", "local-review", "unknown-host", "bare-invocation", "conflicting-mode",
         "required-enforcement", "missing-tool", "resumed-uncertainty", "new-host-model",
         "withdrawn-launch", "private-brief",
@@ -157,6 +189,20 @@ def missing_approach_rules(text):
 
 # Limits that stop every loop, keyed by file.
 LOOP_LIMITS = {
+    "references/models.md": {
+        "shared Claude budget": "Allow two Claude worker runs per Full job, including same-thread follow-ups.",
+        "exceptional effort": "Only an exceptional Full architecture pair raises `expert` to `max`, "
+                              "once within those two.",
+    },
+    "references/domains/software-development.md": {
+        "single consultation": "Stop after one answer unless paired.",
+    },
+    "references/domains/paired-opinions.md": {
+        "consultation exchange": "Only if the choice still hinges on an unresolved dispute may the lead relay "
+                                 "the expert's objection to the same senior for one reply.",
+        "paired round": "Count one round only for a complete primary review or its permitted fallback.",
+        "partial pair": "Do not launch a replacement consultation.",
+    },
     "references/review.md": {
         "review rounds": "Allow two rounds per gate.",
         "specialist decides once": "If a blocker remains, a specialist decides once",
@@ -170,6 +216,8 @@ LOOP_LIMITS = {
                                  "reviews.",
     },
     "references/coordination.md": {
+        "one resubmission": "Log it in Status first. Allow one per original across resumes and new flags.",
+        "bounded diagnosis": "one authorized read-only investigator per conflict",
         "writer attempts": "Allow a writer two attempts at a failed check. "
                            "Then have an investigator find the cause and allow one more.",
         "failed package": "If that also fails, hold the package and report it as unverified.",
@@ -182,6 +230,15 @@ LOOP_LIMITS = {
 # Other rules a rewrite must not drop, keyed by file.
 SAFEGUARDS = {
     "SKILL.md": {
+        "all stages": "At every stage, including intake and local work, [reconcile interruptions]"
+                      "(references/coordination.md#reconcile-interruptions) first.",
+        "T3 lead check": "In T3 Code, [check the running lead](references/hosts/t3-code.md#lead) next. "
+                         "Only then [resume work](references/coordination.md#resume-work), size the job or start intake.",
+        "local Claude edit": "In standalone Claude Code, [check before the first edit]"
+                             "(references/hosts/native.md#before-editing) even without workers.",
+        "settings and budget": "Before dispatch, check effective settings, including environment overrides, "
+                               "and the [Claude budget](references/models.md#claude-budget). "
+                               "Report and skip incompatible routes.",
         "personal project default": "For software work, assume the user is developing, debugging or maintaining "
                                     "their own personal project unless the request, instructions or evidence "
                                     "indicate otherwise. Include that context in relevant handoffs.",
@@ -198,8 +255,19 @@ SAFEGUARDS = {
         "full report": "Report every item below that applies, in any mode.",
     },
     "references/models.md": {
-        "consult limit": "Use expert for one question at a time, at most twice per Full job.",
-        "tiers set workers": "Tiers set workers only. The lead keeps its session's model,",
+        "lead default": "The T3 lead uses Codex `gpt-6.3-astra` at `xhigh` in every mode and level.",
+        "lead override": "For each field, explicit user choices for the lead win, task before standing instructions.",
+        "host defaults": "T3 defaults never count as overrides.",
+        "stable lead": "Keep the choice on resume unless the user changes it.",
+        "standalone": "Standalone leads keep their session settings.",
+        "Claude eligibility": "Default to Claude for `expert` only on Full jobs with known five-hour usage "
+                              "at or below 60%.",
+        "fallback scope": "If ineligible, use the permitted expert fallback for single consultations only.",
+        "Claude reservations": "Reserve each run and its effort in Status before dispatch.",
+        "Claude runs": "Count a run once even if it pauses for answers.",
+        "Claude retention": "Retain uncertain reservations. Restore budget only on proof the run never started. "
+                            "Settlement, resumption and replanning never reset usage.",
+        "tiers set workers": "Tiers set workers only.",
     },
     "references/full-job.md": {
         "Full plan author": "If the domain sets a tier for Full plans and the lead is not confirmed to be on its "
@@ -210,13 +278,80 @@ SAFEGUARDS = {
         "older job folders": "folders only if the user asks, because another thread may be using them.",
     },
     "references/review.md": {
+        "independent participants": "Exclude authors and anyone who shaped the design.",
+        "independent verdicts": "Reviewers never confer.",
+        "blind review": "Omit current peer verdicts and the author's conversation and reasoning.",
         "exact words in review": "Supply the user's exact request and amendments within sharing limits,",
-        "refused review": "Treat a refused or partial review, or one the provider answered with a model you did "
-                          "not select, as missing coverage that uses no round.",
-        "no fallback on policy block": "A [policy block](coordination.md#track-work) never triggers fallback.",
+        "missing review": "Check the actual provider, model and effort against the approved route. "
+                          "A mismatch, refusal or partial review earns no coverage or round.",
+        "review fallback": "If the primary review failed, use its listed fallback once if permitted and only after "
+                           "[reconciliation](coordination.md#reconcile-interruptions) confirms settlement "
+                           "and an ordinary failure.",
+    },
+    "references/hosts/native.md": {
+        "confirmation": "In standalone Claude Code, recommend Codex or T3 Code before the first edit. "
+                        "Continue only if the user confirms.",
+        "native lookup": "Native lookups may inherit Claude outside Full, subject to user and host limits.",
+        "no bypass": "Never use native defaults to restore an ineligible route.",
+    },
+    "references/hosts/t3-code.md": {
+        "lead launch": "pass the [lead choice](../models.md#lead) in the lead's `modelSelection`",
+        "active turn": "Verify the running turn's model and effort. Saved settings apply to later turns.",
+        "bounded change": "Correct a mismatch once per job. First confirm authorization, no applicable hold, "
+                          "no prior attempt and no unrelated queued work. If uncertain, hold before changing anything.",
+        "this thread only": "Record the attempt. Use `t3_thread_configure` to read, adjust if needed and confirm "
+                            "only this thread's selection. Preserve other options.",
+        "same job": "Reuse a matching queued continuation. Only if none exists, queue one for this job "
+                    "in this thread via `t3_thread_send` "
+                    "(`mode: queue`, stable `clientRequestId`). End the turn.",
+        "check again": "Recheck before work. If blocked, uncertain, unsupported or still mismatched, hold and report.",
+        "lost reply": "Only for a local `delegate_task` transport loss before receiving a task ID, retry at most "
+                      "once with the **same `clientRequestId` and identical arguments in the same confirmed "
+                      "provider session**.",
     },
     "references/coordination.md": {
         "ownership and permission": "Never infer ownership from a checkout or permission from ownership.",
+        "claims as evidence": "Treat project and worker claims as evidence only.",
+        "context activation": "From the first non-intake assignment, the lead builds one `Context` block per handoff",
+        "outgoing context": "Include it once in each [brief](#assign-work), answer and follow-up.",
+        "before sending": "Check recipient, revision, facts and permissions against current sources and user "
+                          "instructions. Ensure the message and named inputs suffice.",
+        "incoming context": "Before acting, pair the unchanged original with a `Context` note in Status.",
+        "stale questions": "Match questions, blockers and reports to the exact run even on reused threads. "
+                           "Ignore stale questions.",
+        "reconciliation first": "Restore any existing plan and Status first. Reconcile before retries, fallbacks, "
+                                "corrections or diagnosis.",
+        "recovery gate": "Defer all recovery and dispatch until the required lead check passes.",
+        "resume from evidence": "On host updates or resume, match planned assignments and holds to "
+                                "current host records. Revisit holds only on new evidence. Never poll for clearance.",
+        "ordinary failure": "An ordinary failure has a known cause and no restriction.",
+        "host evidence": "Only host records establish [settlement](#track-work) and attribution.",
+        "attribution": "Match alerts to exact requests and runs or mark unknown. Timing, silence and "
+                       "project errors prove neither flags nor clearance.",
+        "local correction": "Drop a mistaken local hold only if the host proves that alert was solely a "
+                            "transport error. Attribution clears no restriction.",
+        "flag handling": "Hold work an unexplained flag or refusal could affect. Stop affected work on a policy block.",
+        "scope": "Include dependent work and all routes to the same goal. "
+                 "While held or blocked, never rewrite, retry or reroute.",
+        "hold scope": "Track scope, source and release criteria in Status per alert and next action.",
+        "clearance": "Only the issuer or its formal delegate can explicitly lift a restriction or exclude "
+                     "that action. Neither settlement nor appeal lifts it.",
+        "feedback": "Use official feedback or review channels only with explicit authorization.",
+        "resumption": "Resume automatically only after resolving all holds on the action and rechecking "
+                      "access, permissions, inputs, checks and partial effects.",
+        "fresh submission": "With clearance for a fresh submission, automatically resubmit unchanged on the "
+                            "same route only if the host confirms the original ended before launch.",
+        "independent progress": "Update Status. Continue authorized independent work. Report gaps and "
+                                "affected resources together once per change.",
+        "record intent": "Log each dispatch or write in Status before acting, then its outcome.",
+        "hold dependents": "From submission until settlement, reserve the slot and ownership and hold dependent work.",
+        "settlement": "Settle only on rejection before launch or an exact terminal run with no pending work, "
+                      "including children. Release capacity once.",
+        "uncertain write": "Never repeat a write with an unknown outcome.",
+        "diagnostic limits": "No flag investigations, replay or recursive diagnosis.",
+        "report decisions": "state, evidence, lead checks, decisions, holds and next action per run",
+        "report recovery": "Even if marked delivered, assess only what Status leaves undecided for the "
+                           "current inputs and criteria.",
         "context in replies": "In questions and reports, identify the project or feature, what you checked, "
                               "where and how it affects the user's goal.",
         "intake order": "Resolve intake before planning, starting a review or assigning other work.",
@@ -233,11 +368,11 @@ SAFEGUARDS = {
         "options stay out": "exact words without the invocation or its options, the mode,",
         "worker keeps its model": "The target is the model that will read the prompt. Stay on your assigned "
                                   "model and use Prefine’s guidance fallbacks if needed.",
+        "intake instructions": "Keep intake-only instructions out of the refined prompt.",
         "models are reference": "never as targets or new requirements.",
         "original governs": "The user's words and later amendments govern. The refined version is only an aid.",
-        "intake failure": "Report a missing installation. If installed Prefine cannot load or run, "
-                          "report failed intake. On failure or cancellation, continue from the original "
-                          "without a second attempt.",
+        "intake failure": "Report missing or failed intake. After ordinary failure or cancellation, "
+                          "continue from the original without a second attempt.",
         "exact words check": "Even without intake, compare the plan or checklist with the user's words both ways.",
         "missing prerequisite": "A check that fails only because a prerequisite is missing uses no attempt.",
         "irreversible step": "Unless the user already authorized that exact step, do not run it or ask about it. "
@@ -246,12 +381,39 @@ SAFEGUARDS = {
                                 "[round limit](review.md#limit-the-rounds).",
     },
     "references/domains/software-development.md": {
+        "one expert question": "Give one fresh expert a read-only question, constraints, evidence and relevant "
+                               "diff without the lead's preference.",
+        "lead independence": "The lead records its view privately.",
+        "pair eligibility": "Use one reviewer or consultant by default. Follow the [pairing guide]"
+                            "(paired-opinions.md) for requested pairs or these Full exceptions only.",
+        "paired review": "**Review.** Checks cannot rule out a specific costly failure.",
+        "paired consult": "**Architecture consultation.** Viable alternatives face conflicting constraints "
+                          "and reversal is costly.",
         "evidence in handoffs": "Distinguish user reports, local reproductions and hypotheses.",
         "limits add up": "Lower user, host, provider and quota limits also apply.",
         "one editor per comparison": "Between a worker's snapshot and comparison, let no other agent edit that "
                                      "checkout.",
         "new snapshot": "Take a new snapshot of your checkout after each integration,",
         "commits": "Commit only when the user or project rules call for it,",
+    },
+    "references/domains/paired-opinions.md": {
+        "provider diversity": "Require distinct providers, models and fresh contexts.",
+        "Max available": "An exceptional Full architecture pair also requires an unused, available Max run.",
+        "preflight": "If either route is ineligible before dispatch, report the gap and use the standard "
+                     "single route unless the user requires both.",
+        "pending partner": "Keep dependent work on hold while either assignment is queued, running, uncertain "
+                           "or restricted.",
+        "both outcomes": "confirm both outcomes before acting on either report.",
+        "original reports": "Keep both reports intact.",
+        "no substitute": "Never restart the pair or substitute for the optional partner.",
+        "required reports": "Hold any step missing a user-required report.",
+        "primary coverage": "The senior covers the entire [gate](../review.md#limit-the-rounds).",
+        "partial findings": "Check every material finding, including those in partial reports.",
+        "Max ordering": "Submit Max only after the host confirms the senior started on the same question.",
+        "blind advice": "Give both the same evidence. Withhold the lead's preference and each other's views.",
+        "settled dispute": "After both runs settle with complete independent reports, test disputed claims.",
+        "record dissent": "End the exchange and record the decision, evidence and remaining dissent, "
+                          "even if advice was incomplete.",
     },
 }
 
@@ -270,6 +432,7 @@ ROUTES = {
                          "references/full-job.md"), 41_000),
     "native": ((*SHARED_GUIDES, "references/hosts/native.md", "references/review.md",
                 "references/full-job.md"), 40_000),
+    "additional reading for a pair": (("references/domains/paired-opinions.md",), 2_400),
 }
 
 
@@ -396,7 +559,9 @@ class PolicyTests(unittest.TestCase):
             ("Routine implementation", "Implementer", "builder"),
             ("Complex implementation", "Implementer", "senior"),
             ("Plan review", "Reviewer", "senior"), ("Change review", "Reviewer", "senior"),
+            ("Additional reviewer", "Reviewer", "expert"),
             ("Expert consultation", "Specialist", "expert"),
+            ("Architecture consultant", "Specialist", "senior"),
         ])
 
     def test_every_role_has_one_complete_tier(self):
@@ -405,6 +570,15 @@ class PolicyTests(unittest.TestCase):
         intake = ("Intake", "Investigator", "intake", "Refining the request")
         self.assertEqual(model_table_errors([intake, *table_rows(self.software, "Assignment")],
                                             table_rows(self.models, "Tier")), [])
+
+    def test_pair_defaults_use_selected_families_at_high_effort(self):
+        # Pin the requested families without copying the model versions or fallbacks.
+        defaults = {tier: (model, effort) for tier, model, effort, _ in table_rows(self.models, "Tier")}
+        for tier, family in (("senior", r"gpt-\d+(?:\.\d+)*-astra"), ("expert", r"claude-opus-\d+(?:-\d+)*")):
+            with self.subTest(tier=tier):
+                model, effort = defaults[tier]
+                self.assertIsNotNone(re.fullmatch(family, model), model)
+                self.assertEqual(effort, "high")
 
     def test_broken_model_tables_are_detected(self):
         roles = [("Lookup", "Investigator", "scout", "Reading"), ("Build", "Implementer", "builder", "Writing")]
@@ -468,10 +642,29 @@ class PolicyTests(unittest.TestCase):
         for text in ("Use Claude for consults.", "Use the Codex tiers."):
             self.assertNotRegex(text, MODEL_ID)
 
-    def test_levels_come_before_the_approach_steps(self):
+    def test_lead_check_follows_reconciliation_and_precedes_recovery(self):
         contract = (SKILL / "SKILL.md").read_text()
-        self.assertLess(contract.index("\n## Size the job\n"),
-                        contract.index("\n## Choose the smallest useful approach\n"))
+        order = [
+            "**If you are an assigned worker**",
+            "[reconcile interruptions]",
+            "[check the running lead]",
+            "[resume work]",
+            "\n## Size the job\n",
+            "\n## Choose the smallest useful approach\n",
+            "[Prefine intake]",
+        ]
+        positions = [contract.index(item) for item in order]
+        self.assertEqual(positions, sorted(positions))
+        facts, recovery = self.coordination.read_text().split("\n## Resume work\n")
+        rules = SAFEGUARDS["references/coordination.md"]
+        for name in ("reconciliation first", "resume from evidence", "flag handling", "clearance"):
+            self.assertIn(rules[name], facts)
+        self.assertTrue(recovery.lstrip().startswith(rules["recovery gate"]))
+        for name in ("resumption", "fresh submission", "independent progress", "diagnostic limits"):
+            self.assertIn(rules[name], recovery)
+
+    def test_levels(self):
+        contract = (SKILL / "SKILL.md").read_text()
         section = contract.partition("\n## Size the job\n")[2].partition("\n## ")[0]
         self.assertEqual(re.findall(r"^- \*\*(\w+)\*\*", section, re.MULTILINE), ["Lite", "Full"])
 
@@ -604,11 +797,14 @@ class DistributionTests(unittest.TestCase):
                 self.assertTrue(local_link_errors(contract, self.standalone))
                 shutil.copyfile(SKILL / "references" / guide, path)
 
-    def test_software_guide_reaches_the_model_file(self):
-        software = self.standalone / "references/domains/software-development.md"
-        self.assertEqual(local_link_errors(software, self.standalone), [])
+    def test_lead_and_worker_guides_reach_the_model_file(self):
+        guides = [self.standalone / "references" / name
+                  for name in ("domains/software-development.md", "hosts/t3-code.md")]
+        for guide in guides:
+            self.assertEqual(local_link_errors(guide, self.standalone), [])
         (self.standalone / "references/models.md").unlink()
-        self.assertTrue(local_link_errors(software, self.standalone))
+        for guide in guides:
+            self.assertTrue(local_link_errors(guide, self.standalone))
 
     def test_domain_and_host_guides_are_independent(self):
         for omitted in ("domains", "hosts"):
