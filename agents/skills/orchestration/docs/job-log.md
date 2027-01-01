@@ -24,13 +24,14 @@ No jobs recorded.
 
 ## Version 0.16.0
 
-These three jobs concern one application. The consultation and implementation followed up on the same 15 audit findings. Count those findings once.
+The first three jobs concern one application. The consultation and implementation followed up on the same 15 audit findings. Count those findings once.
 
 | Date | Job | Lead | Workers | Elapsed | Findings | Defects after “verified” | Quota used |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2027-01-01 | Read-only application audit with pending changes | Codex `gpt-6.3-astra` medium | Intake on `gpt-6-luna` high, two reviewers on `gpt-6.3-astra` high | 7 min 18 s | 15 open findings, including two high-priority issues | Not applicable. No code change delivered | Unknown |
 | 2027-01-01 | Two-model consultation on the audit | Codex `gpt-6.3-astra`, effort unknown | Intake on `gpt-6-luna`, reviewers on `gpt-6.3-astra` and `claude-opus-5-6`, all high | 7 min 1 s | Both reviewers supported all 15 observations. The lead reproduced three more scenarios | Not applicable. No code change delivered | Unknown |
 | 2027-01-01 | Full implementation of the reviewed fixes | Codex `gpt-6.3-astra`, effort unknown | Intake on `gpt-6-luna` high, two writers and three reviewers on `gpt-6.3-astra`, one specialist on `claude-opus-5-6` high | 38 min 50 s | All 15 addressed locally. Review caught two additional cases | Unknown. No follow-up yet | Unknown |
+| 2027-01-01 | Review of a proposal to let both consultants reply to objections | Codex `gpt-6.3-astra`, high corrected to `xhigh` before intake | Intake on `gpt-6-luna` high, one reviewer on `gpt-6.3-astra` high | 4 min 36 s | Four findings on the proposal (one high, two medium, one low) | Not applicable. No change delivered | Unknown. Codex weekly usage read 47% before each worker started. No final reading |
 
 ### Audit
 
@@ -60,6 +61,18 @@ The lead ran both `jobcheck.py` commands. Baseline comparisons found changes onl
 
 All 159 browser tests passed on the final local changes. Unit, database, build, release and recovery checks also passed. Hosted CI and live provider behavior remained unverified.
 
-### Across all three jobs
+### Across the three application jobs
 
 The lead asked no user questions. No intake corrections or missed requirements were recorded. Concurrent account activity and quota attributable to each job are unknown.
+
+### Review of the consultation policy
+
+The lead and reviewer recommended keeping reviews independent and retaining the [current consultation policy](../references/domains/paired-opinions.md#architecture-consultations). It allows only the senior to reply after the lead tests a disputed claim.
+
+The proposal left the effort for a second Claude run unspecified. An exceptional architecture consultation already uses the only Max run. A reply at High could use the last Claude run and prevent a later review requiring both providers.
+
+The reviewer also flagged an overly broad trigger for replies, unclear handling of failed replies and unsupported numerical ratings. The lead suggested testing follow-ups only when an unanswered objection could change the decision. No specialist consultation or rebuttal took place, so this job provides no comparison of the policies.
+
+Elapsed time includes the lead correction and ends at the first verdict. Intake took about 23 seconds. The job had one independent review round. As a read-only review, it needed no level or plan review. The lead asked no questions. Two later questions from the user clarified the verdict without reversing it. No intake corrections or missed requirements were recorded. Concurrent account activity is unknown.
+
+`jobcheck.py snapshot` refused to overwrite an existing temporary file. The lead retried with a new path before delegation. All three `compare` runs found the checkout unchanged, excluding ignored files. The reviewer also checked a separate checkout. Repository checks passed.
