@@ -22,7 +22,7 @@ Accept one optional `--mode VALUE` or `--mode=VALUE` after the skill name. Stop 
 - **review** — Report findings, evidence and coverage gaps. Leave the target unchanged.
 - **delivery** — Produce the authorized result and check it against the acceptance criteria.
 
-Within a task, carry constraints through follow-ups and interruptions until the user changes them. A new turn or an omitted flag alone changes nothing. If earlier work may still be active, [reconcile assignments](references/coordination.md#track-work) before editing affected resources or assigning a replacement.
+Keep constraints across turns until the user changes them. At any stage, including intake and local work, [reconcile interruptions](references/coordination.md#reconcile-interruptions) before proceeding or resuming.
 
 ## Size the job
 

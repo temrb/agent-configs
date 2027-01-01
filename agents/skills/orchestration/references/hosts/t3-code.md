@@ -1,11 +1,11 @@
 # T3 Code
 
-Follow the current T3 instructions and tool descriptions. In the [brief](../coordination.md#assign-work), omit rules T3 already gives that worker.
+Follow current T3 instructions and tool descriptions. In the [brief](../coordination.md#assign-work), omit rules T3 gives the worker.
 
 ## Prepare the assignment
 
-- For delegates on the same provider, only the task or standing user instructions can request explicit settings.
-- Name the workflow in the title when shareable. Put the [assignment context](../coordination.md#carry-context-across-handoffs) in `task` itself.
+- Only the task or standing user instructions can specify settings for same-provider delegates.
+- If shareable, name the workflow in the title. Put [context](../coordination.md#carry-context-across-handoffs) in `task`.
 - Map planning to `design`, investigation or consultation to `research`, writes to `implementation`, independent review to `review` and mechanical work or deep analysis to `general`.
 
 ## Apply the selected settings
@@ -27,12 +27,12 @@ Before optional expansion, check notices and budget the batch plus remaining ver
 
 ## Track submissions
 
-Record a fresh `clientRequestId` before each new submission where supported. Match the returned `taskId` to the worker and child run, including follow-ups in a reused thread.
+Record a fresh `clientRequestId` before each new submission where supported. Match `taskId` to worker and run even on reused threads.
 
-A provider error after a completion notice on the lead's turn does not establish the child's outcome or the cause. [Confirm settlement](../coordination.md#track-work) and inspect the matching report before requesting another review.
+A lead error after a completion notice proves neither cause nor child outcome. [Reconcile](../coordination.md#reconcile-interruptions) before using reports or recovering replies.
 
 ## Recover a lost reply
 
-If a local `delegate_task` reply was lost before you got a task ID, retry at most once with the **same `clientRequestId` and identical arguments in the same confirmed provider session**. The original may never have arrived. Retry only if it is still safe and authorized to start. The thread alone cannot confirm the session. If any detail is uncertain, do not replay.
+Only for a local `delegate_task` transport loss before receiving a task ID, retry at most once with the **same `clientRequestId` and identical arguments in the same confirmed provider session**. The original may never have arrived. Starting must still be safe and authorized. A thread cannot confirm the session. If uncertain, do not replay.
 
-Keep one slot and owner. Treat a recovered task as the original. If still uncertain, [retain ownership and report the gap](../coordination.md#track-work). Never recover with a new key or replay to bypass approval or repeat failed work.
+Keep the original task, slot and owner. Never change the key, bypass approval or repeat failed work.

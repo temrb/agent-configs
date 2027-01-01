@@ -8,7 +8,7 @@ The package contains [portable metadata](plugin.json), a [Codex compatibility ma
 
 The lead [selects skills](skills/orchestration/references/skill-selection.md) by outcome and role, then includes applicable guidance and checks in worker briefs. Project rules govern optional advice. No additional skills are required to use Orchestration.
 
-The [personal-project default](skills/orchestration/SKILL.md#establish-scope) works without extra configuration. The lead includes [relevant context](skills/orchestration/references/coordination.md#carry-context-across-handoffs) in each assignment, including the behavior you are debugging and where you saw it. Ownership never expands the worker's permissions.
+The [personal-project default](skills/orchestration/SKILL.md#establish-scope) works without extra configuration. The lead checks [context](skills/orchestration/references/coordination.md#carry-context-across-handoffs) before sending each assignment or follow-up and pairs incoming replies with the applicable context in its plan. Original reports stay intact. Ownership never expands permissions.
 
 The plugin targets Codex clients with local plugin support. [Shared coordination](skills/orchestration/references/coordination.md) applies across tasks. Separate guides cover [Full jobs](skills/orchestration/references/full-job.md), [independent review](skills/orchestration/references/review.md) and [software work](skills/orchestration/references/domains/software-development.md). With Prefine installed, each explicit invocation runs intake once, including reviews and follow-ups. The lead refines locally when delegation is restricted.
 
@@ -18,7 +18,9 @@ A Full job keeps its plan and decision log in an ignored `.orchestration/` folde
 
 [T3 Code](skills/orchestration/references/hosts/t3-code.md) controls dispatch in its sessions. It allows explicit settings on the lead's own provider only when you request them, so add a standing instruction to use the models and efforts in the model file, with its path, for delegated work. Without it, required reviews may be unavailable. Standalone Codex can use [native workers](skills/orchestration/references/hosts/native.md) and their configured defaults when preferred settings are unavailable. The lead discloses substitutions and missing coverage. Installing the plugin cannot enable providers, change billing or enforce limits across threads. Client discovery and live dispatch require separate verification.
 
-The lead tracks ownership and verification in the plan and uses host task records. No database or provider hooks are required. The one script compares a Git checkout before and after delegated work. It needs Python 3.11 or later, and without that the lead checks by hand and says so. If the user requires technical enforcement, use an authorized host that provides it.
+On a host update or the next resume, the lead [reconciles interruptions](skills/orchestration/references/coordination.md#reconcile-interruptions) against the plan and current task records. Each action can resume once all its holds are resolved and its prerequisites still pass. If provider clearance covers a fresh submission and the host confirms the original ended before launch, the lead can resubmit it once, unchanged. The plugin cannot restart an offline lead or clear a provider restriction.
+
+No database or provider hooks are required. The one script compares a Git checkout before and after delegated work. It needs Python 3.11 or later, and without that the lead checks by hand and says so. If the user requires technical enforcement, use an authorized host that provides it.
 
 ## Install from a local marketplace
 

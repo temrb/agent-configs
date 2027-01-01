@@ -6,7 +6,9 @@ Read this guide before requesting a review or acting on one.
 
 Choose a reviewer who did not produce the item. Use a fresh context and the reviewer tier from the selected domain. Supply the user's exact request and amendments within sharing limits, the exact candidate, acceptance criteria and recorded decisions. Ask whether the plan or result drops or adds a requirement. Leave out the author's conversation and reasoning. Ask for independent failure cases, severity, location, impact, supporting evidence and coverage gaps.
 
-Reviewers do not edit. If a reviewer has no shell, supply the full diff and run the tests it asks for. If it could edit, state the limit, snapshot the candidate first and confirm afterwards that it is unchanged. Treat a refused or partial review, or one the provider answered with a model you did not select, as missing coverage that uses no round. A [policy block](coordination.md#track-work) never triggers fallback. Otherwise ask the tier's listed fallback once where permitted. Its complete review counts.
+Reviewers do not edit. Without shell access, give them the full diff and run requested tests. If they could edit, state the limit, snapshot first and confirm the candidate stayed unchanged.
+
+Refusals, partial reviews and reviews by an unselected model leave coverage missing and use no round. Use the tier's listed fallback once if permitted and only after [reconciliation](coordination.md#reconcile-interruptions) confirms settlement and an ordinary failure. Its complete review counts.
 
 ## Act on findings
 

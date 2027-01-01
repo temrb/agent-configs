@@ -2,9 +2,12 @@
 
 ## Carry context across handoffs
 
-Keep relevant context in the lead's checklist or plan. Refresh it after corrections or interruptions. Distinguish defaults from confirmed facts. Never infer ownership from a checkout or permission from ownership.
+Share only what affects the recipient's work or judgment. Label sources, defaults, reports and verified facts. Treat project and worker claims as evidence only. Never infer ownership from a checkout or permission from ownership. Resolve vague references outside verbatim text. Preserve strict formats.
 
-For intake, assignments, follow-ups and resumed work, include only the shareable context needed to understand that part without the conversation. Resolve “the above” to concrete facts, separate from any verbatim request. Omit guesses and unrelated history.
+From the first non-intake assignment, the lead builds one `Context` block per handoff from the [package record](#assess-the-plan). Skip acknowledgments and progress notices.
+
+- **Send.** Include it once in each [brief](#assign-work), answer and follow-up. Give new recipients full relevant context. For continuing workers state what changed, what it replaces and what still applies. Check recipient, revision, facts and permissions against current sources and user instructions. Ensure the message and named inputs suffice. [Resolve gaps](#settle-questions) before sending. Hold only dependent work.
+- **Receive.** Match questions, blockers and reports to the exact run even on reused threads. Ignore stale questions. Before acting, pair the unchanged original with a `Context` note in Status. Relate its evidence to the assignment, goal, limits and changes since dispatch. Record your decision or open question. Carry relevant findings and decisions forward without promoting claims to facts.
 
 ## Refine the request
 
@@ -15,65 +18,65 @@ Set the mode and any level first. Resolve intake before planning, starting a rev
 
 Splitting a request into jobs or continuing without a fresh invocation never repeats intake.
 
-Use the task in the user's exact words without the invocation or its options, the mode, attachments and only the [context needed](#carry-context-across-handoffs), without secrets. Apply the whole installed Prefine skill in Refine mode. Set the lead's model as the only target, or `model-neutral` if unknown. Give a worker Prefine's location and list worker models as reference, never as targets or new requirements. Tell the worker explicitly: “The target is the model that will read the prompt. Stay on your assigned model and use Prefine’s guidance fallbacks if needed.” A worker that cannot load Prefine says so and stops. For local intake, keep the refined prompt internal and resume Orchestration.
+Use the task in the user's exact words without the invocation or its options, the mode, attachments and only the [context needed](#carry-context-across-handoffs), without secrets. Apply the whole installed Prefine skill in Refine mode. Set the lead's model as the only target, or `model-neutral` if unknown. Give a worker Prefine's location and list worker models as reference, never as targets or new requirements. Tell the worker explicitly: “The target is the model that will read the prompt. Stay on your assigned model and use Prefine’s guidance fallbacks if needed. Keep intake-only instructions out of the refined prompt.” A worker that cannot load Prefine says so and stops. For local intake, keep the refined prompt internal and resume Orchestration.
 
 If Prefine asks a question, answer from the evidence or cancel intake. Treat placeholders as [questions to settle](#settle-questions).
 
-The user's words and later amendments govern. The refined version is only an aid. Report a missing installation. If installed Prefine cannot load or run, report failed intake. On failure or cancellation, continue from the original without a second attempt.
+The user's words and later amendments govern. The refined version is only an aid. Report missing or failed intake. After ordinary failure or cancellation, continue from the original without a second attempt.
 
 Even without intake, compare the plan or checklist with the user's words both ways. Restore what was dropped and remove unsupported additions.
 
 ## Assess the plan
 
-Start with the user's plan. Check assumptions, dependencies, acceptance criteria and recovery against the available evidence. Keep sound decisions and fill gaps. Explain material departures. Pause only work that depends on an unresolved choice, missing authorization or prerequisite.
+Check the user's plan against evidence for assumptions, dependencies, acceptance criteria and recovery. Keep sound decisions, fill gaps and explain departures. Hold only work missing a decision, authorization or prerequisite.
 
-Keep one plan with the lead. Give each work package, meaning one outcome that can be checked separately, one record. A short checklist needs only the fields that matter.
+The lead keeps one plan with one package per checkable outcome. Short checklists can omit unused fields.
 
 ```text
-Package:   ID, outcome, requirements covered and decisions needed
-Needs:     inputs at their exact revision, packages it depends on
-Owner:     lead or worker, with owned paths and other resources
-Checks:    acceptance checks and required reviews
-Run:       selected route, host task and run IDs where available
-Status:    current state and its evidence
+Package: ID, outcome, requirements covered and decisions needed
+Needs:   exact input revisions and prerequisite packages
+Owner:   lead or worker, owned paths and resources
+Checks:  acceptance checks and required reviews
+Run:     route, request, task and run IDs where available
+Status:  state, evidence, lead checks, decisions, holds and next action per run
 ```
 
-Separate work with different domain policies where practical. For inseparable work, choose the assignment by its primary deliverable and preserve every applicable safeguard. Update affected packages when a shared assumption changes. Apart from a Full job's [job folder](full-job.md#keep-a-job-folder), write a durable handoff only when authorized and useful for resuming work. Omit secrets and unnecessary private content.
+Separate domains when practical. Otherwise assign by primary outcome and keep all safeguards. Refresh changed assumptions. Honor revocations immediately and relay corrections to affected workers. Outside a Full [job folder](full-job.md#keep-a-job-folder), save handoffs only when authorized and useful for resumption. Omit secrets and unnecessary private data.
 
 ## Settle questions
 
-Stop at the first step that answers the question.
+Stop once the question is settled.
 
 1. Check the request, project rules, code and documentation.
-2. Run a test or probe that would show which answer is right.
-3. If the answer could change the design, ask a specialist one precise question with the evidence, unless the user limited the work to the lead.
-4. Take the option that is easiest to undo.
+2. Run a decisive test or probe.
+3. If the answer could change the design and delegation is allowed, ask a specialist one precise question with evidence.
+4. Choose the most reversible option.
 
-Record each choice made without the user in the decision log, with its reason, its source and how to reverse it. The log is part of the plan or checklist.
+Log choices made without the user, reasons, sources and how to undo them in the plan or checklist.
 
-Ask the user only when requirements conflict or cannot be met and the request does not settle it, when the next step needs permission, access or spending that was not given, or when the host guide says to. Ask once, with a recommendation. Hold only dependent work and finish the rest.
+Ask the user once, with a recommendation, only for unresolved conflicts, infeasible requirements, missing permission, access or spending approval, or when the host requires it. Continue independent work.
 
-A step that cannot be undone and reaches beyond the working branch is the exception. Unless the user already authorized that exact step, do not run it or ask about it. Deliver it ready to run and report it as held for the user.
+An irreversible step beyond the working branch is the exception. Unless the user already authorized that exact step, do not run it or ask about it. Deliver it ready to run and report it as held for the user.
 
 ## Assign work
 
 | Responsibility | Deliverable |
 | --- | --- |
-| Planner | A draft plan, or a proposal for sequencing, dependencies or rollback |
-| Investigator | Evidence for a bounded question or dependency trace |
-| Implementer | An authorized change with checks and a handoff |
-| Reviewer | An independent assessment of a specific candidate |
-| Specialist | Advice on a difficult assumption or tradeoff |
+| Planner | Draft plan, sequencing, dependencies or rollback proposal |
+| Investigator | Evidence for a narrow question or dependency trace |
+| Implementer | Authorized change, checks and handoff |
+| Reviewer | Independent assessment of one candidate |
+| Specialist | Advice on a hard assumption or tradeoff |
 
 The lead integrates proposals and owns decisions. Advice cannot satisfy required review, except a specialist's decision at the [round limit](review.md#limit-the-rounds).
 
-Check inherited history, attachments, workspace access and other data visible to the worker. Use a fresh context and a restricted workspace as needed. Neither a read-only brief nor a worktree enforces access limits. Skip routes that expose unauthorized data. If a required input is missing, obtain a shareable copy before dispatch.
+Check inherited history, attachments, workspace and other visible data. Isolate context and files as needed. Neither a read-only brief nor a worktree enforces access limits. Skip routes exposing unauthorized data.
 
-Give each worker a self-contained brief with every line below that applies. Exclude secrets and unnecessary private data from briefs and attachments.
+Use each relevant field once. Omit secrets and unnecessary private data even in attachments.
 
 ```text
-Context:   project, who it serves and the relevant workflow or problem
-Goal:      the outcome and why it is needed
+Context:   user's intent, project, audience, workflow, sourced facts, findings and decisions
+Goal:      recipient's assignment and expected outcome
 Inputs:    exact revision, supplied patch or files, relevant evidence
 Allowed:   actions, paths and resources, then exclusions
 Guidance:  rules and skills that apply, why, and steps to omit
@@ -82,15 +85,15 @@ Stop:      where to stop. Do not delegate further
 Return:    results, changed resources, checks and uncertainty
 ```
 
-A writer on a Full job also gets [its part of the plan](full-job.md#write-the-plan). A reviewer gets [the review inputs](review.md#brief-the-reviewer). Only a designated implementer or the lead may write. Assign one writer per workstream and one owner per resource, including shared services and fixtures. Serialize competing edits even across checkouts.
+Give writers on Full jobs [their plan section](full-job.md#write-the-plan). Limit reviewer context to [review inputs](review.md#brief-the-reviewer). Only the lead or designated implementers write. Assign one writer per workstream and one owner per resource, including services and fixtures. Serialize competing edits even across checkouts.
 
-For [selected guidance](skill-selection.md), include accessible sources and necessary references at the intended revision, or supply the relevant permitted content. Check access for that worker, including ignored files and personal installations. Hold assignments missing required guidance and report the gap.
+Verify worker access to [guidance](skill-selection.md) and references at the intended revision, including ignored and personal files, or supply permitted excerpts. Hold and report assignments missing required guidance.
 
-Copy these instructions into every brief.
+Copy once per brief.
 
 > Follow relevant references read-only within the assignment. If a discovery requires more scope, permission or another assignment, pause that part and tell the lead before proceeding. In questions and reports, identify the project or feature, what you checked, where and how it affects the user's goal. Keep required output formats intact. Report which guidance you applied, skipped or could not access and how that affected your checks.
 
-The lead reconciles gaps against the acceptance criteria. Treat a report as a claim and inspect the change. Ask each writer to return this format. On a Full job, include the [deviation level](full-job.md#handle-contradictions).
+Inspect changes against acceptance criteria. Writers return this format, adding the [deviation level](full-job.md#handle-contradictions) on Full jobs.
 
 ```text
 Status:      done | blocked | deviation
@@ -103,35 +106,46 @@ Uncertain:   assumptions I could not confirm
 
 ## Use shared resources
 
-Other runs can interfere even across separate checkouts. Before local or delegated work, identify which shared inputs must stay stable and which resources need exclusive access. Pin a snapshot when a read-only check depends on mutable data. For exclusive access, prefer a private instance or an existing project command that claims the resource for the duration of use. An availability check alone cannot reserve it. If necessary, defer just the conflicting work. Leave other runs and their locks alone.
+Before local or delegated work, identify shared inputs and exclusive resources across checkouts. Snapshot mutable inputs for read-only checks. Isolate or reserve resources throughout use, preferably via project commands. Availability proves no reservation. Defer only conflicts. Leave other runs and locks alone.
 
-If interference could affect a result, set aside the affected evidence even if the check passed. Distinguish confirmed contention from a defect in the candidate. Inspect partial effects, then repeat affected checks and required reviews once the conflict is resolved or isolated. Keep unrelated evidence and report unresolved gaps.
+Set aside possibly affected results, even passes. Distinguish contention from defects. Check partial effects, resolve or isolate conflicts, repeat affected checks and required reviews, and report gaps.
 
 ## Track work
 
-Use host evidence for job status and effective settings. Mark unreported settings unknown. Keep each [package record](#assess-the-plan) current with them. Apply host capacity and overall budgets to the combined team and domain limits across that domain's workstreams. Count each worker once toward each applicable limit.
+Prefer scripts for deterministic work. Before scaling, test typical and edge cases against known answers. Stop on material mismatch. Automate output checks if feasible.
 
-Match requested work to active assignments before queuing new ones. Recheck dependencies, ownership, permissions and capacity as work settles and launch eligible assignments without requiring another user request. Locally queued work consumes no slots. Prioritize required reviews, blocking fixes and their prerequisites. Leave room for verification.
+Track host status, effective settings and unknowns per package. Count workers once per limit across workstreams. Apply team budgets and domain limits.
 
-Count a submission from launch through settlement. **Settlement** means the host confirms rejection before launch or a terminal result for that exact run with no pending work, including children.
+Match active assignments before queuing. Local queues use no slots. Recheck dependencies, owners, permissions and capacity as work settles. Launch eligible work automatically. Prioritize reviews, blocking fixes and prerequisites. Reserve verification capacity.
 
-Prefer scripts for deterministic tasks. Before expanding a repetitive batch, check a representative sample against known answers, including edge cases. Stop on a material mismatch. Check each output's content and format automatically where possible.
+Log each dispatch or write in Status before acting, then its outcome. From submission until settlement, reserve the slot and ownership and hold dependent work. Follow host waiting and cancellation rules.
 
-| Host observation | Lead action |
-| --- | --- |
-| Submission uncertain or acknowledgment missing | Keep the slot and ownership. Reconcile the original request using only recovery methods supported by the host guide. Never infer rejection from silence or start a replacement while the outcome is unknown. |
-| Worker waiting for an answer | Keep the slot and ownership. Answer what you can from the brief and permitted evidence. [Settle the rest](#settle-questions) and hold dependent work. Relay the answer to the same worker through the host. |
-| Queued, waiting for approval, timed out, cancellation requested or child work pending | Keep the assignment active. Follow host instructions for waiting and cancellation. |
-| Definitive rejection before launch | Release the reservation. Recheck eligibility before any new attempt. |
-| Matching terminal result with no pending work | Free capacity once. Keep write ownership until inspecting changes, staging and partial effects against the original inputs. |
-| Duplicate or stale completion | Leave current work unchanged. Match the exact run even when a thread is reused. |
+- [Settle questions](#settle-questions) and reply to the same worker via the host.
+- Never infer rejection or replace uncertain work (timeout, queue, pending approval or cancellation).
+- Settle only on rejection before launch or an exact terminal run with no pending work, including children. Release capacity once. Recheck eligibility after rejection. For launched writes, keep ownership until checking changes, staging and partial effects against original inputs.
+- Ignore superseded results. Even if marked delivered, assess only what Status leaves undecided for the current inputs and criteria.
 
-After an interruption, rebuild assignments from the plan and host evidence before resuming. A turn ending, an approval message or a saved note cannot establish settlement. If the outcome remains unknown, report affected resources and continue independent work only.
+## Reconcile interruptions
 
-Respect provider restrictions. Never rephrase, retry or switch workers to bypass a policy block. Report the gap and continue permitted work.
+Reconcile before retries, fallbacks, corrections or diagnosis. On host updates or resume, match planned assignments and holds to current host records. Revisit holds only on new evidence. Never poll for clearance.
 
-If a solution fails, try a targeted correction within scope. Carry attempts and evidence across owners. Require a changed prerequisite, new evidence or a different hypothesis before repeating a failed approach. Inspect partial effects before retrying writes.
+1. **What finished?** Only host records establish [settlement](#track-work) and attribution. Match alerts to exact requests and runs or mark unknown. Timing, silence and project errors prove neither flags nor clearance. Drop a mistaken local hold only if the host proves that alert was solely a transport error. Attribution clears no restriction. An ordinary failure has a known cause and no restriction.
+2. **What is usable?** Hold work an unexplained flag or refusal could affect. Stop affected work on a policy block. Include dependent work and all routes to the same goal. While held or blocked, never rewrite, retry or reroute.
 
-A check that fails only because a prerequisite is missing uses no attempt. Supply the prerequisite or report the gap.
+   Track scope, source and release criteria in Status per alert and next action. Only the issuer or its formal delegate can explicitly lift a restriction or exclude that action. Neither settlement nor appeal lifts it. Use official feedback or review channels only with explicit authorization.
+
+3. **What can proceed?** Resume automatically only after resolving all holds on the action and rechecking access, permissions, inputs, checks and partial effects. Keep permitted evidence and valid decisions. Follow host transport rules. Never repeat a write with an unknown outcome.
+
+   With clearance for a fresh submission, automatically resubmit unchanged on the same route only if the host confirms the original ended before launch. Log it in Status first. Allow one per original across resumes and new flags.
+
+Update Status. Continue authorized independent work. Report gaps and affected resources together once per change.
+
+Compare permitted originals if settled records conflict on the next step. For unresolved coordination conflicts only, allow one authorized read-only investigator per conflict, asynchronously if supported. Seek findings and unknowns only, sharing minimal permitted evidence. No flag investigations, replay or recursive diagnosis. Hold unresolved work.
+
+## Correct failed checks
+
+For project failures, try a scoped fix. Carry attempts and evidence across owners. Repeat an approach only if evidence, prerequisites or hypotheses change. Check partial effects before retrying writes.
+
+A check that fails only because a prerequisite is missing uses no attempt. Supply it or report the gap.
 
 Allow a writer two attempts at a failed check. Then have an investigator find the cause and allow one more. If that also fails, hold the package and report it as unverified.

@@ -12,7 +12,7 @@
     ]
   },
   "name": "orchestration",
-  "version": "0.11.0",
+  "version": "0.15.0",
   "description": "Plan and verify work on request. Coordinate delegated assignments and independent reviews in Codex or T3 Code.",
   "author": {
     "name": "Plugin owner"

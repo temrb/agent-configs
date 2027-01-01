@@ -65,7 +65,7 @@ Green steps are review gates. Plan and review modes stop early and make no edits
 | Loop | Limit | If it is still blocked |
 | --- | --- | --- |
 | [Review gate](references/review.md#limit-the-rounds) | Two rounds | A specialist decides once |
-| [Failed check](references/coordination.md#track-work) | Three attempts, the last after an investigator finds the cause | The package is held |
+| [Failed check](references/coordination.md#correct-failed-checks) | Three attempts, the last after an investigator finds the cause | The package is held |
 | [Contradicted plan](references/full-job.md#handle-contradictions) | One replan per job | The affected part is held |
 
 Work stopped by one of these limits is reported as **unverified**. Work that only you can unblock, such as a production migration, is reported as **held for the user**.
@@ -85,7 +85,8 @@ The linked guides hold the rules. This section covers what you will notice and c
 - **Level.** The lead picks [Lite or Full](SKILL.md#size-the-job) by what a mistake would cost and says why. Say “keep it lite” or “run it as Full” to choose.
 - **Questions.** A job runs from request to report without waiting for you. The lead asks only when [it cannot settle something itself](references/coordination.md#settle-questions), and the report lists each choice it made and how to reverse it.
 - **Intake.** With Prefine installed, each explicit invocation [refines the request once](references/coordination.md#refine-the-request), including a follow-up or review. The lead handles intake locally when delegation is restricted. Ordinary continuations do not repeat it. Your exact words always win.
-- **Handoffs.** Workers receive the project and workflow details they need without your conversation. The [personal-project default](SKILL.md#establish-scope) applies to software work automatically. See an [example debugging handoff](docs/installation.md#give-workers-project-context).
+- **Handoffs.** The lead puts one `Context` block in each assignment, answer and follow-up. On receipt, the lead pairs the original reply with a note about what it establishes for your goal. See a [debugging round trip](docs/installation.md#give-workers-project-context).
+- **[Reconciliation](references/coordination.md#reconcile-interruptions).** On a host update or the next resume, the lead checks each affected action separately. It can correct a mistaken hold when the host confirms a local transport error. An unexplained flag holds affected work and a policy block stops it. Once clearance covers a new submission, the lead can automatically send the unchanged request once on the same route if the host confirms it never started and all other checks pass. Independent work continues. The skill cannot restart an offline lead.
 - **Reviews.** **Review mode launches an independent reviewer by default** when authorized and available, which uses worker capacity and quota. Say “use only the lead” for a local review.
 - **Full plans.** For a Full software job, the `senior` tier drafts the plan unless your session already runs that tier's model at that effort or higher. The lead checks and owns it.
 - **Worktrees.** Start each Full job in its own worktree where the host supports it, for example with **New worktree** in T3 Code. It starts from committed code, so commit any edits the job needs first. The lead does not commit unless you or the project rules ask for it.
