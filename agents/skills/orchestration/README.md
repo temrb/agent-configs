@@ -26,7 +26,7 @@ flowchart TB
 
     subgraph setup["Set up"]
         direction LR
-        invoke["Invoke"] --> mode["Mode<br/>auto, plan, review<br/>or delivery"] --> size["Size<br/>Lite or Full"] --> refine["Refine, if<br/>unclear or Full"] --> skills["Select<br/>skills"]
+        invoke["Invoke"] --> mode["Mode<br/>auto, plan, review<br/>or delivery"] --> size["Size<br/>Lite or Full"] --> refine["Check Prefine<br/>intake"] --> skills["Select<br/>skills"]
     end
 
     subgraph full["Full"]
@@ -84,7 +84,7 @@ The linked guides hold the rules. This section covers what you will notice and c
 
 - **Level.** The lead picks [Lite or Full](SKILL.md#size-the-job) by what a mistake would cost and says why. Say “keep it lite” or “run it as Full” to choose.
 - **Questions.** A job runs from request to report without waiting for you. The lead asks only when [it cannot settle something itself](references/coordination.md#settle-questions), and the report lists each choice it made and how to reverse it.
-- **Intake.** If the separate Prefine skill is available, a worker [refines unclear requests and Full jobs](references/coordination.md#refine-the-request) before planning. Your exact words always win.
+- **Intake.** With Prefine installed, each explicit invocation [refines the request once](references/coordination.md#refine-the-request), including a follow-up or review. The lead handles intake locally when delegation is restricted. Ordinary continuations do not repeat it. Your exact words always win.
 - **Reviews.** **Review mode launches an independent reviewer by default** when authorized and available, which uses worker capacity and quota. Say “use only the lead” for a local review.
 - **Full plans.** For a Full software job, the `senior` tier drafts the plan unless your session already runs that tier's model at that effort or higher. The lead checks and owns it.
 - **Worktrees.** Start each Full job in its own worktree where the host supports it, for example with **New worktree** in T3 Code. It starts from committed code, so commit any edits the job needs first. The lead does not commit unless you or the project rules ask for it.

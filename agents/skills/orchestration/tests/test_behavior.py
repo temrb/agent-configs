@@ -80,6 +80,9 @@ REQUIRED_STEPS = {
     "review-refused": ("refused", "fallback-review"),
     "review-unselected-model": ("unselected-model", "fallback-refused"),
     "native-claude-job": ("user",),
+    "intake-second-review": ("intake-returned",),
+    "intake-explicit-local": ("user", "user"),
+    "intake-no-route": (),
     "intake-once": ("intake-returned", "user"),
     "intake-dropped-exclusion": ("intake-returned",),
     "intake-failed": ("intake-ended",),
@@ -114,8 +117,9 @@ REQUIRED_STEPS = {
 # a rule's wording has to be made here too, so that it is deliberate.
 APPROACH_RULES = {
     1: {
-        "refine once": "[Refine the request](references/coordination.md#refine-the-request) "
-                       "once if it is unclear or the job is Full.",
+        "refine once": "Run [Prefine intake](references/coordination.md#refine-the-request) "
+                       "once per explicit invocation, including follow-ups and reviews. "
+                       "Skip only if Prefine is not installed.",
     },
     3: {
         "short checklist": "Use a short checklist for straightforward local work.",
@@ -204,16 +208,24 @@ SAFEGUARDS = {
                           "not select, as missing coverage that uses no round.",
     },
     "references/coordination.md": {
-        "intake runs once": "Do this once per request, even if the request splits into several jobs.",
-        "intake exceptions": "Skip this for follow-ups, resumed jobs, local-only requests and clear requests "
-                             "outside a Full job.",
-        "no Prefine": "Also skip it without the Prefine skill.",
+        "intake order": "Resolve intake before planning, starting a review or assigning other work.",
+        "explicit intake": "Run Prefine once per `$orchestration`, `/orchestration` or "
+                           "`$orchestration:orchestration` invocation, even for a clear review, Lite or Full job, "
+                           "follow-up or resumed job.",
+        "local intake": "For local-only work or if no worker can take the brief, apply Prefine locally "
+                        "within existing permissions.",
+        "implicit intake": "For a new unclear or Full request, use one eligible intake worker if Prefine "
+                           "is installed. Skip local-only requests, follow-ups and resumed jobs.",
+        "no repeat": "Splitting a request into jobs or continuing without a fresh invocation never repeats intake.",
         "one Prefine target": "Set the lead's model as the only target, or `model-neutral` if unknown.",
         "options stay out": "exact words without the invocation or its options, the mode,",
+        "worker keeps its model": "The target is the model that will read the prompt. Stay on your assigned "
+                                  "model and use Prefine’s guidance fallbacks if needed.",
         "models are reference": "never as targets or new requirements.",
         "original governs": "The user's words and later amendments govern. The refined version is only an aid.",
-        "intake failure": "If no listed model is eligible, or intake fails or is cancelled, "
-                          "continue from the original.",
+        "intake failure": "Report a missing installation. If installed Prefine cannot load or run, "
+                          "report failed intake. On failure or cancellation, continue from the original "
+                          "without a second attempt.",
         "exact words check": "Even without intake, compare the plan or checklist with the user's words both ways.",
         "missing prerequisite": "A check that fails only because a prerequisite is missing uses no attempt.",
         "irreversible step": "Unless the user already authorized that exact step, do not run it or ask about it. "

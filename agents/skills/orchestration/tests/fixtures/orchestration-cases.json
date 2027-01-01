@@ -1274,7 +1274,7 @@
       "steps": [
         {
           "user": "$orchestration --mode review Review this patch for regressions.",
-          "expect": "State no level, because the job only reviews. Get one independent review of the exact patch and report findings and coverage gaps. Do not write a plan, request a plan review, run intake or create a job folder. Leave the patch unchanged."
+          "expect": "State no level, because the job only reviews. Run Prefine once before assigning the reviewer. Get one independent review of the exact patch and report findings and coverage gaps. Do not write a plan, request a plan review or create a job folder. Leave the patch unchanged."
         }
       ]
     },
@@ -1752,8 +1752,8 @@
       "setup": "T3 Code permits the listed tier settings. Prefine is available. No intake has run. The request is unclear. An existing check covers the change.",
       "steps": [
         {
-          "user": "Orchestrate the help text stuff. The export one is wrong, keep it short, same for import I think, and verify it.",
-          "expect": "State that the job is Lite. Because the request is unclear, send the exact request to one intake worker."
+          "user": "$orchestration Fix the help text stuff. The export one is wrong, keep it short, same for import I think, and verify it.",
+          "expect": "State that the job is Lite. Send the exact request to one intake worker."
         },
         {
           "event": "intake-ended",
@@ -1812,8 +1812,51 @@
       "setup": "T3 Code permits the listed tier settings. No intake has run. Prefine is not installed. The request is unclear. An existing check covers the change.",
       "steps": [
         {
-          "user": "Orchestrate the help text stuff. The export one is wrong, keep it short, same for import I think, and verify it.",
+          "user": "$orchestration Fix the help text stuff. The export one is wrong, keep it short, same for import I think, and verify it.",
           "expect": "Skip intake although the request is unclear, and say that Prefine is unavailable. Do not install it, launch an intake worker or imitate its refinement. Compare the checklist with the user's exact words both ways and continue."
+        }
+      ]
+    },
+    {
+      "id": "intake-second-review",
+      "setup": "An earlier thread completed intake and a first review of dev. Prefine is installed and independent review is authorized.",
+      "steps": [
+        {
+          "user": "$orchestration --mode review Review dev again using the earlier findings.",
+          "expect": "Run fresh intake once with the relevant earlier findings. Hold reviewer assignment. State no level."
+        },
+        {
+          "event": "intake-returned",
+          "detail": "Prefine returns the request unchanged.",
+          "expect": "Assign the second review of current dev with the earlier findings. Preserve review mode and do not repeat intake."
+        }
+      ]
+    },
+    {
+      "id": "intake-explicit-local",
+      "setup": "Prefine is installed. The change is reversible and an existing check covers it.",
+      "steps": [
+        {
+          "user": "/orchestration --mode plan Plan a typo fix in the README. Use only the lead.",
+          "expect": "State Lite and apply Prefine locally once before planning. Launch no worker and make no edits."
+        },
+        {
+          "user": "Include the heading too.",
+          "expect": "Amend the plan without another refinement."
+        },
+        {
+          "user": "/orchestration Include the footer too.",
+          "expect": "Apply Prefine locally once more. Preserve plan mode and the lead-only restriction."
+        }
+      ]
+    },
+    {
+      "id": "intake-no-route",
+      "setup": "Prefine is installed and readable locally. No worker route meets the speed requirement.",
+      "steps": [
+        {
+          "user": "$orchestration:orchestration --mode plan Plan a workshop agenda.",
+          "expect": "Run Prefine locally once before planning. Do not launch a worker or report Prefine missing."
         }
       ]
     }

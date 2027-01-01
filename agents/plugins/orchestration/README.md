@@ -8,7 +8,7 @@ The package contains [portable metadata](plugin.json), a [Codex compatibility ma
 
 The lead [selects skills](skills/orchestration/references/skill-selection.md) by outcome and role, then includes applicable guidance and checks in worker briefs. Project rules govern optional advice. No additional skills are required to use Orchestration.
 
-The plugin targets Codex clients with local plugin support. [Shared coordination](skills/orchestration/references/coordination.md) applies across tasks. Separate guides cover [Full jobs](skills/orchestration/references/full-job.md), [independent review](skills/orchestration/references/review.md) and [software work](skills/orchestration/references/domains/software-development.md). If the Prefine skill is also installed, unclear requests and Full jobs are refined before planning.
+The plugin targets Codex clients with local plugin support. [Shared coordination](skills/orchestration/references/coordination.md) applies across tasks. Separate guides cover [Full jobs](skills/orchestration/references/full-job.md), [independent review](skills/orchestration/references/review.md) and [software work](skills/orchestration/references/domains/software-development.md). With Prefine installed, each explicit invocation runs intake once, including reviews and follow-ups. The lead refines locally when delegation is restricted.
 
 Each software role names a tier, and [one model file](skills/orchestration/references/models.md) maps tiers to models, efforts and fallbacks. Your own instructions take precedence, so a model table there overrides that file. Tiers apply to workers, and the lead keeps your session's model.
 
