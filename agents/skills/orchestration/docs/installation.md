@@ -31,6 +31,16 @@ Python 3.11 or later is optional. With it, the lead can run `scripts/jobcheck.py
 
 [Prefine](../../prefine/docs/installation.md) is optional. Install it where the lead and eligible workers can read it for [intake on every explicit invocation](../references/coordination.md#refine-the-request). The lead can run it locally.
 
+## Give workers project context
+
+The [personal-project default](../SKILL.md#establish-scope) needs no global instructions. If you're working on a client app or contributing to another project, the lead uses that context when it appears in your request or the project materials.
+
+For example, a reviewer might receive this [handoff](../references/coordination.md#carry-context-across-handoffs) alongside the exact request and revision.
+
+> Treat Daybook as the user's personal notes app for this review. They report that after saving a new title in local Chromium, Back shows the old title until reload. They expect the saved title immediately. Review the list and navigation tests in the supplied checkout, read-only. Report what the tests cover and what still needs a browser check.
+
+The project description grants no additional access. Keep any limits on files, data and services explicit.
+
 ## Allow the model tiers in T3 Code
 
 T3 Code lets a lead set the model and effort of a worker on its own provider only when the user asks for those settings. The skill cannot ask on your behalf. Without your request, a Codex lead may be unable to use the listed tiers or get required reviews, and jobs then end as unverified.

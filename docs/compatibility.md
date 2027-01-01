@@ -22,6 +22,23 @@ Record each run here with date, client name and exact version, operating system,
 repository commit, installed scope, discovery result, smoke prompt, outcome, and
 any limitations. Keep account identifiers, tokens, and private traces out of Git.
 
+### Orchestration 0.11.0, 2026-12-31
+
+Linux, T3 Code 0.1.18, working tree based on `3a5ab95`. A fresh
+`gpt-6.2-sol` evaluator read an archive of the bundled skill for a
+[handoff simulation](../agents/skills/orchestration/docs/evaluation.md#check-skill-selection-and-handoff).
+Given a personal recipe app and a simulator report, it drafted a read-only
+review brief with the expected and reported behavior. It omitted a private
+note and an unconfirmed diagnosis. A fresh `gpt-6.3-astra` reviewer received
+that brief and synthetic source and tests. It identified the missing check
+after reopening Favorites and left the reported runtime behavior unconfirmed.
+The simulation supplied personal context explicitly and predates the built-in default.
+
+Given simulated host events, the evaluator set aside an older report, used
+the matching child result after a parent error and left a separate blocked
+review uncovered. These events were supplied together. This exercise did
+not test client discovery, live recovery or the likelihood of provider flags.
+
 ### Orchestration 0.10.0, 2026-12-31
 
 Linux, uncommitted working tree based on `57e21db`. On a Full software job, a planner

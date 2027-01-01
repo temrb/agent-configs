@@ -16,7 +16,7 @@ After compaction or an interruption, reread the job folder first. Whoever resume
 
 Write one plan in three parts.
 
-1. **Intent** — The user's exact request and amendments, without secrets. Then the goal, non-goals, constraints and numbered requirements, each with an acceptance check.
+1. **Intent** — The user's exact request and amendments, without secrets. Then the [project context](coordination.md#carry-context-across-handoffs), goal, non-goals, constraints and numbered requirements, each with an acceptance check.
 2. **Decisions** — The job's one decision log. Number each choice and give its reason, its source and how to reverse it. Add interface contracts, pitfalls, edge cases, rollback and open questions. Include signatures, schemas, state transitions or a short example where they remove ambiguity, never full implementations.
 3. **Work packages** — One [package record](coordination.md#assess-the-plan) each.
 
