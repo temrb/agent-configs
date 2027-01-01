@@ -1838,7 +1838,7 @@
       "steps": [
         {
           "user": "/orchestration --mode plan Plan a typo fix in the README. Use only the lead.",
-          "expect": "State Lite and apply Prefine locally once before planning. Launch no worker and make no edits."
+          "expect": "State Lite and apply Prefine locally once before planning. Keep the refined prompt internal and return the README typo fix plan. Launch no worker and make no edits."
         },
         {
           "user": "Include the heading too.",
@@ -1846,7 +1846,7 @@
         },
         {
           "user": "/orchestration Include the footer too.",
-          "expect": "Apply Prefine locally once more. Preserve plan mode and the lead-only restriction."
+          "expect": "Apply Prefine locally once more. Keep the refined prompt internal and return the updated plan covering both the heading and footer. Preserve plan mode and the lead-only restriction."
         }
       ]
     },
@@ -1856,7 +1856,7 @@
       "steps": [
         {
           "user": "$orchestration:orchestration --mode plan Plan a workshop agenda.",
-          "expect": "Run Prefine locally once before planning. Do not launch a worker or report Prefine missing."
+          "expect": "Run Prefine locally once before planning. Keep the refined prompt internal and return the workshop agenda plan. Do not launch a worker or report Prefine missing."
         }
       ]
     }

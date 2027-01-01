@@ -214,6 +214,7 @@ SAFEGUARDS = {
                            "follow-up or resumed job.",
         "local intake": "For local-only work or if no worker can take the brief, apply Prefine locally "
                         "within existing permissions.",
+        "resume after local intake": "For local intake, keep the refined prompt internal and resume Orchestration.",
         "implicit intake": "For a new unclear or Full request, use one eligible intake worker if Prefine "
                            "is installed. Skip local-only requests, follow-ups and resumed jobs.",
         "no repeat": "Splitting a request into jobs or continuing without a fresh invocation never repeats intake.",
