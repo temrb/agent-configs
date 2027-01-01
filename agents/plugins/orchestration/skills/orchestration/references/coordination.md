@@ -127,16 +127,18 @@ Log each dispatch or write in Status before acting, then its outcome. From submi
 
 ## Reconcile interruptions
 
-Reconcile before retries, fallbacks, corrections or diagnosis. On host updates or resume, match planned assignments and holds to current host records. Revisit holds only on new evidence. Never poll for clearance.
+Restore any existing plan and Status first. Reconcile before retries, fallbacks, corrections or diagnosis. On host updates or resume, match planned assignments and holds to current host records. Revisit holds only on new evidence. Never poll for clearance.
 
 1. **What finished?** Only host records establish [settlement](#track-work) and attribution. Match alerts to exact requests and runs or mark unknown. Timing, silence and project errors prove neither flags nor clearance. Drop a mistaken local hold only if the host proves that alert was solely a transport error. Attribution clears no restriction. An ordinary failure has a known cause and no restriction.
 2. **What is usable?** Hold work an unexplained flag or refusal could affect. Stop affected work on a policy block. Include dependent work and all routes to the same goal. While held or blocked, never rewrite, retry or reroute.
 
    Track scope, source and release criteria in Status per alert and next action. Only the issuer or its formal delegate can explicitly lift a restriction or exclude that action. Neither settlement nor appeal lifts it. Use official feedback or review channels only with explicit authorization.
 
-3. **What can proceed?** Resume automatically only after resolving all holds on the action and rechecking access, permissions, inputs, checks and partial effects. Keep permitted evidence and valid decisions. Follow host transport rules. Never repeat a write with an unknown outcome.
+## Resume work
 
-   With clearance for a fresh submission, automatically resubmit unchanged on the same route only if the host confirms the original ended before launch. Log it in Status first. Allow one per original across resumes and new flags.
+Defer all recovery and dispatch until the required lead check passes. Resume automatically only after resolving all holds on the action and rechecking access, permissions, inputs, checks and partial effects. Keep permitted evidence and valid decisions. Follow host transport rules. Never repeat a write with an unknown outcome.
+
+With clearance for a fresh submission, automatically resubmit unchanged on the same route only if the host confirms the original ended before launch. Log it in Status first. Allow one per original across resumes and new flags.
 
 Update Status. Continue authorized independent work. Report gaps and affected resources together once per change.
 

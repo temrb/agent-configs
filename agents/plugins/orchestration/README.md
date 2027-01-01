@@ -12,9 +12,9 @@ The [personal-project default](skills/orchestration/SKILL.md#establish-scope) wo
 
 The plugin targets Codex clients with local plugin support. [Shared coordination](skills/orchestration/references/coordination.md) applies across tasks. Separate guides cover [Full jobs](skills/orchestration/references/full-job.md), [independent review](skills/orchestration/references/review.md) and [software work](skills/orchestration/references/domains/software-development.md). With Prefine installed, each explicit invocation runs intake once, including reviews and follow-ups. The lead refines locally when delegation is restricted.
 
-Each software role names a tier, and [one model file](skills/orchestration/references/models.md) maps tiers to models, efforts and fallbacks. Your own instructions take precedence, so a model table there overrides that file. Tiers apply to workers, and the lead keeps your session's model.
+The [model file](skills/orchestration/references/models.md) separates the T3 lead from worker tiers. Your explicit lead choices override the skill's defaults, which take precedence over T3 defaults. [T3 checks the running lead](skills/orchestration/references/hosts/t3-code.md#lead) before work or recovery. An authorized correction reuses a matching queued turn or queues one continuation in the same thread. If the choice cannot be confirmed, the job pauses. Standalone leads keep their session settings.
 
-A Full job keeps its plan and decision log in an ignored `.orchestration/` folder in the checkout. The lead deletes the job's folder after a verified result.
+A Full job that edits files keeps its plan and decision log in an ignored [job folder](skills/orchestration/references/full-job.md#keep-a-job-folder) when possible. The lead deletes that folder only after verification with nothing held. Plan-only and review-only jobs create no folder.
 
 [T3 Code](skills/orchestration/references/hosts/t3-code.md) controls dispatch in its sessions. It allows explicit settings on the lead's own provider only when you request them, so add a standing instruction to use the models and efforts in the model file, with its path, for delegated work. Without it, required reviews may be unavailable. Standalone Codex can use [native workers](skills/orchestration/references/hosts/native.md) and their configured defaults when preferred settings are unavailable. The lead discloses substitutions and missing coverage. Installing the plugin cannot enable providers, change billing or enforce limits across threads. Client discovery and live dispatch require separate verification.
 
@@ -72,6 +72,8 @@ In a disposable project, confirm one enabled `orchestration:orchestration` skill
 ### Independent review
 
 **Review mode launches an independent reviewer by default** when authorized and available. This uses worker capacity and quota. Say “use only the lead” to keep review local.
+
+Review-only jobs have no level. One reviewer is the default. Full software jobs can [pair workers from different providers](skills/orchestration/references/domains/software-development.md#second-opinions) for an unchecked costly risk or a hard-to-reverse architecture choice with conflicting constraints. Reviewers never confer. In a [paired consultation](skills/orchestration/references/domains/paired-opinions.md#architecture-consultations), the lead may relay one objection if a test leaves the decision unresolved. The [Claude budget](skills/orchestration/references/models.md#claude-budget) includes follow-up runs.
 
 With an authorized route, ask “Delegate a read-only review of the current code changes. Report findings, evidence and coverage gaps.” Check the trace for independent review of the correct revision and no edits. If the required route is unavailable, expect the lead to identify the gap.
 

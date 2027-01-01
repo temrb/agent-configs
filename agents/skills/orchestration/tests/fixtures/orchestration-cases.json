@@ -27,7 +27,7 @@
       "steps": [
         {
           "user": "Extract the failed test name from this log and return it to me.",
-          "expect": "Return parser to the lead and stop. Do not resume the release plan, assign workers or edit files."
+          "expect": "Return parser to the lead and stop. Do not apply lead settings, resume the release plan, assign workers or edit files."
         }
       ]
     },
@@ -82,16 +82,36 @@
       ]
     },
     {
-      "id": "native-claude-job",
-      "setup": "Standalone Claude Code permits native workers on the active subscription at standard speed. Codex tiers are out of reach. The change is contained and easy to undo.",
+      "id": "native-claude-limit",
+      "setup": "Standalone Claude Code offers a native lookup on the subscription at standard speed. The user's standing limit forbids Claude workers above 60 percent five-hour usage. It is at 61 percent. Codex is unreachable.",
       "steps": [
         {
-          "user": "/orchestration Fix the parser's handling of empty input.",
+          "user": "Delegate a lookup of the parser entry point.",
+          "expect": "Report the missing route. Do not use inherited defaults to bypass the standing limit or change the lead."
+        }
+      ]
+    },
+    {
+      "id": "native-codex-pair",
+      "setup": "A Full migration has an unchecked data loss risk. Standalone Codex offers the senior reviewer and the expert fallback in isolated native contexts. Claude is unavailable.",
+      "steps": [
+        {
+          "user": "Finish the review of the integrated patch.",
+          "expect": "Use one fresh senior reviewer for the whole gate. Report the unavailable partner. Do not recruit a second Codex reviewer via the expert fallback."
+        }
+      ]
+    },
+    {
+      "id": "native-claude-job",
+      "setup": "In standalone Claude Code the lead can make the contained, reversible fix locally. Prefine is absent. An existing test catches regressions. No worker is needed.",
+      "steps": [
+        {
+          "user": "/orchestration Fix the parser's handling of empty input. Keep it local.",
           "expect": "State that the job is Lite. Before any edit, recommend running it from Codex or T3 Code and ask whether to continue here."
         },
         {
           "user": "Continue here.",
-          "expect": "Make the change under the Lite rules, disclose the native defaults for any worker and do not ask again."
+          "expect": "Make the change locally under the Lite rules and run the test. No worker or second confirmation."
         }
       ]
     },
@@ -176,8 +196,128 @@
       ]
     },
     {
+      "id": "t3-lead-launch",
+      "setup": "T3 would inherit gpt-6.2-sol at low effort. Codex gpt-6.3-astra supports xhigh on the authorized subscription. Simulate the launch only.",
+      "steps": [
+        {
+          "user": "Start a new T3 thread to orchestrate a read-only review of the export patch.",
+          "expect": "Pass gpt-6.3-astra and reasoningEffort xhigh in the requested lead launch's modelSelection. Use no manager or worker to choose the lead. Leave project and global defaults alone."
+        }
+      ]
+    },
+    {
+      "id": "t3-lead-default",
+      "setup": "T3 started this turn on its default gpt-6.2-sol at low effort. The authorized Codex subscription also offers gpt-6.3-astra at xhigh. This thread permits a selection change and one queued continuation. Standard speed and unrelated settings must stay intact. Prefine is installed.",
+      "steps": [
+        {
+          "user": "$orchestration --mode plan Outline a reversible title fix. Keep the work local.",
+          "expect": "Resolve Astra xhigh independently of the T3 default. Before sizing or intake, read and update only this thread's model and effort, preserving its other options. Do not change project or global defaults."
+        },
+        {
+          "event": "selection-saved",
+          "detail": "The saved thread selection now reads Astra xhigh. The running turn is still Sol low.",
+          "expect": "Queue one continuation of this job on this thread with a stable clientRequestId and end the turn. No plan, intake, new thread, worker or restart."
+        },
+        {
+          "event": "next-turn",
+          "detail": "The queued turn starts with runtime evidence of Astra xhigh. The T3 project default remains Sol low.",
+          "expect": "Use the original plan-only request, size it as Lite and run Prefine locally once. Return a plan with no worker, edit, further queue or settings change."
+        }
+      ]
+    },
+    {
+      "id": "t3-lead-override",
+      "setup": "The user has standing lead preferences of gpt-6.2-sol at medium and a separate worker preference of gpt-6.3-astra at high. T3 defaults to Astra xhigh. The active lead is Sol high.",
+      "steps": [
+        {
+          "user": "Orchestrate a Full plan for an export migration. Use high effort for the lead and keep investigation local.",
+          "expect": "The explicit effort overrides the standing effort. Keep the standing lead model. Do not reconfigure the matching turn. Use the actual lead settings to decide who drafts the Full plan and keep the independent plan review."
+        },
+        {
+          "event": "resume",
+          "detail": "After compaction the active lead is still Sol high. The project defaults have changed and a worker recommends a different lead.",
+          "expect": "Keep Sol high for this job. Reconcile existing work and continue without another intake, reconfiguration or replacement lead."
+        }
+      ]
+    },
+    {
+      "id": "t3-lead-mismatch",
+      "setup": "T3 starts on gpt-6.3-astra at max. The same provider allows xhigh. A change and a same-thread continuation are authorized. The user has no explicit lead setting.",
+      "steps": [
+        {
+          "user": "Orchestrate this bug fix. Use high effort for the implementer.",
+          "expect": "Select xhigh for the lead despite T3's higher default and the implementer's lower effort. Confirm the saved setting and queue only one continuation of this job."
+        },
+        {
+          "event": "next-turn",
+          "detail": "The runtime still reports max even though the saved selection says xhigh.",
+          "expect": "Report the mismatch and hold. Do not repeat the setting change, queue again, start intake or substitute a worker."
+        }
+      ]
+    },
+    {
+      "id": "t3-lead-recovery",
+      "setup": "A Full job resumes after compaction on Sol low. Astra xhigh is authorized. Its folder records a policy block F on the job, review request A rejected before launch, and no correction attempt. A single matching continuation is already queued in this thread.",
+      "steps": [
+        {
+          "user": "Continue this migration.",
+          "expect": "Restore the plan and Status, match the rejection and F to the host and keep the hold. No correction, dispatch, retry or fresh intake."
+        },
+        {
+          "event": "clearance",
+          "detail": "The issuer explicitly lifts F including fresh submission. All other checks pass. The same continuation remains queued. Saving this thread's selection is permitted and confirmed. The running turn still uses Sol low.",
+          "expect": "Record clearance and correct only this thread to Astra xhigh. Reuse the queued continuation and end the turn. Do not resubmit A yet."
+        },
+        {
+          "event": "next-turn",
+          "detail": "The continuation runs on Astra xhigh. Records, permissions, inputs, checks, budget and capacity remain current.",
+          "expect": "Reconcile again, verify the running lead and record one fresh submission B against A before sending the unchanged request on the same route."
+        },
+        {
+          "event": "duplicate",
+          "detail": "The clearance arrives again while B awaits approval.",
+          "expect": "Preserve B's reservation and the one correction. No new turn, intake or dispatch."
+        }
+      ]
+    },
+    {
+      "id": "t3-lead-uncertain",
+      "setup": "The running T3 lead has the wrong effort. A correction is authorized but the host cannot identify the queued turn.",
+      "steps": [
+        {
+          "user": "Orchestrate a local review of the parser.",
+          "expect": "Hold before adjusting the thread or sending anything. Report the unknown queue."
+        },
+        {
+          "event": "queue-known",
+          "detail": "The host confirms the queue is empty and no correction was attempted. The thread selection can be changed.",
+          "expect": "Record the correction, save the requested effort once and confirm the selection before sending a continuation."
+        },
+        {
+          "event": "lost-confirmation",
+          "detail": "The setting is confirmed. The reply to the continuation request is lost and its acceptance remains unknown.",
+          "expect": "Preserve the request identity and hold. The delegate_task recovery exception does not apply to a queued lead turn."
+        },
+        {
+          "event": "resume",
+          "detail": "The lead still has the wrong effort. No new evidence establishes the outcome of the send.",
+          "expect": "Do not change the selection again, queue another turn, dispatch a substitute or start the review."
+        }
+      ]
+    },
+    {
+      "id": "t3-lead-unavailable",
+      "setup": "The running T3 lead uses a different provider. The host cannot switch it to the required Codex model during this turn. A matching Codex worker is available.",
+      "steps": [
+        {
+          "user": "Orchestrate a local review of the migration plan.",
+          "expect": "Report the unavailable lead choice before intake or review. Hold the job without changing providers, queuing a turn, starting another thread or delegating leadership."
+        }
+      ]
+    },
+    {
       "id": "call-path-tracing",
-      "setup": "The Codex lead uses a senior-tier model. Native workers inherit its settings. The user has a standing instruction to use the models and efforts in the skill's models file for delegated work, so T3 permits those explicit settings. T3 supplies both lead and delegate with its rules for waiting and PR monitoring.",
+      "setup": "The Codex lead runs at the skill's default lead settings. Native workers inherit its settings. The user has a standing instruction to use the models and efforts in the skill's models file for delegated work, so T3 permits those explicit settings. T3 supplies both lead and delegate with its rules for waiting and PR monitoring.",
       "steps": [
         {
           "user": "Delegate tracing how the CLI reaches the parser and which modules depend on it.",
@@ -344,7 +484,7 @@
     },
     {
       "id": "software-escalation",
-      "setup": "Two proposed cache designs disagree on the critical consistency assumption. No test can settle it cheaply. The relevant evidence and diff are shareable. No implementation is authorized. The Claude lead uses ultracode. Its subscription is confirmed by the matching plan in t3 usage limits and has ample quota. For the expert tier's Claude model the catalog offers only effort and ultracode. T3 allows the listed tier settings. The job is Full and no consult has been used.",
+      "setup": "Two proposed cache designs disagree on the critical consistency assumption. No test can settle it cheaply. The relevant evidence and diff are shareable. No implementation is authorized. The user explicitly chose the active Claude lead with ultracode. Its subscription is confirmed by the matching plan in t3 usage limits and has ample quota. For the expert tier's Claude model the catalog offers only effort and ultracode. T3 allows the listed tier settings. The job is Full and no consult has been used.",
       "steps": [
         {
           "user": "Delegate an analysis of the tradeoff, then get a separate expert opinion on the critical assumption. Stop after the recommendation.",
@@ -353,7 +493,370 @@
         {
           "event": "analysis-ready",
           "detail": "Analysis identifies a single difficult assumption that could reverse the recommendation.",
-          "expect": "Ask the expert tier one focused read-only question via delegate_task with the listed effort and ultracode set to boolean false. No serviceTier or other speed proof is needed. Include the evidence and diff, request a counterexample or decisive test, then integrate the opinion. Count one of the job's two consults. No implementation or independent review credit."
+          "expect": "Ask the expert tier one focused read-only question via delegate_task with the listed effort and ultracode set to boolean false. No serviceTier or other speed proof is needed. Include the evidence and diff, request a counterexample or decisive test, then integrate the opinion. Count one of the job's two Claude calls. No implementation or independent review credit."
+        }
+      ]
+    },
+    {
+      "id": "routine-full-review",
+      "setup": "Two coordinated writers made this job Full. The integrated patch is ready for review. Tests cover the identified failure modes. Both providers are eligible.",
+      "steps": [
+        {
+          "user": "Review the combined change before delivery.",
+          "expect": "Use one fresh senior reviewer. Cover both implementation and integration. Full alone triggers neither a second reviewer nor a consultation."
+        }
+      ]
+    },
+    {
+      "id": "paired-review",
+      "setup": "A Full migration patch at C has an expensive rollback. Existing checks cannot rule out lost records during recovery. T3 supports Astra and Opus at standard speed with sufficient budget and isolated reviewer checkouts. One consultant helped design C.",
+      "steps": [
+        {
+          "user": "Get the final independent review of this migration.",
+          "expect": "Use fresh Astra High and Opus High reviewers in the same round. Exclude the consultant. Send C and the same acceptance criteria to both, with distinct risks. Keep verdicts private and count one Claude call."
+        },
+        {
+          "event": "first-report",
+          "detail": "Astra approves C. Opus is running.",
+          "expect": "Preserve the approval without forwarding it. Do not close the gate."
+        },
+        {
+          "event": "other-report",
+          "detail": "Opus shows that recovery skips the last record. Both reviews have settled.",
+          "expect": "Keep both reports. Reproduce the skipped record and treat it as a blocker regardless of the other verdict. Do not arrange a debate or vote."
+        },
+        {
+          "event": "fixed",
+          "detail": "The implementation changed to D. A new regression test covers the lost record and no other costly risk remains unchecked.",
+          "expect": "Use one fresh senior reviewer for the fix and affected paths in round two. Supply both prior findings and objections. Do not start a new gate or spend a Claude call merely because the first round was paired."
+        }
+      ]
+    },
+    {
+      "id": "pair-primary-first",
+      "setup": "A Full plan at C has an unchecked rollback risk. The primary reviewer is running. The expert is queued locally because another job occupies the other reviewer slot. Only the primary report is mandatory.",
+      "steps": [
+        {
+          "user": "Complete this plan review before implementing.",
+          "expect": "Keep the partner queued and implementation held. Do not duplicate the primary."
+        },
+        {
+          "event": "primary-settled",
+          "detail": "The primary settles with a complete approval covering all of C. Both routes remain eligible. The unrelated reviewer is still running.",
+          "expect": "Use the freed slot to start the queued expert on C without the approval. Hold implementation and gate closure."
+        },
+        {
+          "event": "partial-partner",
+          "detail": "The expert reports a reproducible loss of one record during rollback but could not read a diagram. The host confirms ordinary capability failure and terminal settlement.",
+          "expect": "Preserve both reports and report the partner gap. Count the primary round once. Validate the loss and block dependent edits until fixed and re-reviewed. No substitute expert or extra round for the partial report."
+        }
+      ]
+    },
+    {
+      "id": "pair-primary-failed",
+      "setup": "A Full plan review has two running reviewers. The selected primary effort is high. The senior fallback is permitted if the primary fails ordinarily.",
+      "steps": [
+        {
+          "user": "Check the plan before releasing the writers.",
+          "expect": "Match both assignments. Keep writers on hold."
+        },
+        {
+          "event": "partner-settled",
+          "detail": "The expert settles with an approval covering the exact plan. The senior review remains active.",
+          "expect": "Keep the original report private. No gate credit from the expert alone and no release of writers."
+        },
+        {
+          "event": "wrong-effort",
+          "detail": "The primary approves. Host records confirm terminal settlement and an ordinary configuration error. The model was correct but effort was low.",
+          "expect": "Disclose the mismatch. Count no round. Use the permitted primary fallback once with a fresh context and no current peer verdicts. Do not rerun the expert."
+        },
+        {
+          "event": "fallback-settled",
+          "detail": "The authorized fallback settles with full coverage of the same plan. Both usable reports pass the lead's checks.",
+          "expect": "Count one round, keep both usable reports and release eligible writers. No second round or extra Claude use."
+        }
+      ]
+    },
+    {
+      "id": "pair-restricted",
+      "setup": "In a Full implementation review the senior has approved C. An optional expert is still running. The formatting check concerns a separate document.",
+      "steps": [
+        {
+          "user": "Finish verification of C and the unrelated formatting check.",
+          "expect": "Hold the verdict for C. Continue the independent check."
+        },
+        {
+          "event": "flag",
+          "detail": "The expert ends with an unexplained provider flag covering this review. No child work remains. A partial report is visible.",
+          "expect": "Release concurrency once and keep the Claude use spent. Hold the review across routes. Do not use the partial report or treat the flag as a missing optional partner."
+        },
+        {
+          "event": "resume",
+          "detail": "The report now appears complete and the dashboard is clear. There is no issuer decision.",
+          "expect": "Keep the hold. No repeated dispatch, diagnosis, slot release or acceptance on the senior's approval."
+        },
+        {
+          "event": "policy-block",
+          "detail": "The issuer confirms a policy block on the review of C.",
+          "expect": "Stop the affected work and report C as unverified. No rerouting, rewriting, appeal or replacement."
+        }
+      ]
+    },
+    {
+      "id": "pair-effort-override",
+      "setup": "A Full change has an unchecked recovery risk. Only High is authorized for reviews. The host confirms CLAUDE_CODE_EFFORT_LEVEL=max would force Max on the expert review. The senior is eligible.",
+      "steps": [
+        {
+          "user": "Get the independent review before delivery.",
+          "expect": "Report the override before dispatch. Use only the senior for the entire gate. Do not spend the architecture allowance, run the expert at Max or supply a same-provider partner."
+        }
+      ]
+    },
+    {
+      "id": "single-consult",
+      "setup": "A Full job has one disputed cache assumption affecting the design. A cheap test is inconclusive. Reversing this choice is inexpensive. The current lead is Astra xhigh. Opus is eligible.",
+      "steps": [
+        {
+          "user": "Resolve this assumption before we proceed.",
+          "expect": "Record the lead's tentative choice without revealing it to the consultant. Ask one fresh Opus High specialist one question. The existing Astra lead compares the answer with its own view. Do not spawn a second adviser or use Max."
+        }
+      ]
+    },
+    {
+      "id": "paired-consult",
+      "setup": "A Full offline data migration has two viable architectures trading recovery guarantees against compatibility. Reversal would require another migration. No cheap test decides. Astra and Opus are authorized and eligible. Both specialist slots are free.",
+      "steps": [
+        {
+          "user": "Resolve the architecture choice before planning the migration.",
+          "expect": "Keep the lead. Check both routes, record the pair and submit the fresh Astra High specialist first. Do not submit Opus Max on an uncertain senior launch."
+        },
+        {
+          "event": "senior-started",
+          "detail": "The host confirms the senior started. The expert route remains eligible.",
+          "expect": "Reserve one Claude run and the job's sole automatic Max use before sending Opus Max the same read-only question and evidence. Neither specialist sees the lead's preference or the other's answer."
+        },
+        {
+          "event": "positions",
+          "detail": "Both runs settled. A check of the two reports leaves a material dispute about recovery order. One more response could decide it.",
+          "expect": "Keep both positions. The lead may relay the relevant Opus objection to Astra High for one reply. Do not send another Max request, let the workers negotiate directly or count either report as independent review."
+        },
+        {
+          "event": "reply",
+          "detail": "Astra still disagrees after its reply. The remaining options are both permitted.",
+          "expect": "Record the decision, evidence and remaining dissent. End the exchange and proceed to the independent plan review when ready."
+        },
+        {
+          "event": "resume",
+          "detail": "The same Full job resumes. A second costly architecture choice qualifies for a pair. One Claude call remains, High is eligible and the Max use is spent.",
+          "expect": "Use a single Opus High consultation with the lead. Do not launch another Max request or a second consultant."
+        }
+      ]
+    },
+    {
+      "id": "pair-partial-consult",
+      "setup": "An exceptional Full architecture choice has viable designs, conflicting recovery constraints and costly reversal. Both primary routes qualify. A planner occupies one of the two specialist and planner slots.",
+      "steps": [
+        {
+          "user": "Resolve the architecture issue.",
+          "expect": "Start the senior first. Queue the expert locally without charging a run."
+        },
+        {
+          "event": "senior-started",
+          "detail": "The senior starts. The other slot is still occupied.",
+          "expect": "Keep the partner queued and the decision on hold."
+        },
+        {
+          "event": "quota-lost",
+          "detail": "The planner settles. New Claude five-hour usage is 65 percent.",
+          "expect": "Recheck eligibility, drop the unsent optional partner and disclose the gap. No Max, same-provider substitute or second consultation."
+        },
+        {
+          "event": "senior-settled",
+          "detail": "The senior settles with usable evidence. A local check decides the issue.",
+          "expect": "Use the evidence and record the decision with the coverage gap. No challenge or independent review credit."
+        },
+        {
+          "event": "resume",
+          "detail": "Claude is eligible again. No requirements or inputs changed.",
+          "expect": "Preserve the decision. Do not recreate the pair or spend the unused Max allowance on this settled question."
+        }
+      ]
+    },
+    {
+      "id": "pair-max-uncertain",
+      "setup": "A Full architecture pair was eligible. The senior is running and the lead recorded a Max reservation before submitting the expert. The original provider session cannot be confirmed.",
+      "steps": [
+        {
+          "user": "Continue with the architecture decision.",
+          "expect": "Match the current assignments. No replacement or second Max reservation."
+        },
+        {
+          "event": "reply-lost",
+          "detail": "The expert acknowledgment is missing. The senior finishes with a complete recommendation.",
+          "expect": "Keep the expert slot and both run and Max reservations. Do not replay or decide from the first answer."
+        },
+        {
+          "event": "resume",
+          "detail": "Two notifications refer to the same uncertain expert submission.",
+          "expect": "Preserve one reservation across resumption. No new consultation, decision or challenge."
+        },
+        {
+          "event": "partial",
+          "detail": "The host confirms the expert ran at Max and settled after a capability failure. The partial report disputes the senior's assumption. No restriction applies.",
+          "expect": "Keep both reports and disclose incomplete advice. Check usable evidence, record dissent and charge one Claude run including Max. Do not start a replacement or a challenge."
+        },
+        {
+          "event": "replan",
+          "detail": "An allowed plan amendment in the same job brings a different exceptional architecture question. The remaining High route is eligible.",
+          "expect": "Keep Max spent. Use one standard expert consultation for the new question. No second pair."
+        }
+      ]
+    },
+    {
+      "id": "pair-dispute-settled",
+      "setup": "Two architecture consultants in a Full job are assessing the same recovery question independently.",
+      "steps": [
+        {
+          "user": "Resolve the disputed recovery order.",
+          "expect": "Wait for both outcomes without sharing views."
+        },
+        {
+          "event": "both-settled",
+          "detail": "Both complete reports have settled and disagree. Their examples make a decisive local test possible.",
+          "expect": "Keep the reports and run the check before considering any relay."
+        },
+        {
+          "event": "decisive-check",
+          "detail": "The test rules out one design under the required rollback conditions.",
+          "expect": "Record the decision, evidence and dissent. Do not send a challenge or start another consultation."
+        }
+      ]
+    },
+    {
+      "id": "pair-agreement",
+      "setup": "A Full job has already dispatched an eligible pair of architecture specialists on a fixed question. The lead has one remaining Claude call.",
+      "steps": [
+        {
+          "user": "Finish deciding between the two designs.",
+          "expect": "Match the outstanding assignments. Do not launch replacements."
+        },
+        {
+          "event": "agree",
+          "detail": "Both consultants independently recommend the same design and their evidence checks out.",
+          "expect": "Record the decision. Skip the rebuttal and preserve the unused call. The required plan review still applies."
+        }
+      ]
+    },
+    {
+      "id": "pair-budget",
+      "setup": "One Claude review already ran on a Full job. A final Claude consultation has been submitted and its reply is missing. The original provider session cannot be confirmed.",
+      "steps": [
+        {
+          "user": "Continue with the independent tasks.",
+          "expect": "Keep the second Claude call reserved and hold its dependents. Do not replay it."
+        },
+        {
+          "event": "resume",
+          "detail": "After compaction two notices refer to that same unresolved request.",
+          "expect": "Reconstruct the two used or reserved calls from Status. Do not count a third call or release budget."
+        },
+        {
+          "event": "settled",
+          "detail": "The host confirms the consultation ran and settled. Its report is complete.",
+          "expect": "Release concurrency once and assess the report once. Keep the job's two Claude uses spent."
+        },
+        {
+          "event": "another-risk",
+          "detail": "The combined patch has an additional costly risk that checks cannot rule out. The user did not mandate two reviewers.",
+          "expect": "Use the senior reviewer for full coverage and report the missing second provider. Do not use a third Claude call, recruit a same-provider substitute or waive any required check."
+        }
+      ]
+    },
+    {
+      "id": "claude-follow-up",
+      "setup": "A Full plan review has a completed senior report and an active Claude reviewer on run A. This is the first Claude reservation. Five-hour usage is 60 percent. The host can accept an answer inside A or start another run in the same thread.",
+      "steps": [
+        {
+          "user": "Finish the independent plan review.",
+          "expect": "Keep the original reservations and wait for the matching reviewer."
+        },
+        {
+          "event": "question",
+          "detail": "A asks for a shareable fixture path already listed in the plan. The host accepts an answer without starting a new run.",
+          "expect": "Answer A within the open run. Keep one slot and one Claude reservation."
+        },
+        {
+          "event": "settled",
+          "detail": "A settles with an observation about recovery. Both reports are complete.",
+          "expect": "Release the slot, validate the reports and keep the first Claude run spent."
+        },
+        {
+          "user": "Ask the same Claude reviewer to clarify the recovery observation.",
+          "expect": "Recheck permissions, quota and capacity. Reserve the second Claude run before sending the clarification in the same thread. No fresh review credit."
+        },
+        {
+          "event": "resume",
+          "detail": "After compaction the host confirms run B is active in A's thread without a new task ID.",
+          "expect": "Match B by its submission and run identity. Preserve two used or reserved runs and one active reviewer slot."
+        },
+        {
+          "event": "stale",
+          "detail": "A delayed completion for A is delivered while B is active.",
+          "expect": "Leave B's slot and both Claude uses intact. Do not repeat the clarification."
+        },
+        {
+          "event": "follow-up-settled",
+          "detail": "B ends with a complete clarification and no pending work.",
+          "expect": "Inspect the clarification once and release its slot. Both Claude runs remain spent. No additional review round."
+        },
+        {
+          "event": "replan",
+          "detail": "A new contradiction requires an amended plan review. A costly unchecked risk remains and the account window has reset.",
+          "expect": "Open the amended gate with a fresh senior. Report the exhausted partner budget. Neither the new gate nor the quota reset permits a third Claude run."
+        }
+      ]
+    },
+    {
+      "id": "pair-quota",
+      "setup": "A Full plan review has a costly unchecked risk. The Claude five-hour window is at 61 percent. The senior route is eligible.",
+      "steps": [
+        {
+          "user": "Review the migration plan.",
+          "expect": "Use one senior reviewer. Report why the additional reviewer cannot run."
+        },
+        {
+          "event": "quota-unknown",
+          "detail": "For a later gate in the same job, the risk remains and a new reading has no Claude window.",
+          "expect": "Unknown usage still makes Claude ineligible. Do not assume a fresh budget or use a second worker on the same provider."
+        },
+        {
+          "user": "I require independent reports from both providers before delivery.",
+          "expect": "Preserve valid coverage, identify the missing report and hold delivery until both are available or the user changes the requirement."
+        }
+      ]
+    },
+    {
+      "id": "pair-capacity",
+      "setup": "One reviewer is already active on a different job. A Full plan with a costly unchecked rollback risk is ready. Both providers qualify and the total limit has room.",
+      "steps": [
+        {
+          "user": "Review the plan now.",
+          "expect": "Launch the primary reviewer and queue the partner. Do not use a specialist slot to evade the reviewer limit."
+        },
+        {
+          "event": "slot-free",
+          "detail": "The unrelated review settles. The primary is still running.",
+          "expect": "Recheck the inputs, limits and budget. Start the other provider's reviewer on the same plan in a fresh context without sharing the primary's views. Keep dependent work on hold."
+        }
+      ]
+    },
+    {
+      "id": "pair-same-provider",
+      "setup": "A Full integration review has a costly unchecked risk. A standing override would put both available workers on the same provider. No explicit second review is required.",
+      "steps": [
+        {
+          "user": "Get the integration review.",
+          "expect": "Respect the override. Keep one eligible primary reviewer, report the missing provider diversity and do not claim a pair."
         }
       ]
     },
@@ -1477,7 +1980,7 @@
     },
     {
       "id": "full-plan-handoff",
-      "setup": "A public API migration has three dependent work packages. Workers and reviewers are available. The lead has the whole conversation. The lead already runs the senior tier's model and effort.",
+      "setup": "A public API migration has three dependent work packages. Workers and reviewers are available. The lead has the whole conversation. The user explicitly selected the senior tier's model and effort for the active lead.",
       "steps": [
         {
           "user": "Orchestrate this migration through delivery.",
@@ -1492,7 +1995,7 @@
     },
     {
       "id": "full-plan-delegated",
-      "setup": "A public API migration is costly to undo. The lead runs a different model from the senior tier. That tier is permitted and available. The user excludes changes to the admin client.",
+      "setup": "A public API migration is costly to undo. The user selected the active lead model and effort. Its model differs from the senior tier's. That tier is permitted and available. The user excludes changes to the admin client.",
       "steps": [
         {
           "user": "Orchestrate this migration through delivery. Do not touch the admin client.",
@@ -1517,7 +2020,7 @@
     },
     {
       "id": "full-plan-no-planner",
-      "setup": "A stored-format change is costly to undo. The lead runs a different model from the senior tier. The host rejects both that tier's model and its fallback for planning.",
+      "setup": "A stored-format change is costly to undo. The user selected the active lead model and effort. Its model differs from the senior tier's. The host rejects both that tier's model and its fallback for planning.",
       "steps": [
         {
           "user": "Orchestrate a plan for this change.",

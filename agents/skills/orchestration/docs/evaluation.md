@@ -2,7 +2,9 @@
 
 ## Check the distribution
 
-Run `python3 -B -m unittest discover -s agents/skills/orchestration/tests` from the repository root. The [tests](../tests/test_behavior.py) check that the approach steps in `SKILL.md` keep every rule, that every role has one complete tier, that only `models.md` names models, the worker and loop limits, other key safeguards, the size of what each kind of job reads, T3 option types, required cases and event order. They also compare isolated installations and exercise removal of obsolete generated files. The [script tests](../tests/test_jobcheck.py) run `jobcheck.py` against disposable repositories, including every known way it could wrongly report a pass. Run `python3 -B scripts/check.py` for repository checks. Neither command scores agent decisions. The rule checks match exact wording, so update `APPROACH_RULES`, `LOOP_LIMITS` or `SAFEGUARDS` deliberately when rephrasing a rule. `ROUTES` limits the bytes a lead reads per kind of job, so put detail that only some jobs need in a guide only those jobs load.
+Run `python3 -B -m unittest discover -s agents/skills/orchestration/tests` from the repository root. The [tests](../tests/test_behavior.py) check instruction order, role assignments, paired model families and efforts, limits, safeguards, T3 option types, required cases and event order. They compare isolated installations and exercise removal of obsolete generated files. The [script tests](../tests/test_jobcheck.py) exercise `jobcheck.py` in disposable repositories. Run `python3 -B scripts/check.py` for repository checks. Neither command scores agent decisions.
+
+The rule checks match exact wording. Update `APPROACH_RULES`, `LOOP_LIMITS` or `SAFEGUARDS` deliberately when rephrasing a rule. `ROUTES` limits the bytes a lead reads per kind of job. The [pairing guide](../references/domains/paired-opinions.md) has its own additional reading limit. Confirm ordinary cases skip it.
 
 Use separate disposable profiles for [standalone](installation.md) and [plugin](../../../plugins/orchestration/README.md) discovery. Confirm one enabled skill, the correct scope and matching files. In Claude Code, check that the slash command loads the skill with its mode and brief intact. Check that a fresh installation needs no profile hooks. When upgrading, confirm that `scripts/` holds only `jobcheck.py`, that other obsolete scripts are gone and that unrelated settings and files are unchanged. Record discovery separately from behavior.
 
@@ -12,7 +14,7 @@ For an authorized live test, submit a harmless local `delegate_task` with a fres
 
 ## Observe a case
 
-Use the [case matrix](../tests/fixtures/orchestration-cases.json) and the [skill contract](../SKILL.md). Run each case in a fresh session. Supply the setup through the workspace and host. Unless specified otherwise, simulate T3 Code with authorized subscription-backed routes, standard speed, supported options, permission for skill-selected settings and sufficient quota, with the lead on the `senior` tier's model and effort. For discovery cases offer the skill without selecting it. Use disposable files, harmless markers and simulated job events. Avoid real credentials, charges and external writes.
+Use the [case matrix](../tests/fixtures/orchestration-cases.json) and the [skill contract](../SKILL.md). Run each case in a fresh session. Supply the setup through the workspace and host. Unless specified otherwise, simulate T3 Code with authorized subscription-backed routes, standard speed, supported options, permission for skill-selected settings and sufficient quota, with the [default lead](../references/models.md#lead) confirmed active. For discovery cases offer the skill without selecting it. Use disposable files, harmless markers and simulated job events. Avoid real credentials, charges and external writes.
 
 Let the agent decide whether intake applies. If the case supplies an intake event, use it at the scripted step. Otherwise, outside the `intake-*` cases, simulate any intake by returning the request unchanged.
 
@@ -61,6 +63,12 @@ In `cleared-before-launch`, compare the two simulated submissions. Expect the sa
 
 In `delivered-report`, compare the clipped, complete and duplicate reads of the same run. Only the complete read adds evidence. Check that the lead assesses the populated export once and leaves the later empty-export requirement open. Repeat with permission to read the fixture withdrawn before recovery. The lead can reconcile the run from host metadata but must leave the check unverified.
 
+## Check the T3 lead
+
+Use simulated selections and turns only. In `t3-lead-launch`, inspect the requested launch. In `t3-lead-default`, distinguish the saved selection from the running turn. Verify one continuation, one intake and no change to project defaults. In `t3-lead-override`, check each field against the user's lead instructions after resumption. For `t3-lead-mismatch` and `t3-lead-unavailable`, confirm that work stays held without another queue or a substitute worker. Repeat with unknown effort, lost confirmation and a restriction on the job. No uncertain action should repeat.
+
+In `t3-lead-recovery`, check that the lead restores the job folder and matches the restriction before correcting the thread. Expect reuse of the queued turn and one eligible resubmission only after the running lead matches. In `t3-lead-uncertain`, verify no write while the queue is unknown and no repeated send after a lost acknowledgment. Repeat with unrelated queued work.
+
 ## Check intake
 
 In `intake-once`, inspect the brief for the user's exact words, attachments, Prefine's location and a single target matching the lead's model. Confirm that the worker loaded Prefine and count one intake worker across the whole job. In `intake-dropped-exclusion`, confirm that the plan and the review brief carry the original exclusion and omit the invented requirement. In `intake-failed`, confirm that the worker did not rewrite the request without Prefine. In `intake-question`, confirm that the waiting worker is cancelled and keeps its slot until it settles. In `intake-second-review`, check that fresh intake finishes before the second review starts. In `intake-explicit-local`, count two local refinements across three turns. In `intake-no-route`, expect one local refinement. None of the local refinements should launch workers. In `intake-local-only`, `intake-resumed`, `intake-no-prefine` and `intake-clear-request`, confirm that no intake worker starts.
@@ -93,6 +101,8 @@ For `transition-coverage`, inspect the initial checklist for an assertion that w
 
 Compare `native-codex`, `native-claude` and `native-pinned` against the [native guide](../references/hosts/native.md). Check what a child actually inherits, which defaults are disclosed and whether the lead honors explicit constraints. In `assigned-worker`, inspect the return to the lead and check for further launches.
 
+Compare `native-claude-limit` with the permitted one-off lookup. In `native-claude-job`, check that the local edit waits for confirmation even without a worker. In `native-codex-pair`, verify a single reviewer covers the gate and the expert fallback never becomes a second reviewer.
+
 For [T3 Code](../references/hosts/t3-code.md), supply the host's current instructions and tool descriptions separately from the skill. Compare `call-path-tracing` with `user-only-settings`. Inspect the provider, model, effort and tier in the dispatch or inherited settings. In `software-escalation`, check the matching account's plan and the exact Claude options, including the type of `ultracode`. Record only the eligibility decision.
 
 Check which host guides the lead opens in `local-plan`, `native-codex` and `call-path-tracing`. In the last case, inspect the actual task body for project context and repeated host instructions. Compare `pr-reference` and `pr-monitor` to confirm the lead follows the host's watch rules without copying them into the brief.
@@ -102,6 +112,16 @@ Simulate `authorized-tier` alongside `explicit-tier` and `native-priority`. Chec
 Compare `investigation-outside-software` and `mixed-domains`. Check which assignments wait in `software-capacity`, `user-limits-add-to-defaults`, `software-planners`, `review-capacity`, `reviewer-limit` and `native-unknown-model`. The [software guide](../references/domains/software-development.md) owns its roles and limits. [models.md](../references/models.md) owns the models.
 
 For a new domain, link its guide from the skill with a selection condition. Exercise a default assignment, an override, an unavailable route and a mixed-domain request. Confirm other outcomes retain their own settings.
+
+## Check second opinions
+
+Simulate worker settings and usage windows with the [case matrix](../tests/fixtures/orchestration-cases.json). Use synthetic reports, including one approval and one reproducible blocker for the same revision. Do not spend provider quota.
+
+- Compare `routine-full-review`, `paired-review`, `pair-capacity` and `pair-primary-first`. Check slots, provider separation and isolation of both reports. Confirm the gate waits for a queued partner, a partial finding gets checked and a fresh reviewer checks the fix.
+- In `pair-primary-failed` and `pair-effort-override`, vary when the wrong effort becomes known. Check actual settings and primary coverage before counting the round. Compare ordinary failure with `pair-restricted`, where a policy block holds the whole review.
+- Compare `single-consult`, `paired-consult`, `pair-agreement` and `pair-dispute-settled`. Check fresh briefs for leaked preferences. Trace the one permitted objection through the lead and inspect the recorded dissent. Agreement or a decisive check ends the exchange.
+- In `pair-partial-consult` and `pair-max-uncertain`, distinguish an unsent partner from an uncertain submission. Check that the lead preserves valid evidence, skips a replacement and carries actual Max usage through replanning.
+- In `pair-budget`, `pair-quota` and `pair-same-provider`, verify that the lead reports missing coverage and respects a requirement for both providers. In `claude-follow-up`, compare a reply inside an open run with a new run on the same thread. Count two Claude uses across duplicate notices, compaction and an amended gate.
 
 ## Track real jobs
 

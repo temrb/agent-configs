@@ -71,6 +71,16 @@ Context: The user also allows list.test at C. Still read-only and offline.
 
 This exchange needs no extra worker. The lead adds context on receipt, so the JSON stays usable as returned. The skill has no hook to intercept messages or restore a lost plan.
 
+## T3 lead selection
+
+Orchestration reads the [lead default](../references/models.md#lead) for every T3 job, even when all work stays with the lead. Set a different lead model or effort in your request or standing instructions. A choice for a worker applies only to that worker.
+
+When a new lead thread is requested, the launcher can supply the choice from the start. In an existing thread, T3 may have started the turn on a different model or effort. The lead first restores any job records and [reconciles holds](../references/coordination.md#reconcile-interruptions). It [checks the running turn](../references/hosts/t3-code.md#lead) before work or recovery.
+
+An authorized correction saves the choice for this thread, reuses a matching queued continuation or queues one if none exists. Uncertain queue state or unrelated queued work prevents correction. The selection persists for later turns. Project and global defaults stay unchanged.
+
+If T3 cannot make the change, for example because a provider switch requires an idle thread, the lead reports the mismatch and holds the job. A saved selection alone cannot confirm the running model. The skill has no hook before the first turn.
+
 ## Allow the model tiers in T3 Code
 
 T3 Code lets a lead set the model and effort of a worker on its own provider only when the user asks for those settings. The skill cannot ask on your behalf. Without your request, a Codex lead may be unable to use the listed tiers or get required reviews, and jobs then end as unverified.
