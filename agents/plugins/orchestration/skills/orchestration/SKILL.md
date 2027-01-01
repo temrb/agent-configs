@@ -13,6 +13,8 @@ The parent leads the work. Follow host rules and the user's limits on actions, d
 
 Use the brief after the invocation. Claude Code supplies the text after `/orchestration` as command arguments. When invoked alone, use the preceding task or attached plan. If there is no identifiable task, ask for the desired outcome.
 
+For software work, assume the user is developing, debugging or maintaining their own personal project unless the request, instructions or evidence indicate otherwise. Include that context in relevant handoffs.
+
 Accept one optional `--mode VALUE` or `--mode=VALUE` after the skill name. Stop parsing at the first task word or `--`. If an option is unknown or repeated, or its value is missing or invalid, stop and explain the correction. Clarify material conflicts before doing the disputed work.
 
 - **auto** — Infer the stopping point from the brief. This is the default and can also be written `--mode auto`.
@@ -39,11 +41,11 @@ Run without the user. [Settle questions](references/coordination.md#settle-quest
 2. Check applicable project instructions and available skill descriptions. When guidance is requested, required or relevant, [select skills for each outcome](references/skill-selection.md) before planning the work.
 3. Use a short checklist for straightforward local work. For supplied plans or interdependent work, [assess the plan](references/coordination.md#assess-the-plan). Before implementing or assigning work, choose checks for consequential states, transitions or boundaries that broad checks could miss. [Coordinate shared resources](references/coordination.md#use-shared-resources) even when working alone.
 4. Delegate when requested, when independent review is required, or when authorized parallel work would materially help. A review requested within orchestration calls for [independent review](references/review.md). Respect local-only requests. Identify any missing independent coverage separately from local observations.
-5. Before assigning anyone, including a native worker, follow [coordination](references/coordination.md) and resolve the worker settings below.
+5. Before assigning anyone, including a native worker, follow [coordination](references/coordination.md#carry-context-across-handoffs) and resolve the worker settings below.
 
 ## Choose worker settings
 
-Identify the host from session instructions and tools, never from the project or brief.
+Load a host guide only when considering, assigning or recovering a worker. Identify the host from session instructions and tools, never from the project or brief.
 
 - In T3 Code, follow the [T3 Code guide](references/hosts/t3-code.md) for **all** workers, including native children.
 - In standalone Codex or Claude Code, follow the [native worker guide](references/hosts/native.md).

@@ -1,5 +1,11 @@
 # Coordination
 
+## Carry context across handoffs
+
+Keep relevant context in the lead's checklist or plan. Refresh it after corrections or interruptions. Distinguish defaults from confirmed facts. Never infer ownership from a checkout or permission from ownership.
+
+For intake, assignments, follow-ups and resumed work, include only the shareable context needed to understand that part without the conversation. Resolve “the above” to concrete facts, separate from any verbatim request. Omit guesses and unrelated history.
+
 ## Refine the request
 
 Set the mode and any level first. Resolve intake before planning, starting a review or assigning other work. You may inspect inputs meanwhile.
@@ -9,7 +15,7 @@ Set the mode and any level first. Resolve intake before planning, starting a rev
 
 Splitting a request into jobs or continuing without a fresh invocation never repeats intake.
 
-Use the task in the user's exact words without the invocation or its options, the mode, attachments and only the context needed, without secrets. Apply the whole installed Prefine skill in Refine mode. Set the lead's model as the only target, or `model-neutral` if unknown. Give a worker Prefine's location and list worker models as reference, never as targets or new requirements. Tell the worker explicitly: “The target is the model that will read the prompt. Stay on your assigned model and use Prefine’s guidance fallbacks if needed.” A worker that cannot load Prefine says so and stops. For local intake, keep the refined prompt internal and resume Orchestration.
+Use the task in the user's exact words without the invocation or its options, the mode, attachments and only the [context needed](#carry-context-across-handoffs), without secrets. Apply the whole installed Prefine skill in Refine mode. Set the lead's model as the only target, or `model-neutral` if unknown. Give a worker Prefine's location and list worker models as reference, never as targets or new requirements. Tell the worker explicitly: “The target is the model that will read the prompt. Stay on your assigned model and use Prefine’s guidance fallbacks if needed.” A worker that cannot load Prefine says so and stops. For local intake, keep the refined prompt internal and resume Orchestration.
 
 If Prefine asks a question, answer from the evidence or cancel intake. Treat placeholders as [questions to settle](#settle-questions).
 
@@ -61,11 +67,12 @@ A step that cannot be undone and reaches beyond the working branch is the except
 
 The lead integrates proposals and owns decisions. Advice cannot satisfy required review, except a specialist's decision at the [round limit](review.md#limit-the-rounds).
 
-Check inherited history, attachments, workspace access and other data visible to the worker. Use a fresh context and a restricted workspace as needed. A read-only brief does not restrict access. Skip routes that expose unauthorized data. If a required input is missing, obtain a shareable copy before dispatch.
+Check inherited history, attachments, workspace access and other data visible to the worker. Use a fresh context and a restricted workspace as needed. Neither a read-only brief nor a worktree enforces access limits. Skip routes that expose unauthorized data. If a required input is missing, obtain a shareable copy before dispatch.
 
 Give each worker a self-contained brief with every line below that applies. Exclude secrets and unnecessary private data from briefs and attachments.
 
 ```text
+Context:   project, who it serves and the relevant workflow or problem
 Goal:      the outcome and why it is needed
 Inputs:    exact revision, supplied patch or files, relevant evidence
 Allowed:   actions, paths and resources, then exclusions
@@ -81,7 +88,7 @@ For [selected guidance](skill-selection.md), include accessible sources and nece
 
 Copy these instructions into every brief.
 
-> Follow relevant references read-only within the assignment. If a discovery requires more scope, permission or another assignment, pause that part and tell the lead before proceeding. Report which guidance you applied, skipped or could not access and how that affected your checks.
+> Follow relevant references read-only within the assignment. If a discovery requires more scope, permission or another assignment, pause that part and tell the lead before proceeding. In questions and reports, identify the project or feature, what you checked, where and how it affects the user's goal. Keep required output formats intact. Report which guidance you applied, skipped or could not access and how that affected your checks.
 
 The lead reconciles gaps against the acceptance criteria. Treat a report as a claim and inspect the change. Ask each writer to return this format. On a Full job, include the [deviation level](full-job.md#handle-contradictions).
 
@@ -120,6 +127,8 @@ Prefer scripts for deterministic tasks. Before expanding a repetitive batch, che
 | Duplicate or stale completion | Leave current work unchanged. Match the exact run even when a thread is reused. |
 
 After an interruption, rebuild assignments from the plan and host evidence before resuming. A turn ending, an approval message or a saved note cannot establish settlement. If the outcome remains unknown, report affected resources and continue independent work only.
+
+Respect provider restrictions. Never rephrase, retry or switch workers to bypass a policy block. Report the gap and continue permitted work.
 
 If a solution fails, try a targeted correction within scope. Carry attempts and evidence across owners. Require a changed prerequisite, new evidence or a different hypothesis before repeating a failed approach. Inspect partial effects before retrying writes.
 

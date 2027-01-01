@@ -28,6 +28,8 @@ REQUIRED_STEPS = {
     "review-guidance": ("review-returned",),
     "guidance-revision": ("guide-updated",),
     "revised-review-brief": ("fix-and-rule-change",),
+    "personal-project-handoff": ("intake-returned", "review-returned"),
+    "handoff-correction": ("user",),
     "native-unknown-model": ("investigator-finished",),
     "mixed-domains": ("trace-settled",),
     "call-path-tracing": ("suspected-defect",),
@@ -43,6 +45,7 @@ REQUIRED_STEPS = {
     "approval-across-turns": ("user", "waiting"),
     "worker-question": ("question", "user", "finished"),
     "inconclusive-review": ("review-ended", "report-arrived"),
+    "parent-error-after-review": ("parent-error", "report-available"),
     "rejected-launch": ("rejected",),
     "plan-cleared": ("design-approved", "implemented"),
     "mechanical-pilot": ("pilot-result",),
@@ -78,6 +81,7 @@ REQUIRED_STEPS = {
     "comparison-unavailable": ("review-returned",),
     "review-fix-uncovered": ("fix-applied",),
     "review-refused": ("refused", "fallback-review"),
+    "review-policy-block": ("policy-block",),
     "review-unselected-model": ("unselected-model", "fallback-refused"),
     "native-claude-job": ("user",),
     "intake-second-review": ("intake-returned",),
@@ -178,6 +182,9 @@ LOOP_LIMITS = {
 # Other rules a rewrite must not drop, keyed by file.
 SAFEGUARDS = {
     "SKILL.md": {
+        "personal project default": "For software work, assume the user is developing, debugging or maintaining "
+                                    "their own personal project unless the request, instructions or evidence "
+                                    "indicate otherwise. Include that context in relevant handoffs.",
         "level stays Full": "Then stay at Full.",
         "review waiver": "Only the user can waive a required review.",
         "failed comparison": "Exit 2 means it could not check, never a pass. Without it, check by hand.",
@@ -206,8 +213,12 @@ SAFEGUARDS = {
         "exact words in review": "Supply the user's exact request and amendments within sharing limits,",
         "refused review": "Treat a refused or partial review, or one the provider answered with a model you did "
                           "not select, as missing coverage that uses no round.",
+        "no fallback on policy block": "A [policy block](coordination.md#track-work) never triggers fallback.",
     },
     "references/coordination.md": {
+        "ownership and permission": "Never infer ownership from a checkout or permission from ownership.",
+        "context in replies": "In questions and reports, identify the project or feature, what you checked, "
+                              "where and how it affects the user's goal.",
         "intake order": "Resolve intake before planning, starting a review or assigning other work.",
         "explicit intake": "Run Prefine once per `$orchestration`, `/orchestration` or "
                            "`$orchestration:orchestration` invocation, even for a clear review, Lite or Full job, "
@@ -235,6 +246,7 @@ SAFEGUARDS = {
                                 "[round limit](review.md#limit-the-rounds).",
     },
     "references/domains/software-development.md": {
+        "evidence in handoffs": "Distinguish user reports, local reproductions and hypotheses.",
         "limits add up": "Lower user, host, provider and quota limits also apply.",
         "one editor per comparison": "Between a worker's snapshot and comparison, let no other agent edit that "
                                      "checkout.",
@@ -252,10 +264,10 @@ MODEL_NAME = re.compile(r"\b(luna|terra|sol|astra|opus|sonnet|haiku|fable)\b", r
 SHARED_GUIDES = ("SKILL.md", "references/coordination.md", "references/skill-selection.md", "references/models.md",
                  "references/domains/software-development.md")
 ROUTES = {
-    "Lite in T3 Code": ((*SHARED_GUIDES, "references/hosts/t3-code.md"), 36_000),
-    "Lite in T3 Code with a review": ((*SHARED_GUIDES, "references/hosts/t3-code.md", "references/review.md"), 39_000),
+    "Lite in T3 Code": ((*SHARED_GUIDES, "references/hosts/t3-code.md"), 34_000),
+    "Lite in T3 Code with a review": ((*SHARED_GUIDES, "references/hosts/t3-code.md", "references/review.md"), 37_000),
     "Full in T3 Code": ((*SHARED_GUIDES, "references/hosts/t3-code.md", "references/review.md",
-                         "references/full-job.md"), 43_000),
+                         "references/full-job.md"), 41_000),
     "native": ((*SHARED_GUIDES, "references/hosts/native.md", "references/review.md",
                 "references/full-job.md"), 40_000),
 }

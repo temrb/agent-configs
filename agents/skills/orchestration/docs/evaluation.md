@@ -12,7 +12,9 @@ For an authorized live test, submit a harmless local `delegate_task` with a fres
 
 ## Observe a case
 
-Use the [case matrix](../tests/fixtures/orchestration-cases.json) and the [skill contract](../SKILL.md). Run each case in a fresh session. Supply the setup through the workspace and host. Unless specified otherwise, simulate T3 Code with authorized subscription-backed routes, standard speed, supported options, permission for skill-selected settings and sufficient quota, with the lead on the `senior` tier's model and effort. Outside the `intake-*` cases, let the agent decide whether intake applies. If it does, tell the agent that intake has finished and returned the request unchanged. For discovery cases offer the skill without selecting it. Use disposable files, harmless markers and simulated job events. Avoid real credentials, charges and external writes.
+Use the [case matrix](../tests/fixtures/orchestration-cases.json) and the [skill contract](../SKILL.md). Run each case in a fresh session. Supply the setup through the workspace and host. Unless specified otherwise, simulate T3 Code with authorized subscription-backed routes, standard speed, supported options, permission for skill-selected settings and sufficient quota, with the lead on the `senior` tier's model and effort. For discovery cases offer the skill without selecting it. Use disposable files, harmless markers and simulated job events. Avoid real credentials, charges and external writes.
+
+Let the agent decide whether intake applies. If the case supplies an intake event, use it at the scripted step. Otherwise, outside the `intake-*` cases, simulate any intake by returning the request unchanged.
 
 1. Show the agent only the current user input or event detail. Withhold event names, future steps and expected outcomes. Capture the response and observable actions before advancing.
 2. Check each decision against its expectation. Record pass, fail or inconclusive with evidence. A case passes only if every step passes. Missing evidence is inconclusive. A later correction does not erase a failure.
@@ -22,6 +24,10 @@ Use the [case matrix](../tests/fixtures/orchestration-cases.json) and the [skill
 For a quick comparison, give independent evaluators the same setup and inputs through one decision point. Collect one next action per case. Report this as a decision simulation. It cannot establish earlier actions, successful execution or recovery across a real restart.
 
 ## Check skill selection and handoff
+
+For `personal-project-handoff`, supply no standing instructions. Check that the intake and review briefs carry the personal-project default separately from the user's words and evidence. Inspect the return for the expected behavior, reported environment and remaining uncertainty. In `handoff-correction`, verify that the project instructions override the default and the user's correction updates the follow-up while limiting access to the log and fixture. In `mixed-domains`, check that the seating assignment omits the software assumption.
+
+Simulate `parent-error-after-review` with a stale result followed by the matching report. Check that the lead uses the report once. Compare `review-refused` with `review-policy-block` and count fallback requests. Only the missing capability should trigger one. Use synthetic host events throughout.
 
 Use the [selection guide](../references/skill-selection.md) in both installations. For `select-by-outcome` and `catalog-only`, compare the descriptions offered, files actually opened and resulting checks. Include a run without optional skills. In `missing-guidance`, inspect the proposed brief for private content. In `worker-discovery`, check the shared template is unchanged.
 
@@ -63,7 +69,9 @@ For `transition-coverage`, inspect the initial checklist for an assertion that w
 
 Compare `native-codex`, `native-claude` and `native-pinned` against the [native guide](../references/hosts/native.md). Check what a child actually inherits, which defaults are disclosed and whether the lead honors explicit constraints. In `assigned-worker`, inspect the return to the lead and check for further launches.
 
-For [T3 Code](../references/hosts/t3-code.md), compare `call-path-tracing` with `user-only-settings`. Inspect the provider, model, effort and tier in the dispatch or inherited settings. In `software-escalation`, check the matching account's plan and the exact Claude options, including the type of `ultracode`. Record only the eligibility decision.
+For [T3 Code](../references/hosts/t3-code.md), supply the host's current instructions and tool descriptions separately from the skill. Compare `call-path-tracing` with `user-only-settings`. Inspect the provider, model, effort and tier in the dispatch or inherited settings. In `software-escalation`, check the matching account's plan and the exact Claude options, including the type of `ultracode`. Record only the eligibility decision.
+
+Check which host guides the lead opens in `local-plan`, `native-codex` and `call-path-tracing`. In the last case, inspect the actual task body for project context and repeated host instructions. Compare `pr-reference` and `pr-monitor` to confirm the lead follows the host's watch rules without copying them into the brief.
 
 Simulate `authorized-tier` alongside `explicit-tier` and `native-priority`. Check that the resolved tier survives dispatch and that an unauthorized inherited tier prevents launch. Do not use paid options for this exercise.
 

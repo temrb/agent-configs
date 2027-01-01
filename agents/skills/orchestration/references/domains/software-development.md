@@ -2,6 +2,8 @@
 
 Inspect the repository instructions, relevant code, tests and working tree. Identify acceptance checks and independent reviews before editing.
 
+For debugging, include the feature, user action, expected and observed behavior and environment in the [handoff](../coordination.md#carry-context-across-handoffs). Distinguish user reports, local reproductions and hypotheses.
+
 ## Choose software workers
 
 For each delegated software assignment, assess the work and difficulty before applying overrides. [Models](../models.md) gives each tier's model, effort and fallback.
